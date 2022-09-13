@@ -36,10 +36,47 @@ We want to build up a dense real-valued vector that represents the meaning of th
 ```
 banking = [0.286, 0.792, -0.177, ...] (common size is 300-dimensional vectors).
 ```
-These are also known as **word embeddings** because when we have a whole bunch of words, these representations place them all into a high-dimensional space - they are “embedded” in that space.
+These are also known as **word embeddings** because when we have a whole bunch of words, these representations place them all into a high-dimensional space - they are “embedded” in that space. They are distributed representations (rather than localized).
+
+It is difficult to visualize a 300-dimensional space, but you can look at a 2-dimensional projection of that space, although you're losing almost all the information in that space and crushing things together that are actually far apart.
+
+Here's a visualization of part of the nationality word space.
+
+![image](https://user-images.githubusercontent.com/3839100/190023013-6baa7dc9-3ba1-477f-bd76-9b98e3aa15f4.png)
+
 
 #### Word2vec introduction
 
+Word2vec (Mikolov et al. 2013) is a framework for learning word vectors.
+
+Idea:
+* We have a large corpus ("body") of text
+* Every word in a fixed vocabulary is represented by a vector - say, the 400k most common words
+* We go through each position *t* in the text, which has a center word *c* and context ("outside") words *o*
+* We will use the **similarity of the word vectors** for *c* and *o* to **calculate the probability** of *o* given *c* (or vice versa)
+* **Keep adjusting the word vectors** to maximize this probability
+
+![image](https://user-images.githubusercontent.com/3839100/190023440-70fe0d01-3799-4dfa-81f3-b55d8304c68c.png)
+
+How do we calculate P(w[t-2]|w[t])? Our objective function:
+
+![image](https://user-images.githubusercontent.com/3839100/190023596-42ad1cb2-59c5-417e-aaac-b73ad72bf22f.png)
+
+The likelihood is calculated as the product using each word as the center word, the product of each word in the window around it, the probability of predicting that context word given the center word.
+
+Our **objective function** (**cost** or **loss** function). We take log likelihood to make it easier (faster to calculate sums), average it (1/T where T is number of words in the corpus), and negate it (so we can minimize it).
+
+![image](https://user-images.githubusercontent.com/3839100/190023947-837c4a74-2890-47ce-8418-1687de79c13c.png)
+
+We will use one word vector when the word is a center word, and one when used as a context word, to simplify building the model.
+
+![image](https://user-images.githubusercontent.com/3839100/190024085-4a9df11a-49a6-4496-b007-257f7cb410f4.png)
+
+The dot product is a simple way to represent "similarity" of two vectors. We'll turn this into a probability distribution: exponentiate them (to get a positive number) and then normalize them (so they are less than 1). This is an example of the **softmax function**. It returns a distribution amplifying the probability of the largest x[i], rather than a single "max" as the name might imply.
+
+We want to train a model - change the parameters to minimize the loss. The only parameters are our word vectors. We have *d*-dimensonal vectors and *V*-many words. (Remember that each word has two vectors.) Our job is to compute *all* vector gradients.
+
+##### Calculus Time
 
 
 #### Word2vec objective function gradients
