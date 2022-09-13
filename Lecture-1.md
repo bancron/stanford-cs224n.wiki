@@ -28,7 +28,7 @@ People have tried to calculate similarity based on synonyms, but they tended to 
 
 When a word w appears in a text, its **context** is the set of words that appear nearby (within a fixed-sized window).
 
-![context words](https://i.imgur.com/6eyqm0W.png)
+![word-context](https://user-images.githubusercontent.com/3839100/190022288-f201b083-b436-4c9e-8ff7-16d8703050fc.png)
 
 A particular instance of a word is a **token** of the word e.g. “banking” above. The word “banking” across instances is a **type**.
 
