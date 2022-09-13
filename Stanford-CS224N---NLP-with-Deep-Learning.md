@@ -1,10 +1,10 @@
 Stanford CS224N, also listed as Ling284, is a graduate-level Stanford course on NLP with Deep Learning. It is taught approximately once every two years.
 
-The lectures and course material are freely available to the public. Here are some links to the Winter 2021 course material:
+The lectures and course material are freely available to the public.
 
-Lectures: https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ 
+Lectures: [link](https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ)
 
-Slides, notes, and homework: http://web.stanford.edu/class/cs224n/ 
+Slides, notes, and homework: [link](http://web.stanford.edu/class/cs224n/)
 
 In the words of the instructor, this course’s topic:
 
