@@ -47,7 +47,7 @@ Here's a visualization of part of the nationality word space.
 
 #### Word2vec introduction
 
-Word2vec (Mikolov et al. 2013) is a framework for learning word vectors.
+Word2vec (Mikolov et al. 2013) is a framework for learning word vectors. It is used
 
 Idea:
 * We have a large corpus ("body") of text
@@ -77,12 +77,18 @@ The dot product is a simple way to represent "similarity" of two vectors. We'll 
 We want to train a model - change the parameters to minimize the loss. The only parameters are our word vectors. We have *d*-dimensonal vectors and *V*-many words. (Remember that each word has two vectors.) Our job is to compute *all* vector gradients.
 
 #### Multivariate Calculus Time
-We have J(theta) and P(o|c) from the slide above. We want to take the partial derivative of P(o|c) w.r.t. each word vector - center and outside. It's hard to type math in Markdown, so I recommend watching the lecture for a bit at [this timestamp](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3&t=2671s) if you don't remember how to do the calculus.
+We have J(theta) and P(o|c) from the slides above. We want to take the partial derivative of P(o|c) w.r.t. each word vector - center and outside. It's hard to type math in Markdown, so I recommend watching the lecture for a bit at [this timestamp](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3&t=2671s) if you don't already know how to do the calculus.
 
-#### Word2vec objective function gradients
+We end up getting the loss = the observed - the expected.
 
-#### Optimization
+Interesting Word2vec analogy task: If you take the vectors **[king]** and subtract **[man]** and add **[woman]**, you will get **[queen]**.
 
-#### Mini-deep dive into word vectors
+![image](https://user-images.githubusercontent.com/3839100/190027749-d84d2cf0-9072-4e9a-9ada-47c43c895b81.png)
 
-Current timestamp (WIP): 49m36s
+#### Student Q&A
+
+The most common way to collapse the center vector representation of a word and the context vector is just to average them.
+
+Word2vec is bad at sentiment analysis and antonyms, since such words tend to appear in very similar contexts (e.g. "the movie was fantastic" as well as "the movie was terrible").
+
+Word2vec ignores the position of words - the word just before the center word is treated identically to the word just after. We need to use a language model to start to work on problems that depend on the specific ordering of words.
