@@ -1,6 +1,6 @@
 ## Stanford CS224N
 * [Lectures][lectures]
-    * [Lecture 1][lecture1]
+    * [Lecture 1][lecture1] - Intro, Word2vec
     * [Lecture 2][lecture2]
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
