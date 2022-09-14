@@ -2,7 +2,7 @@ Lecture video: [link](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvod
 
 This lecture is about the surprising result that word meaning can be represented really well by a large vector of real numbers.
 
-#### Human language and word meaning
+## Human language and word meaning
 
 Language is a social system, constructed and interpreted by people. Human languages are great as an adaptive system for human beings, but difficult for computers to understand.
 
@@ -45,7 +45,7 @@ Here's a visualization of part of the nationality word space.
 ![image](https://user-images.githubusercontent.com/3839100/190023013-6baa7dc9-3ba1-477f-bd76-9b98e3aa15f4.png)
 
 
-#### Word2vec introduction
+## Word2vec introduction
 
 Word2vec (Mikolov et al. 2013) is a framework for learning word vectors. It is used
 
@@ -76,7 +76,7 @@ The dot product is a simple way to represent "similarity" of two vectors. We'll 
 
 We want to train a model - change the parameters to minimize the loss. The only parameters are our word vectors. We have *d*-dimensonal vectors and *V*-many words. (Remember that each word has two vectors.) Our job is to compute *all* vector gradients.
 
-#### Multivariate Calculus Time
+## Multivariate Calculus
 We have J(theta) and P(o|c) from the slides above. We want to take the partial derivative of P(o|c) w.r.t. each word vector - center and outside. It's hard to type math in Markdown, so watching the lecture for a bit at [this timestamp](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3&t=2671s) is a good way to learn if you don't already know how to do the calculus.
 
 We end up getting the loss = the observed - the expected.
@@ -85,7 +85,7 @@ Interesting Word2vec analogy task: If you take the vector **[king]** and subtrac
 
 ![image](https://user-images.githubusercontent.com/3839100/190027749-d84d2cf0-9072-4e9a-9ada-47c43c895b81.png)
 
-#### Student Q&A
+## Student Q&A
 
 The most common way to collapse the center vector representation of a word and the context vector is just to average them.
 
