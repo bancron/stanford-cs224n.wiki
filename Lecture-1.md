@@ -81,7 +81,7 @@ We have J(theta) and P(o|c) from the slides above. We want to take the partial d
 
 We end up getting the loss = the observed - the expected.
 
-Interesting Word2vec analogy task: If you take the vectors **[king]** and subtract **[man]** and add **[woman]**, you will get **[queen]**.
+Interesting Word2vec analogy task: If you take the vector **[king]** and subtract **[man]** and add **[woman]**, you will get **[queen]**.
 
 ![image](https://user-images.githubusercontent.com/3839100/190027749-d84d2cf0-9072-4e9a-9ada-47c43c895b81.png)
 
