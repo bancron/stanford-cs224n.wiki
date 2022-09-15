@@ -35,6 +35,12 @@ Use a single vector for a word, rather than two vectors averaged at the end. Thi
 
 **Continuous Bag of Words** (CBOW) predicts the center word from a bag of context words.
 
-So far we've looked at naive softmax, which is simpler but more expensive to calculate. Another option is **negative sampling**.
+So far we've looked at naive softmax, which is simpler but more expensive to calculate. Particularly, calculating the denominator is quite expensive. Another option is **negative sampling**. We will train binary logistic regression models for both the true pair (the center word and a word in its context window) versus several noise pairs (the center word paired with a random word in the vocabulary).
 
-t=17m10s
+![image](https://user-images.githubusercontent.com/3839100/190476842-1f69e40a-976d-47cb-87ac-42c04abd80ee.png)
+
+sigma(x) is the **sigmoid function**. We use the negated dot product for the j negative samples. We maximize the probability that the real outside word appears and minimize the probability that random words appear around the center word.
+
+We also sample with P(w) = U(w)^(3/4)/Z. U(w) is the **unigram distribution** of words in the corpus (i.e. normalized count). This makes less frequent words be sampled more often as compared to a uniform distribution over the vocabulary.
+
+t=23m10s
