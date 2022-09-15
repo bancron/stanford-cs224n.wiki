@@ -2,6 +2,8 @@ Lecture video: [link](https://www.youtube.com/watch?v=gqaHkPEZAew&list=PLoROMvod
 
 This lecture covers more about work vectors, word senses, and neural network classifiers.
 
+## More about gradient descent to calculate/train word vectors
+
 Reminder: we start with random word vectors. Take a large corpus. For each word, predict what words surround the center word using a probability distribution derived from the dot product between the center word and the context words. We "learn" by updating the word vectors so they predict the context words better.
 
 Doing no more than this simple algorithm, this allows us to learn word vectors that well-capture word similarity in a word space. This is a **bag of words** model - a model that pays no attention to word order or position when estimating probability. This is fairly crude but still allows us to learn a lot about the properties of words.
@@ -20,5 +22,13 @@ Instead we will use **stochastic gradient descent**. We take a small batch (e.g.
 
 It turns out this is not only a performance hack. The fact that stochastic gradient descent bounces around makes us learn better solutions that running the non-stochastic algorithm.
 
-In each window, we have only at most 2m + 1 words (e.g. m = 5), so the gradient of J(theta) is very sparse. \
+In each window, we have only at most 2m + 1 words (e.g. m = 5), so the gradient of J(theta) is very sparse.
 `[0 0 0 ... 0 0 0 like 0 0 0 ... 0 0 0 I 0 0 0 ... 0 0 0 learning 0 0 0 ...]`
+
+We might update only the word vectors that actually appear. We need either sparse matrix update operations to only update certain rows. (Note: mathematically these should be column vectors, but in all common deep learning packages including pytorch, word vectors are represented as row vectors. This is for efficiency - you can access an entire word vector as a single contiguous memory region.)
+
+## Model variants
+
+Use a single vector for a word, rather than two vectors averaged at the end. This is more complex to calculate because if the center word and context word are the same word, you have a messy case with a dot product `x . x`.
+
+Skip-grams (SG)
