@@ -31,4 +31,10 @@ We might update only the word vectors that actually appear. We need either spars
 
 Use a single vector for a word, rather than two vectors averaged at the end. This is more complex to calculate because if the center word and context word are the same word, you have a messy case with a dot product `x . x`.
 
-Skip-grams (SG)
+**Skip-grams** (SG) is the model we've been looking at - predict the context ("outside") words (position independent) given the center word.
+
+**Continuous Bag of Words** (CBOW) predicts the center word from a bag of context words.
+
+So far we've looked at naive softmax, which is simpler but more expensive to calculate. Another option is **negative sampling**.
+
+t=17m10s
