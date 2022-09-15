@@ -1,1 +1,24 @@
 Lecture video: [link](https://www.youtube.com/watch?v=gqaHkPEZAew&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=2)
+
+This lecture covers more about work vectors, word senses, and neural network classifiers.
+
+Reminder: we start with random word vectors. Take a large corpus. For each word, predict what words surround the center word using a probability distribution derived from the dot product between the center word and the context words. We "learn" by updating the word vectors so they predict the context words better.
+
+Doing no more than this simple algorithm, this allows us to learn word vectors that well-capture word similarity in a word space. This is a **bag of words** model - a model that pays no attention to word order or position when estimating probability. This is fairly crude but still allows us to learn a lot about the properties of words.
+
+We want a model that gives a reasonably high probability estimate to *all* words that occur in the context (at all often). Word2vec does this by placing words that are similar close to one another in the high-dimensional space. In a high-dimensional space, vectors can be close to many other vectors but close to them along different dimensions.
+
+We calculate this via **gradient descent**. The idea is that from the current value of theta, we calculate the gradient J(theta), then take a small step in the direction of the negative gradient, updating theta. Then repeat. If you use a tiny step size, it make take a very long time to calculate the function. If the step size is much too big, you can **diverge** and start going to worse places. Our objectives are often not convex, but it generally turns out okay anyway.
+
+This is the very simple gradient descent algorithm. Nobody uses it, and you should not use it either.
+
+![image](https://user-images.githubusercontent.com/3839100/190473952-4b72c546-18c4-4d46-8426-66dc7ea57f56.png)
+
+The problem is that J(theta) is a function of *all* windows in the corpus (often billions of words), so calculating the gradient of J(theta) is very expensive to compute. This is a bad idea for pretty much all neural nets.
+
+Instead we will use **stochastic gradient descent**. We take a small batch (e.g. 32) center words, calculate an estimate of the gradient based on them, and use it to update your theta parameters. Now we can make a billion updates to the parameters as we pass through the corpus once, rather than only a single (but more accurate) update per pass through the corpus. We will use this algorithm everywhere.
+
+It turns out this is not only a performance hack. The fact that stochastic gradient descent bounces around makes us learn better solutions that running the non-stochastic algorithm.
+
+In each window, we have only at most 2m + 1 words (e.g. m = 5), so the gradient of J(theta) is very sparse. \
+`[0 0 0 ... 0 0 0 like 0 0 0 ... 0 0 0 I 0 0 0 ... 0 0 0 learning 0 0 0 ...]`
