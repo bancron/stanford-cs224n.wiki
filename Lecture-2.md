@@ -1,6 +1,6 @@
 Lecture video: [link](https://www.youtube.com/watch?v=gqaHkPEZAew&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=2)
 
-This lecture covers more about work vectors, word senses, and neural network classifiers.
+This lecture covers more about word vectors, word senses, and neural network classifiers.
 
 ## More about gradient descent to calculate/train word vectors
 
