@@ -79,7 +79,7 @@ The dot product is a simple way to represent "similarity" of two vectors. We'll 
 We want to train a model - change the parameters to minimize the loss. The only parameters are our word vectors. We have *d*-dimensonal vectors and *V*-many words. (Remember that each word has two vectors.) Our job is to compute *all* vector gradients.
 
 ## Multivariate Calculus
-We have J(theta) and P(o|c) from the slides above. We want to take the partial derivative of P(o|c) w.r.t. each word vector - center and outside. It's hard to type math in Markdown, so watching the lecture for a bit at [this timestamp](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3&t=2671s) is a good way to learn if you don't already know how to do the calculus.
+We have J(theta) and P(o|c) from the slides above. We want to take the partial derivative of P(o|c) w.r.t. each word vector - center and outside. Watching the lecture for a bit at [this timestamp](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3&t=2671s) is a good way to learn if you don't already know how to do the calculus.
 
 We end up getting the loss = the observed - the expected.
 
