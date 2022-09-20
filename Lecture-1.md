@@ -56,21 +56,23 @@ Idea:
 * We will use the **similarity of the word vectors** for *c* and *o* to **calculate the probability** of *o* given *c* (or vice versa)
 * **Keep adjusting the word vectors** to maximize this probability
 
-![image](https://user-images.githubusercontent.com/3839100/190023440-70fe0d01-3799-4dfa-81f3-b55d8304c68c.png)
+<img src="https://user-images.githubusercontent.com/3839100/190023440-70fe0d01-3799-4dfa-81f3-b55d8304c68c.png" width="650" height="auto" />
+
 
 How do we calculate P(w[t-2]|w[t])? Our objective function:
 
-![image](https://user-images.githubusercontent.com/3839100/190023596-42ad1cb2-59c5-417e-aaac-b73ad72bf22f.png)
+<img src="https://user-images.githubusercontent.com/3839100/190023596-42ad1cb2-59c5-417e-aaac-b73ad72bf22f.png" width="650" height="auto" />
 
 The likelihood is calculated as the product using each word as the center word, the product of each word in the window around it, the probability of predicting that context word given the center word.
 
 Our **objective function** (**cost** or **loss** function). We take log likelihood to make it easier (faster to calculate sums), average it (1/T where T is number of words in the corpus), and negate it (so we can minimize it).
 
-![image](https://user-images.githubusercontent.com/3839100/190023947-837c4a74-2890-47ce-8418-1687de79c13c.png)
+<img src="https://user-images.githubusercontent.com/3839100/190023947-837c4a74-2890-47ce-8418-1687de79c13c.png" width="auto" height="400" />
 
 We will use one word vector when the word is a center word, and one when used as a context word, to simplify building the model.
 
-![image](https://user-images.githubusercontent.com/3839100/190024085-4a9df11a-49a6-4496-b007-257f7cb410f4.png)
+<img src="https://user-images.githubusercontent.com/3839100/190024085-4a9df11a-49a6-4496-b007-257f7cb410f4.png" width="900" height="auto" /><br>
+
 
 The dot product is a simple way to represent "similarity" of two vectors. We'll turn this into a probability distribution: exponentiate them (to get a positive number) and then normalize them (so they are less than 1). This is an example of the **softmax function**. It returns a distribution amplifying the probability of the largest x[i], rather than a single "max" as the name might imply.
 
@@ -83,7 +85,7 @@ We end up getting the loss = the observed - the expected.
 
 Interesting Word2vec analogy task: If you take the vector **[king]** and subtract **[man]** and add **[woman]**, you will get **[queen]**.
 
-![image](https://user-images.githubusercontent.com/3839100/190027749-d84d2cf0-9072-4e9a-9ada-47c43c895b81.png)
+<img src="https://user-images.githubusercontent.com/3839100/190027749-d84d2cf0-9072-4e9a-9ada-47c43c895b81.png" width="550" height="auto" />
 
 ## Student Q&A
 
