@@ -12,9 +12,9 @@ We want a model that gives a reasonably high probability estimate to *all* words
 
 We calculate this via **gradient descent**. The idea is that from the current value of theta, we calculate the gradient J(theta), then take a small step in the direction of the negative gradient, updating theta. Then repeat. If you use a tiny step size, it make take a very long time to calculate the function. If the step size is much too big, you can **diverge** and start going to worse places. Our objectives are often not convex, but it generally turns out okay anyway.
 
-This is the very simple gradient descent algorithm. Nobody uses it, and you should not use it either.
+![image](https://user-images.githubusercontent.com/3839100/191338342-36375848-dae5-47c5-acfc-cd94360bc15a.png)
 
-![image](https://user-images.githubusercontent.com/3839100/190473952-4b72c546-18c4-4d46-8426-66dc7ea57f56.png)
+This is the very simple gradient descent algorithm. Nobody uses it, and you should not use it either.
 
 The problem is that J(theta) is a function of *all* windows in the corpus (often billions of words), so calculating the gradient of J(theta) is very expensive to compute. This is a bad idea for pretty much all neural nets.
 
@@ -37,7 +37,7 @@ Use a single vector for a word, rather than two vectors averaged at the end. Thi
 
 So far we've looked at naive softmax, which is simpler but more expensive to calculate. Particularly, calculating the denominator is quite expensive. Another option is **negative sampling**. We will train binary logistic regression models for both the true pair (the center word and a word in its context window) versus several noise pairs (the center word paired with a random word in the vocabulary).
 
-![image](https://user-images.githubusercontent.com/3839100/190476842-1f69e40a-976d-47cb-87ac-42c04abd80ee.png)
+![image](https://user-images.githubusercontent.com/3839100/191337934-44067e8b-25ee-4407-b434-c8c98459940a.png)
 
 sigma(x) is the **sigmoid function**. We use the negated dot product for the j negative samples. We maximize the probability that the real outside word appears and minimize the probability that random words appear around the center word.
 
