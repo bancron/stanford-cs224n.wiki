@@ -18,6 +18,8 @@ This is the very simple gradient descent algorithm. Nobody uses it, and you shou
 
 The problem is that J(theta) is a function of *all* windows in the corpus (often billions of words), so calculating the gradient of J(theta) is very expensive to compute. This is a bad idea for pretty much all neural nets.
 
+## Stochastic gradient descent
+
 Instead we will use **stochastic gradient descent**. We take a small batch (e.g. 32) center words, calculate an estimate of the gradient based on them, and use it to update your theta parameters. Now we can make a billion updates to the parameters as we pass through the corpus once, rather than only a single (but more accurate) update per pass through the corpus. We will use this algorithm everywhere.
 
 It turns out this is not only a performance hack. The fact that stochastic gradient descent bounces around makes us learn better solutions that running the non-stochastic algorithm.
@@ -43,6 +45,8 @@ So far we've looked at naive softmax, which is simpler but more expensive to cal
 sigma(x) is the **sigmoid function**. We use the negated dot product for the j negative samples. We maximize the probability that the real outside word appears and minimize the probability that random words appear around the center word. We have these extra negative samples to make the denominator larger - dot products with a word in the context large, dot products of words not in the context large, but we don't want to invent data.
 
 We also sample with P(w) = U(w)^(3/4)/Z. U(w) is the **unigram distribution** of words in the corpus (i.e. normalized count). This power makes less frequent words be sampled more often as compared to a uniform distribution over the vocabulary.
+
+## Co-occurrence vectors
 
 Another idea: build a **co-occurrence matrix** of counts. Toy example with window size 1:
 
@@ -70,7 +74,9 @@ What if we scale the counts in the cells?
 
 This works, roughly parallel to Word2vec.
 
-**GloVe** algorithm (2014) Compare linear algebra methods with Skip-gram/CBOW.
+## GloVe
+
+**GloVe** algorithm - *GloVe: Global Vectors for Word Representation* (2014), co-authored by Chris Manning (our lecturer). Compare linear algebra methods with Skip-gram/CBOW.
 
 Linear algebra methods train quickly and use statistics efficiently (meaning doing statistics on the entire vector at once to minimize loss), but primarily are used to capture word similarities, and give disproportionate importance to large counts. The models scale with corpus size (trading time for space). They make inefficient use of statistics, but have improved performance on other tasks, including complex patterns beyond word similarity (e.g. analogy task).
 
@@ -98,6 +104,8 @@ We use an f function to scale things depending on the frequency of a word. We wa
 
 Then we optimize the J function directly on the co-occurrence matrix. This works pretty well. But how do we evaluate word vectors?
 
+## Evaluation metrics
+
 We have **intrinsic** vs **extrinsic** measures (general NLP terms).
 
 * Intrinsic evaluations
@@ -116,12 +124,12 @@ Example intrinsic word vector evaluation: get a large set of analogies. Evaluate
 Why did GloVe do well? Not just the neural algorithm. It's important to have good data. More is better; Wikipedia is better than news text. (Word2vec was trained only on Google news wire data.) We also want an appropriate dimensionality - around 300 is a sweet spot.
 
 Another intrinsic evaluation: how closely do they model human judgments of word similarity? Luckily psychologists have been asking people 
-for judgments of similarity of words for several decades (e.g. scale of 0-10). Measure a correlation coefficient - do they give the same order of similarity judgments? Again GloVe (lecturer Chris Manning's project) did well.
+for judgments of similarity of words for several decades (e.g. scale of 0-10). Measure a correlation coefficient - do they give the same order of similarity judgments? Again GloVe did well.
 
 Extrinsic word vector evaluation: **Named Entity Recognition (NER)** - identifying references to a person, organization, or location.
 
-Word sense and word ambiguity: most words have many meanings, e.g. "pike" can be a weapon, a fish, a road, etc. Does one word vector capture all these meanings, or do we have a mess? We could try to have different word vectors, one per sense. People (Huang et al. 2012) did that - cluster word windows around words, and then retrain with each word assigned to multiple different clusters - bank[1], bank[2], etc. This is a common NLP idea, and what dictionaries do. But really these senses often overlap, and it's difficult to know how to slice them up. In practice you can do well by having one vector per word type.
+## Word senses and word ambiguity
 
-The word vector is in a **superposition** (weighted sum) of the word vectors for the different senses of the word. Surprisingly, because of ideas from **sparse coding** you can actually separate out the senses (provided they are relatively common).
+Most words have many meanings, e.g. "pike" can be a weapon, a fish, a road, etc. Does one word vector capture all these meanings, or do we have a mess? We could try to have different word vectors, one per sense. People (Huang et al. 2012) did that - cluster word windows around words, and then retrain with each word assigned to multiple different clusters - bank[1], bank[2], etc. This is a common NLP idea, and what dictionaries do. But really these senses often overlap, and it's difficult to know how to slice them up. In practice you can do well by having one vector per word type.
 
-t=1h0m10s
+The word vector is in a **superposition** (weighted sum) of the word vectors for the different senses of the word. Surprisingly, you can actually separate out the senses (provided they are relatively common). How? If I say "there are 3 numbers that sum to 17" you can't recover the numbers. You can do this using ideas from **sparse coding**. No explanation given in this lecture - check out *Arora, ... TACL 2018*.
