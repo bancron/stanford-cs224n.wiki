@@ -72,6 +72,50 @@ This works, roughly parallel to Word2vec.
 
 **GloVe** algorithm (2014) Compare linear algebra methods with Skip-gram/CBOW.
 
-Linear algebra methods train quickly and use statistics efficiently, but primarily are used to capture word similarities, and give disproportionate importance to large counts. The models scale with corpus size (trading time for space). They make inefficient use of statistics, but have improved performance on other tasks, including complex patterns beyond word similarity (e.g. analogy task).
+Linear algebra methods train quickly and use statistics efficiently (meaning doing statistics on the entire vector at once to minimize loss), but primarily are used to capture word similarities, and give disproportionate importance to large counts. The models scale with corpus size (trading time for space). They make inefficient use of statistics, but have improved performance on other tasks, including complex patterns beyond word similarity (e.g. analogy task).
+
+We want meaning components (e.g. queen->king, truck->driver) to be represented as ratios of co-occurrence probabilities.
+
+![image](https://user-images.githubusercontent.com/3839100/192009951-f7997b8e-51d8-49c7-94b4-db5647a63010.png)
+
+(actual):
+
+![image](https://user-images.githubusercontent.com/3839100/192010011-c590f538-5354-4d36-84f1-6378b07f279d.png)
+
+How can we capture ratios of co-occurrence probabilities as linear meaning components in a word vector space? We can use a **log-bilinear** model with vector differences. We want the dot product to represent the log-probability of co-occurrence - so it's linear in each input (w[i], w[j]), which is related to the log of the probability.
+
+![image](https://user-images.githubusercontent.com/3839100/192010263-8fc02ace-f8eb-4495-984b-b2651ffb1ee4.png)
+
+We want this squared term to be as small as possible. There are also some bias terms (one for each word) to move things up and down for the word in general.
+
+The GloVe model tries to unify the co-occurrence model and the neural model by training a neural model on top of a co-occurrence count. 
+
+![image](https://user-images.githubusercontent.com/3839100/192010450-29e35787-ba78-41b5-b86e-030c2eee6d3c.png)
+
+We cap the word counts using an f function. 
+
+![image](https://user-images.githubusercontent.com/3839100/192010540-ee0931e1-d0c7-4236-91f2-b678e428f751.png)
+
+Then we optimize the J function directly on the co-occurrence matrix. This works pretty well. But how do we evaluate word vectors?
+
+We have **intrinsic** vs **extrinsic** measures (general NLP terms).
+
+* Intrinsic evaluations
+    * evaluate directly on a specific/intermediate subtask
+    * they are fast to compute
+    * they help you understand the component you've been developing
+    * it's not clear that this generalizes to the problem you're trying to solve
+* Extrinsic evaluations
+    * end-to-end evaluation on a real task
+    * they can take a long time to compute
+    * it's not clear if your subsystem is the issue, or if it's the integration with other subsystems
+    * if replacing exactly one subsystem with another improves accuracy, that's a clear sign of improvement
+
+Example intrinsic word vector evaluation: get a large set of analogies. Evaluate the word vectors by how well their cosine distance after addition captures intuitive semantic and syntactic analogy questions. Discard the input words from the search. The Word2vec people build a large set of analogies, **semantic** (man : woman :: king : ?) and **syntactic** (short : shorter : shortest :: slow : ? : ?).
+
+Why did GloVe do well? Not just the neural algorithm. It's important to have good data. More is better; Wikipedia is better than news text. (Word2vec was trained only on Google news wire data.) We also want an appropriate dimensionality - around 300 is a sweet spot.
+
+Another intrinsic evaluation: how closely do they model human judgments of word similarity? Luckily psychologists have been asking people 
+for judgments of similarity of words for several decades (e.g. scale of 0-10). Measure a correlation coefficient - do they give the same order of similarity judgments? Again GloVe (lecturer Chris Manning's project) did well.
 
 t=23m10s
