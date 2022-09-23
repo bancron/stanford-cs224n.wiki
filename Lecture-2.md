@@ -76,7 +76,7 @@ This works, roughly parallel to Word2vec.
 
 ## GloVe
 
-**GloVe** algorithm - *GloVe: Global Vectors for Word Representation* (2014), co-authored by Chris Manning (our lecturer). Compare linear algebra methods with Skip-gram/CBOW.
+**GloVe** algorithm - *GloVe: Global Vectors for Word Representation* (2014), co-authored by Chris Manning (our lecturer). Combine linear algebra methods with Skip-gram/CBOW.
 
 Linear algebra methods train quickly and use statistics efficiently (meaning doing statistics on the entire vector at once to minimize loss), but primarily are used to capture word similarities, and give disproportionate importance to large counts. The models scale with corpus size (trading time for space). They make inefficient use of statistics, but have improved performance on other tasks, including complex patterns beyond word similarity (e.g. analogy task).
 
