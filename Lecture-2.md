@@ -118,4 +118,4 @@ Why did GloVe do well? Not just the neural algorithm. It's important to have goo
 Another intrinsic evaluation: how closely do they model human judgments of word similarity? Luckily psychologists have been asking people 
 for judgments of similarity of words for several decades (e.g. scale of 0-10). Measure a correlation coefficient - do they give the same order of similarity judgments? Again GloVe (lecturer Chris Manning's project) did well.
 
-t=23m10s
+t=1h0m10s
