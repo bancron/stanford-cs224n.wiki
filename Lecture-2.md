@@ -92,7 +92,7 @@ The GloVe model tries to unify the co-occurrence model and the neural model by t
 
 ![image](https://user-images.githubusercontent.com/3839100/192010450-29e35787-ba78-41b5-b86e-030c2eee6d3c.png)
 
-We cap the word counts using an f function. 
+We use an f function to scale things depending on the frequency of a word. We want to consider a high co-occurrence count, but for extremely common words (like function words) we cap how much that affects their similarity.
 
 ![image](https://user-images.githubusercontent.com/3839100/192010540-ee0931e1-d0c7-4236-91f2-b678e428f751.png)
 
@@ -117,5 +117,11 @@ Why did GloVe do well? Not just the neural algorithm. It's important to have goo
 
 Another intrinsic evaluation: how closely do they model human judgments of word similarity? Luckily psychologists have been asking people 
 for judgments of similarity of words for several decades (e.g. scale of 0-10). Measure a correlation coefficient - do they give the same order of similarity judgments? Again GloVe (lecturer Chris Manning's project) did well.
+
+Extrinsic word vector evaluation: **Named Entity Recognition (NER)** - identifying references to a person, organization, or location.
+
+Word sense and word ambiguity: most words have many meanings, e.g. "pike" can be a weapon, a fish, a road, etc. Does one word vector capture all these meanings, or do we have a mess? We could try to have different word vectors, one per sense. People (Huang et al. 2012) did that - cluster word windows around words, and then retrain with each word assigned to multiple different clusters - bank[1], bank[2], etc. This is a common NLP idea, and what dictionaries do. But really these senses often overlap, and it's difficult to know how to slice them up. In practice you can do well by having one vector per word type.
+
+The word vector is in a **superposition** (weighted sum) of the word vectors for the different senses of the word. Surprisingly, because of ideas from **sparse coding** you can actually separate out the senses (provided they are relatively common).
 
 t=1h0m10s
