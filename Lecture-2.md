@@ -36,12 +36,42 @@ Use a single vector for a word, rather than two vectors averaged at the end. Thi
 
 **Continuous Bag of Words** (CBOW) predicts the center word from a bag of context words.
 
-So far we've looked at naive softmax, which is simpler but more expensive to calculate. Particularly, calculating the denominator is quite expensive. Another option is **negative sampling**. We will train binary logistic regression models for both the true pair (the center word and a word in its context window) versus several noise pairs (the center word paired with a random word in the vocabulary).
+So far we've looked at naive softmax, which is simpler but more expensive to calculate. Particularly, calculating the denominator is quite expensive. Another option is **negative sampling**. We will train binary logistic regression models for both the true pair (the center word and a word in its context window) versus several (maybe 10-15) noise pairs (the center word paired with a random word in the vocabulary).
 
 ![image](https://user-images.githubusercontent.com/3839100/191337934-44067e8b-25ee-4407-b434-c8c98459940a.png)
 
-sigma(x) is the **sigmoid function**. We use the negated dot product for the j negative samples. We maximize the probability that the real outside word appears and minimize the probability that random words appear around the center word.
+sigma(x) is the **sigmoid function**. We use the negated dot product for the j negative samples. We maximize the probability that the real outside word appears and minimize the probability that random words appear around the center word. We have these extra negative samples to make the denominator larger - dot products with a word in the context large, dot products of words not in the context large, but we don't want to invent data.
 
-We also sample with P(w) = U(w)^(3/4)/Z. U(w) is the **unigram distribution** of words in the corpus (i.e. normalized count). This makes less frequent words be sampled more often as compared to a uniform distribution over the vocabulary.
+We also sample with P(w) = U(w)^(3/4)/Z. U(w) is the **unigram distribution** of words in the corpus (i.e. normalized count). This power makes less frequent words be sampled more often as compared to a uniform distribution over the vocabulary.
+
+Another idea: build a **co-occurrence matrix** of counts. Toy example with window size 1:
+
+![image](https://user-images.githubusercontent.com/3839100/192006622-e131213b-76d0-4375-a789-52d4062a886b.png)
+
+Representation of "I" is the first row vector. We might expect "you" to have a similar vector. You could either use a window around the word, or use the full document, where a document could be a web page or a paragraph.
+
+For simple count co-occurrence vectors, they are very high-dimensional with a large vocabulary. They require a lot of storage, and have sparsity issues, leading to less robust models.
+
+We could use low-dimensional vectors (maybe 25-1000 dimensions, similar to Word2vec). How should we reduce the dimensionality?
+
+**Singular Value Decomposition** of co-occurrence matrix X. De-compose into U, Sigma, and V^T.
+
+![image](https://user-images.githubusercontent.com/3839100/192008581-d7c4662b-6647-4b0b-8534-8aba31093acc.png)
+
+The yellow parts are ignored (never used). We can further delete out some usually-low values from U and V (blue).
+
+Unfortunately this works poorly because we would want normally distributed errors, and these word counts are not normally distributed at all - very high counts for "the", etc. and a long tail of low counts.
+
+What if we scale the counts in the cells?
+1. take log of the frequencies
+1. cap values at e.g. 100
+1. **stop words** list
+1. ramped windows that count further-away words less
+
+This works, roughly parallel to Word2vec.
+
+**GloVe** algorithm (2014) Compare linear algebra methods with Skip-gram/CBOW.
+
+Linear algebra methods train quickly and use statistics efficiently, but primarily are used to capture word similarities, and give disproportionate importance to large counts. The models scale with corpus size (trading time for space). They make inefficient use of statistics, but have improved performance on other tasks, including complex patterns beyond word similarity (e.g. analogy task).
 
 t=23m10s
