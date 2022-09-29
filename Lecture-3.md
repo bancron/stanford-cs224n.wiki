@@ -47,4 +47,22 @@ We have a function with n inputs and m outputs. Its **Jacobian** matrix is an m 
 
 ![image](https://user-images.githubusercontent.com/3839100/193153655-83f7e1ff-a87e-4c96-9932-7acdbd043a14.png)
 
-The chain rule for the composition of one-variable functions is to multiply the derivatives. For the composition of multi-variable functions, we multiply their Jacobians. Let z = Wx + b (very simple neural network), then put through a nonlinearity h = f(z).
+The chain rule for the composition of one-variable functions is to multiply the derivatives. For the composition of multi-variable functions, we multiply their Jacobians. Let z = Wx + b (very simple neural network), then put through a nonlinearity h = f(z). F could be e.g. the sigmoid function.
+
+h has n inputs and n outputs, so we are calculating an n x n Jacobian. We will take the partial derivative of each output w.r.t. each input. We are computing elementwise transformations, so if i = j we have something to compute, but if i != j the input has no influence on the output, so the derivative is 0. We get a diagonal matrix with the derivatives of each element along the diagonal.
+
+![image](https://user-images.githubusercontent.com/3839100/193154407-d358c59f-3cd4-4d02-be6c-0c05174a452b.png)
+
+The Jacobian for Wx + b with respect to x is W. This looks just like regular calculus! The partial derivative with respect to b is I (the **Identity matrix**). The partial derivative of the dot product, u^T * h with respect to u is h^T.
+
+![image](https://user-images.githubusercontent.com/3839100/193154673-e5935f6b-f1a8-4c47-b39d-83d6e07fa8f7.png)
+
+Going back to our neural net, let's calculate some partial derivatives. S is the score, and the parameters of the model are W, b, u, and the input x (updating the word vectors for the different words). Let's start with δs/δb.
+
+![image](https://user-images.githubusercontent.com/3839100/193154953-61f6a86c-5d2d-4c59-a63c-33e961d8778f.png)
+![image](https://user-images.githubusercontent.com/3839100/193154979-5d8e2ca0-12dc-4a5c-a5c3-88cef44ecb88.png)
+
+We can decompose h to make it a bit easier. It's worth writing out the dimensionality of every variable and making sure the answers you calculate have the correct dimensionality. S is the composition of three functions, so the gradient is the product of three partial derivatives.
+
+![image](https://user-images.githubusercontent.com/3839100/193155157-5e57b0ef-1b80-41e0-a0bc-26d21ca7de39.png)
+
