@@ -68,7 +68,7 @@ We can decompose h to make it a bit easier. It's worth writing out the dimension
 
 The identity matrix disappears, so this decomposes down to u^T ⊙ f'(z), where ⊙ is the **[Hadamard product](https://machinelearning.wtf/terms/hadamard-product/)**, also known as an elementwise product.
 
-Let's now calculate ∂s/∂W. Everything is the same but now we're taking the gradient w.r.t. We should re-use some of the duplicated computation from the previous calculation to save time during training.
+Let's now calculate ∂s/∂W. Everything is the same but now we're taking the gradient w.r.t. W. We should re-use some of the duplicated computation from the previous calculation to save time during training.
 
 ![image](https://user-images.githubusercontent.com/3839100/193155776-13e68315-4120-40c5-ac0a-6ebcedce6109.png)
 ![image](https://user-images.githubusercontent.com/3839100/193156000-6b8518c9-ca95-463e-96cf-f208dab9b9fc.png)
