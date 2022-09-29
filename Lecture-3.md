@@ -73,5 +73,16 @@ Let's now calculate δs/δW. Everything is the same but now we're taking the gra
 ![image](https://user-images.githubusercontent.com/3839100/193155776-13e68315-4120-40c5-ac0a-6ebcedce6109.png)
 ![image](https://user-images.githubusercontent.com/3839100/193156000-6b8518c9-ca95-463e-96cf-f208dab9b9fc.png)
 
+What do we want for the Jacobian of δs/δW? It has 1 output and m x n inputs, so the Jacobian is a 1 x n*m matrix. But this is inconvenient for updating θ - we want the gradient to be the same shape as the W matrix. So we will depart from pure math and use the **shape convention**: the shape of the gradient is the same as the shape of the parameters.
 
+![image](https://user-images.githubusercontent.com/3839100/193156358-1c98e557-b43a-4299-abca-e5c575c8f154.png)
 
+So what is δs/δW? Math hacks:
+
+![image](https://user-images.githubusercontent.com/3839100/193156465-ebb46b92-2529-4d86-ad08-38f62fe765fc.png)
+
+Why is this true? Consider the derivative w.r.t. a single weight W[ij]. W[ij] only contributes to z[i].
+
+![image](https://user-images.githubusercontent.com/3839100/193156509-a8fabb80-ab0c-47f7-bf5b-4b527bb7af2f.png)
+
+t=39m57s or so
