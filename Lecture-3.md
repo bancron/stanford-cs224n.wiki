@@ -57,7 +57,7 @@ The Jacobian for Wx + b with respect to x is W. This looks just like regular cal
 
 ![image](https://user-images.githubusercontent.com/3839100/193154673-e5935f6b-f1a8-4c47-b39d-83d6e07fa8f7.png)
 
-Going back to our neural net, let's calculate some partial derivatives. S is the score, and the parameters of the model are W, b, u, and the input x (updating the word vectors for the different words). Let's start with δs/δb.
+Going back to our neural net, let's calculate some partial derivatives. S is the score, and the parameters of the model are W, b, u, and the input x (updating the word vectors for the different words). Let's start with ∂s/∂b.
 
 ![image](https://user-images.githubusercontent.com/3839100/193154953-61f6a86c-5d2d-4c59-a63c-33e961d8778f.png)
 ![image](https://user-images.githubusercontent.com/3839100/193154979-5d8e2ca0-12dc-4a5c-a5c3-88cef44ecb88.png)
@@ -68,16 +68,16 @@ We can decompose h to make it a bit easier. It's worth writing out the dimension
 
 The identity matrix disappears, so this decomposes down to u^T ⊙ f'(z), where ⊙ is the **[Hadamard product](https://machinelearning.wtf/terms/hadamard-product/)**, also known as an elementwise product.
 
-Let's now calculate δs/δW. Everything is the same but now we're taking the gradient w.r.t. We should re-use some of the duplicated computation from the previous calculation to save time during training.
+Let's now calculate ∂s/∂W. Everything is the same but now we're taking the gradient w.r.t. We should re-use some of the duplicated computation from the previous calculation to save time during training.
 
 ![image](https://user-images.githubusercontent.com/3839100/193155776-13e68315-4120-40c5-ac0a-6ebcedce6109.png)
 ![image](https://user-images.githubusercontent.com/3839100/193156000-6b8518c9-ca95-463e-96cf-f208dab9b9fc.png)
 
-What do we want for the Jacobian of δs/δW? It has 1 output and m x n inputs, so the Jacobian is a 1 x n*m matrix. But this is inconvenient for updating θ - we want the gradient to be the same shape as the W matrix. So we will depart from pure math and use the **shape convention**: the shape of the gradient is the same as the shape of the parameters.
+What do we want for the Jacobian of ∂s/∂W? It has 1 output and m x n inputs, so the Jacobian is a 1 x n*m matrix. But this is inconvenient for updating θ - we want the gradient to be the same shape as the W matrix. So we will depart from pure math and use the **shape convention**: the shape of the gradient is the same as the shape of the parameters.
 
 ![image](https://user-images.githubusercontent.com/3839100/193156358-1c98e557-b43a-4299-abca-e5c575c8f154.png)
 
-So what is δs/δW? Math hacks:
+So what is ∂s/∂W? Math hacks:
 
 ![image](https://user-images.githubusercontent.com/3839100/193156465-ebb46b92-2529-4d86-ad08-38f62fe765fc.png)
 
