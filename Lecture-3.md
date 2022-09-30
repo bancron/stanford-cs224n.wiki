@@ -126,3 +126,25 @@ Next is backpropagation. First we work out our local gradients.
 * ∂b/∂z = 1 iff x>y = 0
 * ∂f/∂a = b = 2
 * ∂f/∂b = a = 3
+
+Downstream = upstream * local as we propagate it backwards. This is what we saw at the beginning of this lecture - if you wiggle the input by a bit, how much does the output change?
+
+![image](https://user-images.githubusercontent.com/3839100/193326311-09a7a026-4d4b-4a92-8140-74eb48058218.png)
+
+If you have multiple output branches, you sum the upstream gradients.
+* + "distributes" the upstream gradient to each thing summed
+* max "routes" the upstream gradient - one branch gets all the gradient, others get 0
+* * "switches" the upstream gradient - inputs (3, 2) -> outputs (2, 3)
+
+### Efficiency: compute all gradients at once
+The incorrect way to do backprop is to independently compute each gradient, which has a bunch of duplicate computation.
+
+The correct way is to compute all the gradients at once, computing each step in the graph once - forward propagation and then backpropagation.
+
+![image](https://user-images.githubusercontent.com/3839100/193327697-d8350335-0940-4e26-a0bf-6cc2499e3246.png)
+
+We have a single scalar output z, and inputs and parameters which compute z. We create a computation graph. First a starting point which does not depend on anything (bottom two nodes above). Then we compute forward along the **toposort**ed graph. Next we run backprop by initializing the output gradient as 1, and in reverse topological order, compute gradients down. Compute the gradient of the note w.r.t. its successors (things it feeds into), using the generalized chain rule. For each output we calculate the product of the upstream gradient and the local gradient w.r.t. that node.
+
+Done correctly, the big-O complexity of forward and backpropagation is the same. This algorithm works for arbitrary DAGs. Generally neural networks have a regular layer-structure so we can use matrices and Jacobians to parallelize the computation.
+
+**Automatic differentiation** - if you know the computation graph, you can automatically calculate the derivatives and apply backprop to update the parameters and learn.
