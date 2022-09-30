@@ -147,4 +147,12 @@ We have a single scalar output z, and inputs and parameters which compute z. We 
 
 Done correctly, the big-O complexity of forward and backpropagation is the same. This algorithm works for arbitrary DAGs. Generally neural networks have a regular layer-structure so we can use matrices and Jacobians to parallelize the computation.
 
-**Automatic differentiation** - if you know the computation graph, you can automatically calculate the derivatives and apply backprop to update the parameters and learn.
+**Automatic differentiation** - if you know the computation graph, you can automatically calculate the derivatives and apply backprop to update the parameters and learn. **Symbolic computation** packages like Mathematica can take symbolic forms of computation graphs and calculate all the derivatives for you. For modern deep learning frameworks like Tensorflow and Pytorch, they do 90% of the computation for you, but they don't symbolically compute derivatives, so for each node and layer of a deep learning system, someone has hand-written the local derivatives. Then the chain rule combinations are automated.
+
+This is what the software does for you:
+
+![image](https://user-images.githubusercontent.com/3839100/193329169-051091d9-7781-4d29-8263-6e05dcaf025e.png)
+
+Then you need to implement `forward(x, y) -> ...` and `backward(dz) -> ...`.
+
+![image](https://user-images.githubusercontent.com/3839100/193329376-30c6655e-a9d1-4ef7-9e13-96fa67abb1fc.png)
