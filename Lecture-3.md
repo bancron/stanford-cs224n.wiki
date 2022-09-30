@@ -85,4 +85,9 @@ Why is this true? Consider the derivative w.r.t. a single weight W[ij]. W[ij] on
 
 ![image](https://user-images.githubusercontent.com/3839100/193156509-a8fabb80-ab0c-47f7-bf5b-4b527bb7af2f.png)
 
-t=39m57s or so
+We get columns where x[1] is all that's left ... x[m] is all that's left (by column). It's a slightly hacky argument that makes the dimensions work out.
+
+![image](https://user-images.githubusercontent.com/3839100/193317150-9bc1a5eb-de4e-44d0-9fd5-6631cf4a8323.png)
+![image](https://user-images.githubusercontent.com/3839100/193317242-f731594b-43a0-4c5d-8fbe-be5ed56e62e1.png)
+
+The Jacobian form is useful for doing calculus, but for stochastic gradient descent, that only works if you have the same shape matrix for the gradient as for the original matrix.
