@@ -1,6 +1,6 @@
 Lecture video: [link](https://www.youtube.com/watch?v=X0Jw4kgaFlg&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=3)
 
-This lecture covers math details of doing neural net learning, starting with doing gradients by hand using matrix calculus, then algorithmically using the backpropagation algorithm.
+This lecture covers the math details of doing neural net learning, starting with doing gradients by hand using matrix calculus, then algorithmically using the backpropagation algorithm.
 
 ## Named Entity Recognition
 
@@ -132,9 +132,9 @@ Downstream = upstream * local as we propagate it backwards. This is what we saw 
 ![image](https://user-images.githubusercontent.com/3839100/193326311-09a7a026-4d4b-4a92-8140-74eb48058218.png)
 
 If you have multiple output branches, you sum the upstream gradients.
-* + "distributes" the upstream gradient to each thing summed
-* max "routes" the upstream gradient - one branch gets all the gradient, others get 0
-* * "switches" the upstream gradient - inputs (3, 2) -> outputs (2, 3)
+* `+` "distributes" the upstream gradient to each thing summed
+* `max` "routes" the upstream gradient - one branch gets all the gradient, others get 0
+* `*` "switches" the upstream gradient - inputs (3, 2) -> outputs (2, 3)
 
 ### Efficiency: compute all gradients at once
 The incorrect way to do backprop is to independently compute each gradient, which has a bunch of duplicate computation.
@@ -157,9 +157,9 @@ Then you need to implement `forward(x, y) -> ...` and `backward(dz) -> ...`.
 
 ![image](https://user-images.githubusercontent.com/3839100/193329376-30c6655e-a9d1-4ef7-9e13-96fa67abb1fc.png)
 
-You can manually work out the gradient to spot-check your implementation by calculating `f'(x) = (f(x+h) - f(x-h)) / 2h` - very similar to good old calculus, but with `- f(x-h)` instead of `- f(x)`. This is approximate and very slow - you have to recompute f for *each parameter* of the model (could be millions).
+You can manually work out the gradient to spot-check your implementation by calculating `f'(x) = (f(x+h) - f(x-h)) / 2h` - very similar to good old calculus, but with `- f(x-h)` instead of `- f(x)` to make it more accurate. This is approximate and very slow - you have to recompute f for *each parameter* of the model (could be millions).
 
-### Summary
+## Summary
 * Backpropagation is recursively (and hence efficiently) applying the chain rule along a computation graph.
     * `[downstream gradient] = [upstream gradient] * [local gradient]`
 * The forward pass computes the results of operation, and saves intermediate values.
