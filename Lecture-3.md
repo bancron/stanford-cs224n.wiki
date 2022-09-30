@@ -165,4 +165,4 @@ You can manually work out the gradient to spot-check your implementation by calc
 * The forward pass computes the results of operation, and saves intermediate values.
 * The backward applies the chain rule to compute gradients.
 
-Why did we learn all this, when modern libraries will do basically all of this for you (e.g. PyTorch)? It's useful to have a deep understanding of things. It doesn't always work perfectly, and when it doesn't, the deeper understanding is crucial for debugging and improving models.
+Why did we learn all this, when modern libraries will do basically all of this for you (e.g. PyTorch)? It's useful to have a deep understanding of things. It doesn't always work perfectly, and when it doesn't, the deeper understanding is crucial for debugging as well as improving models.
