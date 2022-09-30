@@ -156,3 +156,13 @@ This is what the software does for you:
 Then you need to implement `forward(x, y) -> ...` and `backward(dz) -> ...`.
 
 ![image](https://user-images.githubusercontent.com/3839100/193329376-30c6655e-a9d1-4ef7-9e13-96fa67abb1fc.png)
+
+You can manually work out the gradient to spot-check your implementation by calculating `f'(x) = (f(x+h) - f(x-h)) / 2h` - very similar to good old calculus, but with `- f(x-h)` instead of `- f(x)`. This is approximate and very slow - you have to recompute f for *each parameter* of the model (could be millions).
+
+### Summary
+* Backpropagation is recursively (and hence efficiently) applying the chain rule along a computation graph.
+    * `[downstream gradient] = [upstream gradient] * [local gradient]`
+* The forward pass computes the results of operation, and saves intermediate values.
+* The backward applies the chain rule to compute gradients.
+
+Why did we learn all this, when modern libraries will do basically all of this for you (e.g. PyTorch)? It's useful to have a deep understanding of things. It doesn't always work perfectly, and when it doesn't, the deeper understanding is crucial for debugging and improving models.
