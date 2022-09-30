@@ -91,3 +91,38 @@ We get columns where x[1] is all that's left ... x[m] is all that's left (by col
 ![image](https://user-images.githubusercontent.com/3839100/193317242-f731594b-43a0-4c5d-8fbe-be5ed56e62e1.png)
 
 The Jacobian form is useful for doing calculus, but for stochastic gradient descent, that only works if you have the same shape matrix for the gradient as for the original matrix.
+
+There are two options for how to do this: (1) work through all the math using Jacobians and then reshape right at the end to get the answer, or (2) always follow the shape convention by working out what shape we want it to be at every step. 2 is a bit hackier, and we always have to figure out when to transpose.
+
+## Backpropagation
+The backpropagation algorithm is judiciously taking and propagating derivatives using the matrix chain rule. When we have these neural networks, we have a lot of shared structure and shared derivatives, so we want to maximally efficiently re-use derivatives of higher layers when computing derivatives for lower layers to minimize computation.
+
+We construct computation graphs - a tree or directed graph of computations. It takes input parameters like W and b, and the interior nodes are operations. We pass the results of the operations along the edges.
+
+![image](https://user-images.githubusercontent.com/3839100/193318373-7636245c-998c-4775-a543-255756f9cf14.png)
+
+**Forward propagation** is computing, for different inputs, what the output is. The essential additional element of neural networks is also sending back gradients which will tell us how to update the parameters of the model. This gives the models the ability to learn given a loss function, so that they minimize the loss. That is called **backpropagation**.
+
+![image](https://user-images.githubusercontent.com/3839100/193318783-4deec275-2412-4a87-bb2c-e892109dc29c.png)
+
+We progressively pass the gradients back along the graph. The node receives an **upstream gradient**, and the goal is to pass on the correct **downstream gradient**. For our function f, we work out the local gradient ∂h/∂z, then use the chain rule ∂s/∂z = ∂s/∂h * ∂h/∂z.
+
+![image](https://user-images.githubusercontent.com/3839100/193319260-a698f032-5c94-4654-8804-5e35221339ff.png)
+
+`[downstream gradient] = [upstream gradient] * [local gradient]`
+
+If we have multiple inputs to a function e.g. matrix multiply z = Wx. We still have an upstream gradient, and we need to work out a local gradient w.r.t. each input - ∂z/∂W and ∂z/∂x. Then we do the same thing as before to work out the downstream gradients using the chain rule.
+
+![image](https://user-images.githubusercontent.com/3839100/193319681-f415bd0c-bee8-4dd2-89fc-8cbfa02b8987.png)
+
+Here's a simple example (unrelated to neural nets). f(x, y, z) = (x + y)max(y, z). x = 1, y = 2, z = 0. First we build an expression tree for the forward propagation phase.
+
+![image](https://user-images.githubusercontent.com/3839100/193319924-f06483f0-5c32-4cf9-a389-861e180248e9.png)
+
+Next is backpropagation. First we work out our local gradients.
+* ∂a/∂z = 1
+* ∂a/∂y = 1
+* ∂b/∂y = 1 iff y>z = 1
+* ∂b/∂z = 1 iff x>y = 0
+* ∂f/∂a = b = 2
+* ∂f/∂b = a = 3
