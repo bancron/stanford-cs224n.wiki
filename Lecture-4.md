@@ -66,6 +66,9 @@ crate -> kitchen
 crate -> door
 ```
 
+![image](https://user-images.githubusercontent.com/3839100/193691065-584739f2-6154-4d94-a2cc-5df5c23c0b5c.png)
+
+
 Draw an arrow from the **head** to the **dependent**: the thing that modifies or specifies the head.
 
 You might think that the preposition is the head of the prepositional phrase: "in the crate" headed by "in". But we're going to use dependency grammars which follow the framework of **universal dependencies**, a framework (created by the lecturer Manning) which gives a common dependency grammar over many human languages. Some languages use prepositions, others use case markings (genitive, dative, etc). So "in the crate" is treated like a case-marked noun.
