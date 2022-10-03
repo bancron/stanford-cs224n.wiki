@@ -14,23 +14,31 @@ Linguists often represent sentences as **context-free grammars**.
 
 ## Dependency grammar and treebanks
 
+### Constituency grammars
 Phrase structure organizes words into nested constituents.
 
 Lexicon:
+```
 N -> dog | cat | crate
 Det -> a | the
 P -> in | on | by 
 V -> talk | walked
 Adj -> cuddly | large | barking
+```
 
 Grammar:
+```
 NP -> Det (Adj)* N (PP)
 PP -> P NP
 VP -> V PP
+```
+
 Tokens in parens are optional (0 or 1).
+
 `*` is the **Kleene star** which means repeat the token any number of times, including 0.
 
 Possible realizations of this grammar:
+```
 the cat
 a dog
 a large dog
@@ -39,8 +47,11 @@ a cuddly cat by the door
 the large crate on the large table
 talk to the cat
 walked behind the crate
+```
 
+### Dependency grammars
 
+Around 2000, NLP people have moved to using dependency grammars.
 
 ## Transition-based dependency parsing
 
