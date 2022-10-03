@@ -77,24 +77,70 @@ Why do we care about syntactic structure? Human languages can communicate very c
 
 The structure (syntax) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings.
 
+#### Syntactic ambiguity
+
 Here are some syntactically ambiguous sentences in English:
 * San Jose cops kill man with knife
-* "The cops used the knife to kill" interpretation:
-    * kill -> cops
-    * kill -> man
-    * kill -> knife
-* "the man had a knife" interpretation:
-    * kill -> cops
-    * kill -> man
-    * man -> knife
+    * "The cops used the knife to kill" interpretation:
+        * kill -> cops
+        * kill -> man
+        * kill -> knife
+    * "the man had a knife" interpretation:
+        * kill -> cops
+        * kill -> man
+        * man -> knife
 
 When there is a prepositional phrase late in the sentence, it can be interpreted as modifying a noun phrase that comes before it, or a verb that comes before it. There are such **attachment ambiguities** in prepositional phrases throughout our sentences. But usually we have no trouble resolving them because our brains are very good at considering the possible interpretations and picking the one that makes sense in context. There are other ambiguities in languages besides English, e.g. in Chinese prepositional phrases are placed immediately before a verb that they modify, but they do have other ambiguities.
 
 * Scientists count whales from space
-* "there are whales in space" interpretation
-    * whales -> space
-* "the counting happens in space" interpretation
-    * count -> space
+    * "there are whales in space" interpretation
+        * whales -> space
+    * "the counting happens in space" interpretation
+        * count -> space
+
+This sentence has 5 prepositional phrases. We can attach the phrase to anything to its left, as long as there are no crossing edges (arrows).
+* The board approved [its acquisition] [by Royal Trustco Ltd.] [of Toronto] [for $27 a share] [at its monthly meeting].
+    * approved -> acquisition
+    * Royal Trustco -> Toronto
+    * share -> acquisition
+    * meeting -> approved
+
+![image](https://user-images.githubusercontent.com/3839100/193691494-2ff2981c-4670-41aa-90be-555d95427c8c.png)
+
+Human language sentences are extremely ambiguous. If we have k prepositional phrases, the number of possible parses are given by **[Catalan numbers](https://en.wikipedia.org/wiki/Catalan_number)**, an exponentially growing series which arises in many tree-like contexts. This is bad news if we want to calculate parses by enumerating them all.
+
+Compare this to the grammars used in e.g. compilers: they are made to be unambiguous, or at worst resolve ambiguities by always choosing one parse tree over another. The question "what does this `else` clause modify?" is unambiguous to answer.
+
+#### Coordination scope ambiguity
+
+* Shuttle veteran and longtime NASA executive Fred Gregory appointed to bard.
+    * [Shuttle veteran] and [longtime NASA executive Fred Gregory] appointed to bard.
+        * 2 people
+    * [Shuttle veteran and longtime NASA executive Fred Gregory] appointed to bard.
+        * 1 person
+
+![image](https://user-images.githubusercontent.com/3839100/193692463-b2807005-7335-4540-9357-13a0f8a96ba0.png)
+
+* Doctor: no heart, cognitive issues
+* [No heart], [cognitive issues]
+* No [heart, cognitive] issues
+
+#### Adjectival/adverbial modifier ambiguity
+
+Another type of syntactic ambiguity (which things modify which other things).
+
+* Students get first hand job experience
+    * SFW interpretation
+        * hand -> first
+        * experience -> job
+        * experience -> hand
+    * Less SFW interpretation
+        * job -> hand
+        * experience -> job
+        * experience -> first
+
+
+* Mutilated body washes up on Rio beach to be used for Olympics beach volleyball
 
 ## Transition-based dependency parsing
 
