@@ -138,9 +138,19 @@ Compare this to the grammars used in e.g. compilers: they are made to be unambig
         * experience -> first
 
 
-* Mutilated body washes up on Rio beach [to be used for Olympics beach volleyball]
+* Mutilated body washed up on Rio beach [to be used for Olympics beach volleyball]
     * beach -> big verb phrase
     * body -> big verb phrase
+
+#### Practical uses
+
+Knowing the syntactic structure of a sentence helps us with semantic interpretation and semantic extraction.
+
+Here's an example from protein-protein interactions.
+
+![image](https://user-images.githubusercontent.com/3839100/193694127-b6fcab2b-86e5-4cec-b9a1-05efa5983009.png)
+
+Dependency syntax postulates that syntactic structure consists of relations between **lexical items** (words), normally binary asymmetric relations ("arrows") called **dependencies**. Dependency grammars usually type the arrows with the name of the grammatical relation (e.g. subject, prepositional object, apposition, etc.) An arrow connects a **head** (governor, superior, regent) with a **dependent** (modifier, inferior, subordinate). Usually dependencies form a **tree** (a connected, acyclic, single-root graph).
 
 ## Transition-based dependency parsing
 
