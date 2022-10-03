@@ -27,8 +27,8 @@ Grammar:
 NP -> Det (Adj)* N (PP)
 PP -> P NP
 VP -> V PP
-Tokens in parens are optional.
-`*` is the **Kleene star** which means repeat the token any number of times
+Tokens in parens are optional (0 or 1).
+`*` is the **Kleene star** which means repeat the token any number of times, including 0.
 
 Possible realizations of this grammar:
 the cat
