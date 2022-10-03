@@ -74,6 +74,15 @@ Why do we care about syntactic structure? Human languages can communicate very c
 
 The structure (syntax) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings. Here are some syntactically ambiguous sentences in English:
 * San Jose cops kill man with knife *(do the cops or the man have the knife)?*
+* "The cops used the knife to kill" interpretation:
+    * kill -> cops
+    * kill -> man
+    * kill -> knife
+* "the man had a knife" interpretation:
+    * kill -> cops
+    * kill -> man
+    * man -> knife
+
 
 ## Transition-based dependency parsing
 
