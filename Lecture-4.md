@@ -72,8 +72,10 @@ You might think that the preposition is the head of the prepositional phrase: "i
 
 Why do we care about syntactic structure? Human languages can communicate very complex ideas by composing words together into bigger units. We can't just choose a single word and say it very expressively. The listener doesn't receive the syntactic structure directly - they just get a sequence of words. They need to be able to work out which words modify which other words, and reconstruct the structure and hence the meaning of the sentence. In the same way, we need our clever neural net models to understand the structure of the sentence so that they can interpret the language correctly.
 
-The structure (syntax) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings. Here are some syntactically ambiguous sentences in English:
-* San Jose cops kill man with knife *(do the cops or the man have the knife)?*
+The structure (syntax) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings.
+
+Here are some syntactically ambiguous sentences in English:
+* San Jose cops kill man with knife
 * "The cops used the knife to kill" interpretation:
     * kill -> cops
     * kill -> man
@@ -83,7 +85,16 @@ The structure (syntax) can change the meaning. Which sentences can be ambiguous 
     * kill -> man
     * man -> knife
 
+When there is a prepositional phrase late in the sentence, it can be interpreted as modifying a noun phrase that comes before it, or a verb that comes before it. There are such **attachment ambiguities** in prepositional phrases throughout our sentences. But usually we have no trouble resolving them because our brains are very good at considering the possible interpretations and picking the one that makes sense in context. There are other ambiguities in languages besides English, e.g. in Chinese prepositional phrases are placed immediately before a verb that they modify, but they do have other ambiguities.
+
+* Scientists count whales from space
+* "there are whales in space" interpretation
+    * whales -> space
+* "the counting happens in space" interpretation
+    * count -> space
 
 ## Transition-based dependency parsing
 
 ## Neural dependency parsing
+
+t=28m22s
