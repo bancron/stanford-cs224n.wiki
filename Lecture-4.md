@@ -122,12 +122,10 @@ Compare this to the grammars used in e.g. compilers: they are made to be unambig
 ![image](https://user-images.githubusercontent.com/3839100/193692463-b2807005-7335-4540-9357-13a0f8a96ba0.png)
 
 * Doctor: no heart, cognitive issues
-* [No heart], [cognitive issues]
-* No [heart, cognitive] issues
+    * [No heart], [cognitive issues]
+    * No [heart, cognitive] issues
 
 #### Adjectival/adverbial modifier ambiguity
-
-Another type of syntactic ambiguity (which things modify which other things).
 
 * Students get first hand job experience
     * SFW interpretation
@@ -140,7 +138,9 @@ Another type of syntactic ambiguity (which things modify which other things).
         * experience -> first
 
 
-* Mutilated body washes up on Rio beach to be used for Olympics beach volleyball
+* Mutilated body washes up on Rio beach [to be used for Olympics beach volleyball]
+    * beach -> big verb phrase
+    * body -> big verb phrase
 
 ## Transition-based dependency parsing
 
