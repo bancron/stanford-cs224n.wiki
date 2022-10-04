@@ -156,4 +156,4 @@ Dependency syntax postulates that syntactic structure consists of relations betw
 
 ## Neural dependency parsing
 
-t=28m22s
+t=45m19s
