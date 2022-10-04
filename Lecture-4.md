@@ -73,9 +73,9 @@ Draw an arrow from the **head** to the **dependent**: the thing that modifies or
 
 You might think that the preposition is the head of the prepositional phrase: "in the crate" headed by "in". But we're going to use dependency grammars which follow the framework of **universal dependencies**, a framework (created by the lecturer Manning) which gives a common dependency grammar over many human languages. Some languages use prepositions, others use case markings (genitive, dative, etc). So "in the crate" is treated like a case-marked noun.
 
-Why do we care about syntactic structure? Human languages can communicate very complex ideas by composing words together into bigger units. We can't just choose a single word and say it very expressively. The listener doesn't receive the syntactic structure directly - they just get a sequence of words. They need to be able to work out which words modify which other words, and reconstruct the structure and hence the meaning of the sentence. In the same way, we need our clever neural net models to understand the structure of the sentence so that they can interpret the language correctly.
+Why do we care about syntactic structure? Human languages can communicate very complex ideas by composing words together into bigger units. The listener doesn't receive the syntactic structure directly - they just get a sequence of words. They need to be able to reconstruct the structure and hence the meaning of the sentence. In the same way, we need our clever neural net models to understand the structure of the sentence so that they can interpret the language correctly.
 
-The structure (syntax) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings.
+The structure (**syntax**) can change the meaning. Which sentences can be ambiguous depends on the details of the language, e.g. case markings, word orderings.
 
 #### Syntactic ambiguity
 
