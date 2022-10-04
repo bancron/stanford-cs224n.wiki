@@ -176,9 +176,29 @@ And finally, the issue of whether arrows can cross (be **non-projective**) or no
 
 Typically dependencies are **projective**, so the sentences have a nesting structure (as you often see in context-free grammars), but most languages have some instances of non-projective dependencies. In English, you can shift modifying phrases and clauses toward the end of the sentence.
 
-Dependencies corresponding to a context-free grammar tree must be projective.
+Dependencies corresponding to a context-free grammar tree necessarily must be projective, but dependency theory normally allow non-projective parses. One example is "preposition stranding", which creates (arguably ungrammatical) sentences which we nonetheless see. (The grammatical version would be "From who did Bill buy the coffee yesterday?".)
+
+![image](https://user-images.githubusercontent.com/3839100/193711952-0875ccb5-ebbe-4866-b60f-0ea071ad37d4.png)
+
+### Methods of dependency parsing
+1. Dynamic programming: Eisner (1996) found a dynamic programming solution with complexity O(n^3) algorithm.
+2. Graph algorithms: create a **minimum spanning tree** for a sentence.
+3. Constraint satisfaction: edges are removed that don't satisfy hard constraints.
+4. Transition-based parsing, also known as "deterministic dependency parsing": use a transition system (think **shift-reduce parsing** as used in compilers) guided by good machine learning classifiers.
+
+#### Greedy transition-based parsing
+
+We parse sentences with a greedy transition-based parsers. We will parse sentences with a set of transitions (kind of like shift-reduce parsers) which works left to right, bottom-up.
+
+The parser has:
+* a stack σ, written with top to the right and starting with the ROOT symbol
+* a buffer β, written with top to the left and starting with the input sentence
+* a set of dependency arcs A and starting empty
+* a set of actions
+
+![image](https://user-images.githubusercontent.com/3839100/193712670-ea4658a8-2560-448e-aba0-3e82bad83f98.png)
 
 
 ## Neural dependency parsing
 
-t=45m19s
+t=1h7m54s
