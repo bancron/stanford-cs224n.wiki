@@ -15,7 +15,7 @@ Linguists often represent sentences as **context-free grammars**.
 ## Dependency grammar and treebanks
 
 ### Constituency grammars
-Phrase structure organizes words into nested constituents.
+Phrase structure organizes words into nested **constituents**.
 
 Lexicon:
 ```
