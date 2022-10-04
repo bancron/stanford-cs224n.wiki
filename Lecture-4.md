@@ -150,7 +150,34 @@ Here's an example from protein-protein interactions.
 
 Dependency syntax postulates that syntactic structure consists of relations between **lexical items** (words), normally binary asymmetric relations ("arrows") called **dependencies**. Dependency grammars usually give the arrows a **type** with the name of the grammatical relation (e.g. subject, prepositional object, apposition, etc.) An arrow connects a **head** (governor, superior, regent) with a **dependent** (modifier, inferior, subordinate). Usually dependencies form a **tree** (a connected, acyclic, single-root graph).
 
+![image](https://user-images.githubusercontent.com/3839100/193710096-bc269502-ab18-4e0e-ae00-e4d0833a8edc.png)
+
+One note: sometimes people draw the arrows the other way around. [Tesnière](https://en.wikipedia.org/wiki/Lucien_Tesni%C3%A8re) (first person to do modern dependency work) had them point from head to dependent, so that is this course's convention. We also usually add a fake ROOT node so that every word is the dependent of exactly one other node.
+
+Training modern NLP dependency parsers is dependent on annotated data, hand-annotated by human linguists, known as a **treebank**. This took off in the 1980s and '90s. One such is [Universal Dependencies](https://universaldependencies.org/) (the lecturer Manning's project).
+
+Building a treebank seems a lot slower and less useful than writing a grammar by hand. But a treebank gives us many things. They are highly reusable. Many parsers, part-of-speech taggers, etc. can use it, as well as psycholinguistics projects, as opposed to a grammar written for one particular parser and never used again. They are a valuable resource for linguistics.
+
+Treebanks also get broad coverage of language rather than covering a few intuitions. They naturally result in statistics and distributional information. And finally, they can be used as a way to quantitatively evaluate NLP systems.
+
 ## Transition-based dependency parsing
+
+Sources of information for dependency parsing:
+1. Bilexical affinities: e.g. the dependency [discussion -> issues] is plausible
+2. Dependency distance: most dependencies are between nearby words
+3. Intervening material: dependencies are ordered around verbs, and rarely span intervening verbs or punctuation
+4. Valency of heads: for a given head, how many dependencies on which side are usual. For example, in English a noun ("cat") often has a determiner ("the") to the left, but is unlikely to have one to the right.
+
+A sentence is parsed by choosing for each word what other word (including ROOT) it is a dependent of. There are usually some constraints, such as having only one word as a dependent of ROOT, and the tree assumption (no cycles A -> B, B -> A).
+
+And finally, the issue of whether arrows can cross (be **non-projective**) or not. A parse is projective if there are no crossing dependency arcs when the words are laid out in their linear order, with all arcs above the words. Here is a non-projective parse which is the correct parse for this sentence:
+
+![image](https://user-images.githubusercontent.com/3839100/193711429-b88bdb45-59da-4e52-9127-28b15aedfeaf.png)
+
+Typically dependencies are **projective**, so the sentences have a nesting structure (as you often see in context-free grammars), but most languages have some instances of non-projective dependencies. In English, you can shift modifying phrases and clauses toward the end of the sentence.
+
+Dependencies corresponding to a context-free grammar tree must be projective.
+
 
 ## Neural dependency parsing
 
