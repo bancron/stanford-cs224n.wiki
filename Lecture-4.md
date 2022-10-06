@@ -54,18 +54,7 @@ Around 2000, NLP people have moved to using dependency grammars. The idea is to 
 
 ```
 Look in the large crate in the kitchen by the door.
-crate -> the
-crate -> large
-kitchen -> the
-door -> the
-look -> crate
-in -> crate
-in -> kitchen
-by -> door
-crate -> kitchen
-crate -> door
 ```
-
 ![image](https://user-images.githubusercontent.com/3839100/193691065-584739f2-6154-4d94-a2cc-5df5c23c0b5c.png)
 
 
