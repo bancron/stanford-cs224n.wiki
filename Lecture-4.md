@@ -175,7 +175,7 @@ Dependencies corresponding to a context-free grammar tree necessarily must be pr
 3. Constraint satisfaction: edges are removed that don't satisfy hard constraints.
 4. Transition-based parsing, also known as "deterministic dependency parsing": use a transition system (think **shift-reduce parsing** as used in compilers) guided by good machine learning classifiers.
 
-#### Greedy transition-based parsing
+### Greedy transition-based parsing
 
 We parse sentences with a greedy transition-based parsers. We will parse sentences with a set of transitions (kind of like shift-reduce parsers) which works left to right, bottom-up.
 
@@ -234,6 +234,26 @@ A: {nsubj(ate -> I), obj(ate -> fish), root([root] -> ate)}
 ```
 Now we've reached the end condition: β is empty and σ has a single (root) element.
 
-## Neural dependency parsing
+We've intuited how to do the right thing in this example, but in general how do we know which action to choose next? Naively exploring all of them will take exponential time. Hint: this is a machine learning class.
 
-t=1h7m54s
+If we can write a ML classifier which can nearly always predict the next action given the state and buffer, we can build a greedy dependency parser which takes one word at a time and chooses the next action. This is linear in the length of the sentence rather than cubic (dynamic programming) or exponential (naive algorithm).
+
+The classifier has 3 classes, or if you consider that there are ~20 relations R, 2|R| + 1 classes. The features are the top of stack word and its part of speech, the first word in the buffer and its part of speech, etc. You could do a **beam search** which keeps k good parse prefixes at each time step to improve performance. This model's accuracy is only a fraction worse than the best known ways to parse sentences. This very fast linear time parsing, with high accuracy, is great for parsing large corpora like the web.
+
+Here's a way to do this with symbolic features. These indicators use conjunctions of 1-3 elements of the configuration, e.g.
+```
+s1.w = good && s1.t == JJ  # the first word in the stack is "good" and is an adjective
+s2.w = has && s2.t = VBZ && s1.w == good  # the second word in the stack is the present tense "has" and the first word in the stack is "good" 
+```
+The parsers have 1M - 10M features.
+
+### Evaluation
+To evaluate a parser, the test set was hand-parsed in the treebank. We can write these dependencies as a set of arcs and a dependency type. Then the model will predict those same relations.
+
+![image](https://user-images.githubusercontent.com/3839100/194422477-d982bed4-3fc0-4112-8da5-6193631b93c9.png)
+
+There are two evaluation criteria:
+1. Unlabeled accuracy score (UAS) - the arc (number in columns 1 and 2) is correct
+2. Labeled accuracy score (LAS) - the arc and the label are correct
+
+In the figure above, the UAS is 80% and the LAS is 40%.
