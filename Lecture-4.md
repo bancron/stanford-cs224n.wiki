@@ -194,7 +194,7 @@ Example: "I ate fish"
 ```
 σ: [root]
 β: I ate fish
-A:
+A: {}
 ```
 The only option is to shift.
 ```
