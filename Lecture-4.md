@@ -187,6 +187,52 @@ The parser has:
 
 ![image](https://user-images.githubusercontent.com/3839100/193712670-ea4658a8-2560-448e-aba0-3e82bad83f98.png)
 
+We start with a stack that just has the root symbol, a buffer with the entire sentence, and no arcs. At each point in time we can Shift, which moves the next word onto the stack, we can Left-Arc Reduce, or Right-Arc Reduce. Reduce takes the top two items on the stack, and makes one a dependent of the other. Left-Arc makes *wi* a dependent of *wj*, and Right-Arc makes *wj* a dependent of *wi*. The one that's the dependent disappears from the stack and we add a dependency arc to our arc set A. We typically also specify the grammatical relation connecting the two.
+
+Example: "I ate fish"
+
+```
+σ: [root]
+β: I ate fish
+A:
+```
+The only option is to shift.
+```
+σ: [root] I
+β: ate fish
+A: {}
+```
+New we could reduce, making I a dependent of root, but that would be wrong because I is not the head of the sentence. Instead we should shift again.
+```
+σ: [root] I ate
+β: fish
+A: {}
+```
+Now we can do a Left-Arc reduce to make I a dependent of ate.
+```
+σ: [root] ate
+β: fish
+A: {nsubj(ate -> I)}
+```
+Next we should shift fish onto the stack.
+```
+σ: [root] ate fish
+β: 
+A: {nsubj(ate -> I)}
+```
+And then we can do a Right-Arc reduce, meaning that ate is the object of fish.
+```
+σ: [root] ate
+β: 
+A: {nsubj(ate -> I), obj(ate -> fish)}
+```
+And finally we can do a Right-Arc reduce to say that ate is the root of the whole sentence.
+```
+σ: [root]
+β: 
+A: {nsubj(ate -> I), obj(ate -> fish), root([root] -> ate)}
+```
+Now we've reached the end condition: β is empty and σ has a single (root) element.
 
 ## Neural dependency parsing
 
