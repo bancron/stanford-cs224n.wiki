@@ -36,6 +36,17 @@ For NLP tasks we usually convert the 1-hot features (words) into our embeddings 
 
 ![image](https://user-images.githubusercontent.com/3839100/195933744-81c8f621-b67e-4f60-be88-ebb6a6ab1a9d.png)
 
+Our neural dependency parser is very similar. The lecturer (Manning) found in 2014 that this worked very well despite being very simple. The dense representation allowed it to outperform other greedy parsers in both accuracy and speed.
+
+![image](https://user-images.githubusercontent.com/3839100/195937780-30f67ff1-758a-462b-911b-6fa32954854d.png)
+
+Since then, others, especially Google, built bigger, deeper networks with better hyperparameters, beam search, and **conditional random field** (CRF)-style inference. SyntaxNet and Parsey McParseFace (2016) had even better accuracy.
+
+#### Graph-based dependency parsers
+
+The alternative to a transition-based dependency parser is a graph-based dependency parser. This works by considering every pair of words (including ROOT) and calculating a score for the likelihood that one is a dependent of the other using a **minimal spanning tree** (MST). We need to know more than just what the pair of words are - we want the "context" as well.
+
+In 2017 Manning worked on a neural graph-based dependency parser. It worked 1% better than the best Google neural transition-based dependency parser, but they are much slower (O(n^2) rather than linear).
 
 ### More about neural networks
 
