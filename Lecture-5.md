@@ -57,7 +57,7 @@ The classic view of regularization is slightly outmoded and wrong for neural net
 
 ![image](https://user-images.githubusercontent.com/3839100/195940906-3a22728d-2f07-41a3-80da-336347357af4.png)
 
- We need to work out how much to regularize here with the λ parameter. L2 regularization is not powerful enough, so we will use another technique called **dropout** to avoid **feature co-adaptation**. When training a model, for each batch, for each neuron in the model, you drop 50% of its inputs (zero out elements of the layers). At test time you keep all the model weights but halve them. We avoid features that are only useful in the presence of other features because features are being randomly dropped. This makes each layer a kind of middle ground between Naive Bayes (where all the weights are set independently) and logistics regression models (where weights are set in the context of all the others).
+ We need to work out how much to regularize here with the λ parameter. L2 regularization is not powerful enough, so we will use another technique called **dropout** to avoid **feature co-adaptation**. When training a model, for each batch, for each neuron in the model, you drop 50% of its inputs (zero out elements of the layers). At test time you keep all the model weights but halve them. We avoid features that are only useful in the presence of other features because features are being randomly dropped. This makes each layer a kind of middle ground between Naive Bayes (where all the weights are set independently) and logistic regression models (where weights are set in the context of all the others).
 
 This can be thought of as a form of **model bagging** (like an **ensemble model**). Another way to look at it is that dropout is a strong, feature-dependent regularizer.
 
@@ -131,6 +131,34 @@ So far all we know about is a **fixed-window-based neural classifier**, as we sa
 
 ![image](https://user-images.githubusercontent.com/3839100/195947455-ebf52206-86a5-4aa0-90b8-97ad116d7866.png)
 
-t=1h8m5s
+This precise model was introduced in 2000. It didn't allow for a bigger context, but did have the advantages of distributed representations. Rather than having counts for word sequences which are very sparse, we can use distributed representations of words that predict that semantically similar words should give similar probability distributions.
+
+Improvements over n-gram LM:
+* no sparsity problem
+* less storage space
+Remaining problems:
+* fixed window is too small
+* enlarging this window enlarges W
+* the window can never be large enough
+* words in different positions, x(1) and x(2), are multiplied by completely different weights in W - there is no symmetry in how the words are treated across different positions
+
+We need a neural architecture that can process any length input, and have more sharing of parameters, while still being sensitive to proximity.
 
 ### Recurrent neural networks (RNNs)
+
+![image](https://user-images.githubusercontent.com/3839100/195951690-28ae3eef-a516-4c0a-9e36-988f1dcfe4cf.png)
+
+We have the hidden layer ("hidden state"), but we maintain it over time and feed it back into itself, hence "recurrent". Based on the first word, we compute the hidden representation and predict the next word. Then we feed in the second word and the hidden layer from the previous word to predict the hidden layer above the second word. We repeat this pattern at every time step.
+
+Again, first we convert our 1-hot word vectors into word embeddings. We start with h(0) the initial hidden state, often taken as a vector of zeros. The formula for calculating the next hidden state and prediction is as follows:
+
+![image](https://user-images.githubusercontent.com/3839100/195952197-bc426254-d088-4420-b786-c7a3f44eab50.png)
+
+RNN advantages:
+* can process any length input
+* computation for step t can (in theory) use information from many steps back
+* the model size doesn't increase for longer input context
+* the same weights are applied at every time step, so there is symmetry in how inputs are proccessed
+RNN disadvantages:
+* recurrent computation is slow - we can do matrix-matrix multiplies at each time step, but calculating every time step based on the previous is basically a for loop
+* in practice, it's difficult to access information from many steps back
