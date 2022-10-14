@@ -20,7 +20,7 @@ The classification decisions for a transition are made of a few elements of our 
 
 #### Second win: Deep learning classifiers are non-linear classifiers
 
-A very simple classifier is a **softmax classifier**. Traditional ML classifiers such as Naive Bayes, Support Vector Machines, logistic regression can only give **linear decision boundaries**.
+A very simple classifier is a **softmax classifier**. Traditional ML classifiers such as Naive Bayes, Support Vector Machines, and logistic regression can only give **linear decision boundaries**.
 
 ![image](https://user-images.githubusercontent.com/3839100/195932814-52d9eb33-5530-446b-be3f-48081c237140.png)
 
