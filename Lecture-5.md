@@ -77,7 +77,7 @@ These have exponentials and are slow and expensive to compute. The hard tanh fla
 
 ![image](https://user-images.githubusercontent.com/3839100/195943149-5d9c25b9-cf9b-4ba5-bcff-cc168ea767ef.png)
 
-Logistic and tahn and used in various places (e.g. to get a probability) but are no longer the defaults for making deep networks. ReLU networks train quickly and perform well due to a good gradient backflow. People have also tried "leaky ReLU" where x < 0 is slightly negatively sloped, "parametric ReLU" where the negative part is learned, and "Swish" which dips a bit before becoming linear, but they don't help all that much, so people usually use ReLU.
+Logistic and tahn are used in various places (e.g. to get a probability) but are no longer the defaults for making deep networks. ReLU networks train quickly and perform well due to a good gradient backflow. People have also tried "leaky ReLU" where x < 0 is slightly negatively sloped, "parametric ReLU" where the negative part is learned, and "Swish" which dips a bit before becoming linear, but they don't help all that much, so people usually use ReLU.
 
 #### Parameter initialization
 
