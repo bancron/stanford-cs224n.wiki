@@ -4,9 +4,11 @@
     * [Lecture 2][lecture2] - Word2vec, other word vector classifiers
     * [Lecture 3][lecture3] - Matrix calculus, backpropagation
     * [Lecture 4][lecture4] - Dependency parsing
+    * [Lecture 5][lecture5] - LMs, RNNs
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
 [lecture2]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-2
 [lecture3]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-3
 [lecture4]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-4
+[lecture5]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-5
