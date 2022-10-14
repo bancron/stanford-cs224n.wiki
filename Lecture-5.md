@@ -14,6 +14,27 @@ With a neural approach, we can learn a dense and compact feature representation.
 #### First win: distributed representations
 We represent each word as a d-dimensional vector (word embedding). Similar words are expected to have close vectors. The **part-of-speech** tags (POS) and **dependency labels** are also represented as d-dimensional vectors. NNS (plural noun) should be close to NN (singular noun).
 
+The classification decisions for a transition are made of a few elements of our configuration: the top of the stack, the second word in the stack, the first word of the buffer, and the dependents of the left and right of the elements on the stack that are already in the sets of arcs. For each of those elements, we have the word, the POS, and possibly a dependency arc with a label. We concatenate these all together to get a neural representation of this configuration.
+
+![image](https://user-images.githubusercontent.com/3839100/195932384-d786d9d2-9bac-4040-a155-f0b0d5fb8484.png)
+
+#### Second win: Deep learning classifiers are non-linear classifiers
+
+A very simple classifier is a **softmax classifier**. Traditional ML classifiers such as Naive Bayes, Support Vector Machines, logistic regression can only give **linear decision boundaries**.
+
+![image](https://user-images.githubusercontent.com/3839100/195932814-52d9eb33-5530-446b-be3f-48081c237140.png)
+
+Neural networks can provide nonlinear decision boundaries, which is much more powerful.
+
+![image](https://user-images.githubusercontent.com/3839100/195933042-62acc168-bd79-4b52-b7bb-9623755c2b81.png)
+
+Neural networks have a softmax layer at the top, but below that they have other layers of neural net. The classification decisions are linear w.r.t. the softmax at the top, but nonlinear w.r.t. the original space.
+
+With a simple feed-forward neural net, we start with a dense representation of the input, put it through a hidden layer h = ReLU(Wx + b1), then an output layer y = softmax(Uh + b2). We calculate the log loss and back-propagate that to the embeddings. The inner layer moves the inputs around in an intermediate layer vector space so it can be easily classified with a (linear) softmax.
+
+For NLP tasks we usually convert the 1-hot features (words) into our embeddings (dense input layer).
+
+![image](https://user-images.githubusercontent.com/3839100/195933744-81c8f621-b67e-4f60-be88-ebb6a6ab1a9d.png)
 
 
 ### More about neural networks
