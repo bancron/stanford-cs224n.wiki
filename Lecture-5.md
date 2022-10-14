@@ -50,6 +50,22 @@ In 2017 Manning worked on a neural graph-based dependency parser. It worked 1% b
 
 ### More about neural networks
 
+#### Regularization
+We are building model with a huge number of parameters. Almost all neural models have a **regularized** loss function over all parameters θ, e.g. L2 regularization. The regularization term sums the square of every parameter in the model. This means that parameters will only be nonzero if they're useful. (The penalty is calculated once per parameter rather than once for each example.) We do this to prevent **overfitting** when we have a lot of features. Overfitting is when the training error continues to decrease, but on new data (test data) the error eventually starts getting worse - the parameters of the model are very good at predicting the training examples, but don't generalize to new examples.
+
+The classic view of regularization is slightly outmoded and wrong for neural networks. For modern large neural networks, hugely overfitting on the training data isn't a problem, but we nonetheless need regularization to make sure that the models generalize well to independent test data.
+
+![image](https://user-images.githubusercontent.com/3839100/195940906-3a22728d-2f07-41a3-80da-336347357af4.png)
+
+ We need to work out how much to regularize here with the λ parameter. L2 regularization is not powerful enough, so we will use another technique called **dropout** to avoid **feature co-adaptation**. When training a model, for each batch, for each neuron in the model, you drop 50% of its inputs (zero out elements of the layers). At test time you keep all the model weights but halve them. We avoid features that are only useful in the presence of other features because features are being randomly dropped. This makes each layer a kind of middle ground between Naive Bayes (where all the weights are set independently) and logistics regression models (where weights are set in the context of all the others).
+
+This can be thought of as a form of **model bagging** (like an **ensemble model**). Another way to look at it is that dropout is a strong, feature-dependent regularizer.
+
+#### Vectorization
+
+Use vectors and matrices, not for loops! You get a speed gain of an order of magnitude on a CPU (and two orders of magnitude on a GPU).
+
+
 ### Language models (LMs)
 
 ### Recurrent neural networks (RNNs)
