@@ -117,6 +117,20 @@ Note that for a 4-gram language model, the numerator uses 4-grams and trigrams i
 
 Realistically we will have sparsity problems - for many word sequences, that sequence never occurred in the training data, so the numerator would be zero. A partial solution is to add a small delta to every count (**smoothing**). In addition, it might be that the denominator also never occurs and is zero. We can shorten the context (**backoff**), backing off to a trigram and then bigram and then unigram model. Note that increasing *n* makes the sparsity worse. Typically we can't have *n* greater than 5.
 
-There is also a problem with storage space. We need counts of every single n-gram we saw in the corpus.
+There is also a problem with storage space. We need counts of every single n-gram we saw in the corpus. We needed to run in the cloud to hold these huge tables. Neural net models can be massively more compact. But the n-gram models are very simple and fast - we can build a simple trigram language model over a 1.7 million word corpus (Reuters) in a few seconds on a laptop.
+
+Once we've done that, we can start generating text. "today the ___" -> company: 0.153, bank: 0.153, price: 0.077, italian: 0.039, emirate: 0.039, .... (We can see that these are pretty coarse estimates of something that occurred 3 times, something that occurred twice, and something that occurred once in the corpus.) Based on this, we sample a word from that probability distribution - let's say we sample "price".
+
+"the price ___" -> of: 0.308, for: 0.050, it: 0.046, .... Let's say we sample "of". Now condition on "price of ___". Eventually we get a sentence like "today the price of gold per ton , while production of shoe lasts and shoe industry , the bank intervened just after it considered and rejected an imf demand to rebuild depleted european stocks , sept 30 end primary 76 cts a share ."
+
+This is surprisingly grammatical, but incoherent and nonsensical. We will need more than three words at a time if we want to model language well.
+
+#### Neural language models
+
+So far all we know about is a **fixed-window-based neural classifier**, as we saw in NER previously. We will discard the further away words, then convert the words to embeddings, concatenate the word embeddings, put them through a hidden layer, and put a softmax classifier over our vocabulary at the end.
+
+![image](https://user-images.githubusercontent.com/3839100/195947455-ebf52206-86a5-4aa0-90b8-97ad116d7866.png)
+
+
 
 ### Recurrent neural networks (RNNs)
