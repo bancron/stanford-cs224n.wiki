@@ -95,7 +95,7 @@ On the other hand, we can use a constant learning rate. Try around 0.001 to star
 
 More formally, given a sequence of words x(1), x(2), ..., x(t), compute the probability distribution of the next word x(t+1): P(x(t+1) | x(t), ..., x(1)). A system that does this is a **language model**.
 
-We can also think of this as *assigning probability to a piece of text*.-
+We can also think of this as *assigning probability to a piece of text*.
 
 Language models are the cornerstone of language technology. For example, suggesting the next word when typing on your phone or in a Google doc. The one in Google docs works much better than the one on your phone so that the phone version can run quickly and with low memory usage.
 
