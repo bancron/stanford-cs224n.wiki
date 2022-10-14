@@ -136,6 +136,7 @@ This precise model was introduced in 2000. It didn't allow for a bigger context,
 Improvements over n-gram LM:
 * no sparsity problem
 * less storage space
+
 Remaining problems:
 * fixed window is too small
 * enlarging this window enlarges W
@@ -159,6 +160,7 @@ RNN advantages:
 * computation for step t can (in theory) use information from many steps back
 * the model size doesn't increase for longer input context
 * the same weights are applied at every time step, so there is symmetry in how inputs are proccessed
+
 RNN disadvantages:
 * recurrent computation is slow - we can do matrix-matrix multiplies at each time step, but calculating every time step based on the previous is basically a for loop
 * in practice, it's difficult to access information from many steps back
