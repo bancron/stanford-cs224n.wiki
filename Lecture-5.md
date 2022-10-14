@@ -162,3 +162,5 @@ RNN advantages:
 RNN disadvantages:
 * recurrent computation is slow - we can do matrix-matrix multiplies at each time step, but calculating every time step based on the previous is basically a for loop
 * in practice, it's difficult to access information from many steps back
+
+Next time we will talk about more advanced neural networks that are able to more effectively access past context.
