@@ -91,4 +91,32 @@ On the other hand, we can use a constant learning rate. Try around 0.001 to star
 
 ### Language models (LMs)
 
+**Language modeling** refers to the task of *predicting what word comes next*. E.g. "the students open their ___". Books? Laptops? Exams?
+
+More formally, given a sequence of words x(1), x(2), ..., x(t), compute the probability distribution of the next word x(t+1): P(x(t+1) | x(t), ..., x(1)). A system that does this is a **language model**.
+
+We can also think of this as *assigning probability to a piece of text*.-
+
+Language models are the cornerstone of language technology. For example, suggesting the next word when typing on your phone or in a Google doc. The one in Google docs works much better than the one on your phone so that the phone version can run quickly and with low memory usage.
+
+#### N-grams
+
+How can we learn a language model (traditionally, without deep learning)? For several decades we used **n-gram** language models. An n-gram is a chunk of n consecutive words. They are called *unigrams* (n=1), *bigrams* (n=2), *trigrams* (n=3), and then the number e.g. 4-grams (n=4) for n=4 and above.
+
+First we make the **Markov assumption** that the word x(t+1) depends only on the preceding n-1 words rather than all previous words.
+
+![image](https://user-images.githubusercontent.com/3839100/195945589-334db635-4b68-46e4-a46d-061317b3ae30.png)
+
+To get these probabilities, we count words in a large corpus and calculate count(x(t+1), x(t), ... x(t-n+2)) / count(x(t), ..., x(t-n+2)), i.e. the count of the n-gram divided by the count of the (n-1)-gram.
+
+Suppose we are learning a 4-gram language model. Our input is "as the proctor started the clock, the students open their ____". First we discard everything before "students". P(w|students opened their) = count(students opened their w) / count(students opened their).
+
+![image](https://user-images.githubusercontent.com/3839100/195945994-554c891b-10f3-4dc5-9beb-a1523b48d2c4.png)
+
+Note that for a 4-gram language model, the numerator uses 4-grams and trigrams in the denominator. (This differs from the terminology for Markov models, so this would correspond to a third order Markov model.) This is related to Naive Bayes, but differs in a couple of ways. First, Naive Bayes works out the probability of a word independent of its neighbors - it is a unigram model. Second, the classifier learns a different set of unigram counts for every class in the classifier, so effectively it has class-specific unigram language models. 
+
+Realistically we will have sparsity problems - for many word sequences, that sequence never occurred in the training data, so the numerator would be zero. A partial solution is to add a small delta to every count (**smoothing**). In addition, it might be that the denominator also never occurs and is zero. We can shorten the context (**backoff**), backing off to a trigram and then bigram and then unigram model. Note that increasing *n* makes the sparsity worse. Typically we can't have *n* greater than 5.
+
+There is also a problem with storage space. We need counts of every single n-gram we saw in the corpus.
+
 ### Recurrent neural networks (RNNs)
