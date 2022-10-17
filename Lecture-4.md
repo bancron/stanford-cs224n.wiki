@@ -102,10 +102,10 @@ Compare this to the grammars used in e.g. compilers: they are made to be unambig
 
 #### Coordination scope ambiguity
 
-* Shuttle veteran and longtime NASA executive Fred Gregory appointed to bard.
-    * [Shuttle veteran] and [longtime NASA executive Fred Gregory] appointed to bard.
+* Shuttle veteran and longtime NASA executive Fred Gregory appointed to board.
+    * [Shuttle veteran] and [longtime NASA executive Fred Gregory] appointed to board.
         * 2 people
-    * [Shuttle veteran and longtime NASA executive Fred Gregory] appointed to bard.
+    * [Shuttle veteran and longtime NASA executive Fred Gregory] appointed to board.
         * 1 person
 
 * Doctor: no heart, cognitive issues
