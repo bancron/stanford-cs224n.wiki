@@ -34,7 +34,7 @@ If we have a multivariable function f(x, y) and two single variable functions x(
 
 The final output is f(x(t), y(t)).
 
-We can generalize this to many pieces. We have one Wh matrix, and we use this to update the hidden state across time 1 ... time t. This has many outward branches, and we will sum the gradient path at each one. But the gradient path just uses Wh at each position, so ∂Wh at time i / ∂Wh is just equal to 1.
+We can generalize this to many pieces. We have one Wh matrix, and we use this to update the hidden state across time 1 ... time t. This has many outward branches, and we will sum the gradient path at each one. But the gradient path just uses Wh at each position, so (∂Wh at time i) / ∂Wh is just equal to 1.
 
 ![image](https://user-images.githubusercontent.com/3839100/196287049-1f56229b-179c-4c60-95ea-4920e4100e35.png)
 
