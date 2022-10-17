@@ -74,14 +74,14 @@ Traditional n-gram language models have a perplexity of over 100; very good ones
     * Spelling and grammar correction
     * ...
 
-Review: 
+Recall that: 
 
-* A language model is a system that predicts the next word
+* A language model is a system that predicts the next word.
 
-* An RNN is a family of neural networks that take sequential that
+* An RNN is a family of neural networks that:
     * take sequential input of any length
     * apply the same weights on each step
-    * can optionall produce outpun on each step
+    * and can optionally produce output on each step.
 
 These are not equivalent. RNNs are a great way to build an LM, but they are also useful for many other tasks.
 
