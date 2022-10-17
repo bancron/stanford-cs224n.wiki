@@ -14,7 +14,7 @@ We take a sequence of words, convert them to word embeddings, and then run the r
 
 How do we train this? We take a large corpus of text (long sequence of words). We feed it into the RNN-LM: take prefixes of that sequence, and based on the prefix, calculate the probability distribution of the word that comes next. Then we train the model using the loss function **cross-entropy loss**, the the negative log likelihood, between the predicted word and the true next word. Then we average this over all time steps to get the overall loss for the entire training set.
 
-![image](https://user-images.githubusercontent.com/3839100/196284628-96b99acd-e34a-4ce0-8d97-808ebe0ab1d5.png)
+![image](https://user-images.githubusercontent.com/3839100/196286219-890dd622-3973-46ad-9a2d-c67c48d91630.png)
 
 This is known as "**teacher forcing**". We will start with a prefix (e.g. "the students"), then predict one time step forward. After that we set the prefix to e.g. "the students opened": resetting the state to what actually happened in the corpus (ignoring, for example, if the model did not predict "opened"). 
 
@@ -26,7 +26,25 @@ What is the derivative of Jt(θ) w.r.t. the *repeated* weight matrix Wh? We look
 
 ![image](https://user-images.githubusercontent.com/3839100/196286036-7a1f81f9-de74-483a-8e33-32b6a9bc9fb3.png)
 
-The gradient w.r.t. a repeated weight is the sum of the gradient w.r.t. each time it appears.
+The gradient w.r.t. a repeated weight is the sum of the gradient w.r.t. each time it appears. Note that this doesn't mean that it is t times ∂Jt/∂Wh, because Wh is used repeatedly through the sequence, and each time a new upstream gradient is fed into it, so each value in the sum is completely different.
+
+If we have a multivariable function f(x, y) and two single variable functions x(t) and y(t), the multivariable chain rule ("gradients sum at outward branches") says:
+
+![image](https://user-images.githubusercontent.com/3839100/196286736-1bf03c34-1cb0-4f0c-8dea-e5ab04b6012f.png)
+
+The final output is f(x(t), y(t)).
+
+We can generalize this to many pieces. We have one Wh matrix, and we use this to update the hidden state across time 1 ... time t. This has many outward branches, and we will sum the gradient path at each one. But the gradient path just uses Wh at each position, so ∂Wh at time i / ∂Wh is just equal to 1.
+
+![image](https://user-images.githubusercontent.com/3839100/196287049-1f56229b-179c-4c60-95ea-4920e4100e35.png)
+
+We work out derivatives w.r.t. the hidden layer, then w.r.t. Wh at the last time step (one update for Wh), then the t-1 time step (another update for Wh) which we sum onto Wh. We continue this all the way to the beginning to create a total update for Wh. This is called "backpropagation through time".
+
+![image](https://user-images.githubusercontent.com/3839100/196287621-00d87304-cd96-4103-95ab-2c78058a47cd.png)
+
+We want to accumulate all the updates and then apply them all once at the end rather than changing the Wh matrix as we go; the latter would be invalid because the forward calculations were done with the constant Wh from the preceding state.
+
+If we are doing this for sentences we can go back to the beginning of the sentence. If the data is much longer than a sentence, we may do truncated backpropagation, which chooses some constant (e.g. 20) and only updates the Wh matrix back that many steps.
  
 ## Other uses of RNNs
 
