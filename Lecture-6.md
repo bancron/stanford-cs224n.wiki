@@ -4,7 +4,7 @@ Lecture video: [link](https://www.youtube.com/watch?v=0LixFSa7yts&list=PLoROMvod
 
 ## RNN Language Models
 
-Recall that last lecture we learned about language models, n-gram language models, and recurrent neural networks (RNNs).
+Last lecture we learned about language models, n-gram language models, and recurrent neural networks (RNNs).
 
 ![image](https://user-images.githubusercontent.com/3839100/195952197-bc426254-d088-4420-b786-c7a3f44eab50.png)
 
