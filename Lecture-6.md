@@ -64,6 +64,35 @@ A simpler way to look at this is that the perplexity is simply the cross-entropy
 
 Traditional n-gram language models have a perplexity of over 100; very good ones can get as low as 67. Increasingly complex RNNs can get a perplexity in the 60s, LSTMs (**long short term memory**, to be covered soon) can get the perplexity as low as 30. Some words are extremely determined, e.g. "he gave her a napkin and she said thank" -> "you", but some are very underdetermined, e.g. "he looked out the window and saw a" -> ??. No LM in the world could get that right consistently.
 
+#### Why should we care about language modeling?
+
+* Language modeling is a benchmark task to help us measure our progress on understanding language, both the structure of language and the structure of the real world.
+* Language modeling is a subcomponent of many NLP tasks, especially those involving generating text or estimating the probability of text.
+    * Predictive typing
+    * Speech recognition
+    * Handwriting recognition
+    * Spelling and grammar correction
+    * ...
+
+Review: 
+
+* A language model is a system that predicts the next word
+
+* An RNN is a family of neural networks that take sequential that
+    * take sequential input of any length
+    * apply the same weights on each step
+    * can optionall produce outpun on each step
+
+These are not equivalent. RNNs are a great way to build an LM, but they are also useful for many other tasks.
+
+Sequence tagging: take a sequence of words and tag them with parts of speech (determiner, adjective, noun, etc.).
+
+Sentiment classification: classify a sentence as positive or negative in meaning. One basic idea is to run the LSTM through the entire sentence, then take the final hidden state as an encoding of the sentence. Put another classifier at the end to classify the final hidden state. We can do better than this by feeding every hidden state into the sentence encoding classifier: take the elementwise max or elementwise mean of all hidden states.
+
+Language encoder module: used for question answering, machine translation, and many other tasks. Similarly to the previous example, we take the final hidden state, or the composition of all of them, and combine them with lots of other neural architecture to get the answer to a question.
+
+Speech recognition: used to decode audio signal into text. We take some function over the input signal (itself likely a neural net) as the initial hidden state of the RNN-LM, then feed it the start symbol and generate text. This is an example of a **conditional language model**. These are also used in text classification tasks and for machine translation.
+
 ## Exploding and vanishing gradients
 
 ## LSTMs
