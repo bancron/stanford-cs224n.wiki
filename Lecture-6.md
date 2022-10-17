@@ -48,10 +48,24 @@ If we are doing this for sentences we can go back to the beginning of the senten
  
 ## Other uses of RNNs
 
+#### Text generation
+
+As with an n-gram language model, we can generate text by repeated sampling. We start with an initial state (normally a zero vector) and an initial input, e.g. the first word or nothing (to generate entire sentences from scratch). If we want to do the latter, we use a beginning-of-sequence token for the initial input. At each time step we sample to choose some word, then take that word and use it at the input at the next time step. We end by using an end-of-sequence symbol and waiting until that symbol is generated. This will generate text in different styles based on the data that the LM was trained on.
+
+As compared to an n-gram LM, training the RNN will be much slower, but text generation from the model will be much faster.
+
+#### Evaluating LMs
+
+The standard evaluation metric for language models is **perplexity**. We take text (which was not in the training data), condition on the first t words and calculate the probability of the actual next word, repeating at each position. Then take the inverse of that probability and raise it to 1/T (where T is the total number of words). This is the geometric mean of the inverse probabilities.
+
+A simpler way to look at this is that the perplexity is simply the cross-entropy loss J(θ), exponentiated. Note that lower perplexity is better. If the perplexity is N, this is equivalent to the uncertainty of tossing an N-sided die and having it come up 1.
+
+![image](https://user-images.githubusercontent.com/3839100/196290414-39e9b97b-2070-422f-a3c5-ef905e90496b.png)
+
+Traditional n-gram language models have a perplexity of over 100; very good ones can get as low as 67. Increasingly complex RNNs can get a perplexity in the 60s, LSTMs (**long short term memory**, to be covered soon) can get the perplexity as low as 30. Some words are extremely determined, e.g. "he gave her a napkin and she said thank" -> "you", but some are very underdetermined, e.g. "he looked out the window and saw a" -> ??. No LM in the world could get that right consistently.
+
 ## Exploding and vanishing gradients
 
 ## LSTMs
 
 ## Bidirectional and multi-layer RNNs
-
-18m11s
