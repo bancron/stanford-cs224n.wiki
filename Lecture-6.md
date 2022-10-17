@@ -95,6 +95,12 @@ Speech recognition: used to decode audio signal into text. We take some function
 
 ## Exploding and vanishing gradients
 
+These are a couple of issues we run into in practice when implementing the simple RNN we just discussed.
+
+At the end of our sequence we have some loss, and we want to backpropagate it along the entire sequence. With a long sequence we will calculate this for the earlier steps by taking a long product of terms of the chain rule. As we do these multiplications we encounter partials that are small, so as we go along, the gradient gets smaller and smaller. Since we have no upstream gradient, we won't be changing the early terms at all. This is known as the **vanishing gradient problem**.
+
+t=39m23s
+
 ## LSTMs
 
 ## Bidirectional and multi-layer RNNs
