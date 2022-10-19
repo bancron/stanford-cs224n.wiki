@@ -138,4 +138,6 @@ But how can we fix the vanishing gradient problem? In a vanilla RNN, the hidden 
 ## Long Short-Term Memory RRNs (LSTMs)
 This is a type of RNN proposed in 1997 by Hochreiter and Schmidhuber as a solution to the vanishing gradients problem (but this was missing a critical part, the forget gate, until Gers et al. (2000)).
 
+On step *t*, there are two hidden vectors: a **hidden state** h(t) and a **cell state** c(t). (These are named a bit strangely; in some sense the cell state is more like the hidden state of an RNN.) Both vectors are of length n. The cell stores *long-term information*, much like RAM in a computer. The LSTM can read, erase, and write information into the cell. The selection of which information is erased/written/read is controlled by three corresponding **gates**, which are also vectors of length n. On each time step, each element of the gate vector is a probability between 0 (closed) and 1 (open), to specify how much we erase/write/read. The gates are dynamic: their value is computed based on the current context.
+
 ## Bidirectional and multi-layer RNNs
