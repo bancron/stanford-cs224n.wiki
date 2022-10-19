@@ -99,7 +99,31 @@ These are a couple of issues we run into in practice when implementing the simpl
 
 At the end of our sequence we have some loss, and we want to backpropagate it along the entire sequence. With a long sequence we will calculate this for the earlier steps by taking a long product of terms of the chain rule. As we do these multiplications we encounter partials that are small, so as we go along, the gradient gets smaller and smaller. Since we have no upstream gradient, we won't be changing the early terms at all. This is known as the **vanishing gradient problem**.
 
-t=39m23s
+![image](https://user-images.githubusercontent.com/3839100/196820857-d9356ef7-6eae-49e5-93c7-69737cef1c07.png)
+
+#### (A sketch of) a proof of this problem
+
+What follows is a basic sketch of a proof that this occurs. Suppose our nonlinearity were just the identity function. When we calculate the partials of the hidden state w.r.t. the previous hidden state, we can use the chain rule. Since σ is the identity function, the σ goes away, and only the first term involves h at time (t-1), so the later terms go away, and our gradient ends up as Wh.
+
+What about figuring out the partial some time away, the partial of time step i w.r.t. j? We end up with the product of the partials of successive timesteps. Each of those is Wh, so we get Wh raised to the l'th power. If Wh is "small", this term gets vanishingly small as our sequence length increases.
+
+![image](https://user-images.githubusercontent.com/3839100/196821463-c3c4d840-a716-457c-967c-a860f2b083ea.png)
+
+A matrix is "small" if its eigenvalues are all less than 1 (a sufficient but not necessary condition). We can rewrite the partials of Wh^l using the eigenvectors of Wh as a basis. If we do that, we end up getting the eigenvalues raised to the l'th power, which approaches zero as the sequence length grows.
+
+![image](https://user-images.githubusercontent.com/3839100/196821696-ab950b00-ecc4-4572-8c92-00d4a2f87679.png)
+
+In reality σ is a nonlinearity, hence why this is just a sketch of a proof.
+
+If we look at the influence of time steps far in the future on the representations earlier in the sentence at time t. The gradient signal from far away is lost because it's much smaller than the gradient signal from close-by. These simple RNNs are very good at modeling near effects, and bad at modeling long-term effects.
+
+#### An example
+
+Suppose we have a long piece of text:
+
+When she tried to print her tickets, she found that that the printer was out of toner. She went to the stationery store to buy more toner. It was very overpriced. After installing the toner into the printer, she finally printed her ___.
+
+As a human we know that the answer is "tickets". For an RNN to learn from this training example, it would have to carry the dependency between "tickets" on the seventh step all the way to the target word "tickets" at the end. The gradient update is sent backwards through all the hidden states, but the gradient signal will be too weak to learn that dependency. In practice, the model is unable to predict similar long-distance dependencies at test time.
 
 ## LSTMs
 
