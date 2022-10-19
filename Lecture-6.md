@@ -140,4 +140,9 @@ This is a type of RNN proposed in 1997 by Hochreiter and Schmidhuber as a soluti
 
 On step *t*, there are two hidden vectors: a **hidden state** h(t) and a **cell state** c(t). (These are named a bit strangely; in some sense the cell state is more like the hidden state of an RNN.) Both vectors are of length n. The cell stores *long-term information*, much like RAM in a computer. The LSTM can read, erase, and write information into the cell. The selection of which information is erased/written/read is controlled by three corresponding **gates**, which are also vectors of length n. On each time step, each element of the gate vector is a probability between 0 (closed) and 1 (open), to specify how much we erase/write/read. The gates are dynamic: their value is computed based on the current context.
 
+#### LSTM equations
+We have a sequence of inputs x(t), and we will compute a sequence of hidden states h(t) and cell states c(t). On time step t, we compute the gate values using an equation identical to the equation for simple RNNs. The **forget gate** controls what is kept vs forgotten from the previous state. The **input gate** controls what parts of the new cell contents are written to the cell. The **output gate** controls what parts of the cell are output to the hidden state. We use the logistic function to bound this to a probability distribution. Each gate has its own parameters: the forget gate has a forgetting weight matrix W, a forgetting bias, and a forgetting multiplier of the input.
+
+t=56m06s
+
 ## Bidirectional and multi-layer RNNs
