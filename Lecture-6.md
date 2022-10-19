@@ -125,6 +125,17 @@ When she tried to print her tickets, she found that that the printer was out of 
 
 As a human we know that the answer is "tickets". For an RNN to learn from this training example, it would have to carry the dependency between "tickets" on the seventh step all the way to the target word "tickets" at the end. The gradient update is sent backwards through all the hidden states, but the gradient signal will be too weak to learn that dependency. In practice, the model is unable to predict similar long-distance dependencies at test time.
 
-## LSTMs
+#### Exploding gradients
+
+If a gradient becomes too big, then the stochastic gradient descent (SGD) update step becomes too big. Remember that the update is the product of the learning rate and the gradient. The parameter update can be arbitrarily large. This can cause a bad update where we take too large a step and reach a weird and bad parameter configuration (with a large loss). In the worst case, this will result in Inf or NaN in the network and we'll have to restart training from an earlier checkpoint.
+
+![image](https://user-images.githubusercontent.com/3839100/196822556-b123c21d-31f7-42d6-858a-85acaeabb631.png)
+
+The solution to this one is gradient clipping. If the norm of the gradient is greater than some threshold, scale it down before applying the SGD update. We choose some reasonable number, commonly 20 or so, and scale the gradient down if it is above that threshold: moving in the same direction but taking a smaller step.
+
+But how can we fix the vanishing gradient problem? In a vanilla RNN, the hidden state is constantly being *rewritten*. It's being changed in a multiplicative manner by multiplying it by Wh and putting it through a nonlinearity. If we could more flexibly maintain a separate memory, this would allow us to preserve information.
+
+## Long Short-Term Memory RRNs (LSTMs)
+This is a type of RNN proposed in 1997 by Hochreiter and Schmidhuber as a solution to the vanishing gradients problem (but this was missing a critical part, the forget gate, until Gers et al. (2000)).
 
 ## Bidirectional and multi-layer RNNs
