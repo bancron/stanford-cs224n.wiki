@@ -143,6 +143,20 @@ On step *t*, there are two hidden vectors: a **hidden state** h(t) and a **cell 
 #### LSTM equations
 We have a sequence of inputs x(t), and we will compute a sequence of hidden states h(t) and cell states c(t). On time step t, we compute the gate values using an equation identical to the equation for simple RNNs. The **forget gate** controls what is kept vs forgotten from the previous state. The **input gate** controls what parts of the new cell contents are written to the cell. The **output gate** controls what parts of the cell are output to the hidden state. We use the logistic function to bound this to a probability distribution. Each gate has its own parameters: the forget gate has a forgetting weight matrix W, a forgetting bias, and a forgetting multiplier of the input.
 
+Then to calculate the new cell content, we calculate a candidate update using the same simple RNN equation (but with a tanh nonlinearity, which is balanced around 0). We want to remember some, but likely not all, of the contents of the cell from previous time steps, and store some, but likely not all, of the value that we calculated as the new cell update. We take the previous cell context's Hadamard product (multiplying elementwise) with the forget vector, plus the Hadamard product of the input gate and the candidate cell update. For the new hidden state, we calculate which parts of the cell to expose in the hidden state with the Hadamard product of the tanh of the cell and the output gate. This is put through the softmax layer to generate the new output of the LSTM. All of these are vectors of the same length n.
+
+![image](https://user-images.githubusercontent.com/3839100/197067296-0cfc9537-8177-44e8-b4b9-e5e47411adce.png)
+
+The candidate update and the forget input and output gates have a very similar form, and none depend on each other, so all four can be calculated in parallel.
+
+Now let's look at the traditional visual representation of an LSTM.
+
+![image](https://user-images.githubusercontent.com/3839100/197068318-b5dab4f8-9f20-4572-af61-f65e7dc85385.png)
+
+The cell state from time step t-1 is passed directly through to be the cell state at time t with only a little change - some is being forgotten by the forget gate, and something is added to the cell. Note the plus sign: new information is being added with `+`. This is the secret to the LSTM. Modifying hidden state via multiplication, as in the vanilla RNN, makes it difficult to learn to preserve information in the hidden state over a long period of time. It's very easy to store information in the cell (and delete it via the forget gate).
+
+Standard practice with LSTMs is to set the forget gate to a 1 vector (forget nothing), and then let the model learn when to forget. In practice, LSTMs can preserve information for about 100 timesteps rather than about 7 for a vanilla RNN.
+
 t=56m06s
 
 ## Bidirectional and multi-layer RNNs
