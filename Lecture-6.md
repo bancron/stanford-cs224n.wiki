@@ -157,7 +157,7 @@ The cell state from time step t-1 is passed directly through to be the cell stat
 
 Standard practice with LSTMs is to set the forget gate to a 1 vector (forget nothing), and then let the model learn when to forget. In practice, LSTMs can preserve information for about 100 time steps rather than about 7 for a vanilla RNN. This is enormously useful for many NLP tasks. LSTM doesn't *guarantee* that there are no vanishing or exploding gradients, but it does provide an easier way for the model to learn long-distance dependencies.
 
-The name comes from the idea that the hidden state of an RNN is equivalent to short-term memory, but it was a very short short-term memory. LSTM refers to a "longer" short term memory.
+The name comes from the idea that the hidden state of an RNN is equivalent to human short-term memory, but it was a very short short-term memory. LSTM refers to a "longer" short term memory.
 
 #### Real-world success
 
