@@ -105,7 +105,7 @@ At the end of our sequence we have some loss, and we want to backpropagate it al
 
 What follows is a basic sketch of a proof that this occurs. Suppose our nonlinearity were just the identity function. When we calculate the partials of the hidden state w.r.t. the previous hidden state, we can use the chain rule. Since σ is the identity function, the σ goes away, and only the first term involves h at time (t-1), so the later terms go away, and our gradient ends up as Wh.
 
-What about figuring out the partial some time away, the partial of time step i w.r.t. j? We end up with the product of the partials of successive timesteps. Each of those is Wh, so we get Wh raised to the l'th power. If Wh is "small", this term gets vanishingly small as our sequence length increases.
+What about figuring out the partial some time away, the partial of time step i w.r.t. j? We end up with the product of the partials of successive time steps. Each of those is Wh, so we get Wh raised to the l'th power. If Wh is "small", this term gets vanishingly small as our sequence length increases.
 
 ![image](https://user-images.githubusercontent.com/3839100/196821463-c3c4d840-a716-457c-967c-a860f2b083ea.png)
 
@@ -155,8 +155,19 @@ Now let's look at the traditional visual representation of an LSTM.
 
 The cell state from time step t-1 is passed directly through to be the cell state at time t with only a little change - some is being forgotten by the forget gate, and something is added to the cell. Note the plus sign: new information is being added with `+`. This is the secret to the LSTM. Modifying hidden state via multiplication, as in the vanilla RNN, makes it difficult to learn to preserve information in the hidden state over a long period of time. It's very easy to store information in the cell (and delete it via the forget gate).
 
-Standard practice with LSTMs is to set the forget gate to a 1 vector (forget nothing), and then let the model learn when to forget. In practice, LSTMs can preserve information for about 100 timesteps rather than about 7 for a vanilla RNN.
+Standard practice with LSTMs is to set the forget gate to a 1 vector (forget nothing), and then let the model learn when to forget. In practice, LSTMs can preserve information for about 100 time steps rather than about 7 for a vanilla RNN. This is enormously useful for many NLP tasks. LSTM doesn't *guarantee* that there are no vanishing or exploding gradients, but it does provide an easier way for the model to learn long-distance dependencies.
 
-t=56m06s
+The name comes from the idea that the hidden state of an RNN is equivalent to short-term memory, but it was a very short short-term memory. LSTM refers to a "longer" short term memory.
+
+#### Real-world success
+
+From their inception in 1997-2000, it took until 2013-2015 for LSTM to start achieving state-of-the-art results. Successful tasks include handwriting recognition, speech recognition, machine translation, parsing, and image capturing, as well as language models. LSTMs became the dominant approach for most NLP tasks.
+
+As of 2021, other approaches such as Transformers have become dominant for many other tasks.
+
+#### More on vanishing and exploding gradients
+Vanishing and exploding gradients are not just a problem for RNNs. All neural architectures, including **feed-forward** and **convolutional**, can experience this problem, especially very deep ones. Due to long sequences of applications of the chain rule, the gradient can become vanishingly small as it backpropagates, which makes them train very slowly. There has been a lot of effort to come up with new architectures that allow more efficient learning in deep networks. A common way to do that is to allow more direct connections (thus allowing the gradient to flow).
+
+One example is **residual connections**, also known as ResNet, whose default behavior is to preserve the input. There are also **dense connections**, also known as DenseNet, which adds skip connections forward to every layer. Another example is **highway connections**, also known as HighwayNet, which is similar to ResNet, but adds an extra gate deciding how much of the input to send along the highway versus how much to put through a neural net layer. HighwayNet is inspired by LSTMs but applied to deep feedforward or convolutional networks.
 
 ## Bidirectional and multi-layer RNNs
