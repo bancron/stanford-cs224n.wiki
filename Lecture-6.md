@@ -147,7 +147,7 @@ Then to calculate the new cell content, we calculate a candidate update using th
 
 ![image](https://user-images.githubusercontent.com/3839100/197067296-0cfc9537-8177-44e8-b4b9-e5e47411adce.png)
 
-The candidate update and the forget input and output gates have a very similar form, and none depend on each other, so all four can be calculated in parallel.
+The candidate update and the forget input and output gates have a very similar form, and none depend on each other, so all four can be calculated in parallel. The gates are learned - each W, U, and b is simultaneously trained by backpropagation.
 
 Now let's look at the traditional visual representation of an LSTM.
 
@@ -169,5 +169,9 @@ As of 2021, other approaches such as Transformers have become dominant for many 
 Vanishing and exploding gradients are not just a problem for RNNs. All neural architectures, including **feed-forward** and **convolutional**, can experience this problem, especially very deep ones. Due to long sequences of applications of the chain rule, the gradient can become vanishingly small as it backpropagates, which makes them train very slowly. There has been a lot of effort to come up with new architectures that allow more efficient learning in deep networks. A common way to do that is to allow more direct connections (thus allowing the gradient to flow).
 
 One example is **residual connections**, also known as ResNet, whose default behavior is to preserve the input. There are also **dense connections**, also known as DenseNet, which adds skip connections forward to every layer. Another example is **highway connections**, also known as HighwayNet, which is similar to ResNet, but adds an extra gate deciding how much of the input to send along the highway versus how much to put through a neural net layer. HighwayNet is inspired by LSTMs but applied to deep feedforward or convolutional networks.
+
+Although vanishing/exploding gradients are a general problem, they are particularly unstable in RNNs due the repeated multiplication by the *same* weight matrix.
+
+In practice it is essentially never preferable to use a simple RNN over an LSTM.
 
 ## Bidirectional and multi-layer RNNs
