@@ -153,7 +153,7 @@ Now let's look at the traditional visual representation of an LSTM.
 
 ![image](https://user-images.githubusercontent.com/3839100/197068318-b5dab4f8-9f20-4572-af61-f65e7dc85385.png)
 
-The cell state from time step t-1 is passed directly through to be the cell state at time t with only a little change - some is being forgotten by the forget gate, and something is added to the cell. Note the plus sign: new information is being added with `+`. This is the secret to the LSTM. Modifying hidden state via multiplication, as in the vanilla RNN, makes it difficult to learn to preserve information in the hidden state over a long period of time. It's very easy to store information in the cell (and delete it via the forget gate).
+The cell state from time step t-1 is passed directly through to be the cell state at time t with only a little change - some is being forgotten by the forget gate, and something is added to the cell. Note the plus sign: new information is being added with `+`. This is the secret to the LSTM. Modifying hidden state via multiplication, as in the vanilla RNN, makes it difficult to learn to preserve information in the hidden state over a long period of time. It's very easy to store information in the cell (and delete it via the forget gate). (Note that the times symbol `x` in the above diagram is really the Hadamard product, not a matrix multiplication.)
 
 Standard practice with LSTMs is to set the forget gate to a 1 vector (forget nothing), and then let the model learn when to forget. In practice, LSTMs can preserve information for about 100 time steps rather than about 7 for a vanilla RNN. This is enormously useful for many NLP tasks. LSTM doesn't *guarantee* that there are no vanishing or exploding gradients, but it does provide an easier way for the model to learn long-distance dependencies.
 
@@ -172,6 +172,17 @@ One example is **residual connections**, also known as ResNet, whose default beh
 
 Although vanishing/exploding gradients are a general problem, they are particularly unstable in RNNs due the repeated multiplication by the *same* weight matrix.
 
-In practice it is essentially never preferable to use a simple RNN over an LSTM.
+In practice it is essentially always preferable to use an LSTM over a simple RNN.
 
-## Bidirectional and multi-layer RNNs
+## Bidirectional RNNs
+
+For the sentiment classification task, we can run an RNN (say, an LSTM) over a sentence and take the hidden state at each step as the representation of that word in context. However, this representation only contains information on the left context (prior time steps). "Red wine" means something very different from "red light".
+
+We can have a second RNN (with completely separate parameters learned) and run it backwords along the sentence. Then we concatenate the hidden for the word from the first RNN with the second RNN to get an overall representation of the word in context (both left and right).
+
+![image](https://user-images.githubusercontent.com/3839100/197071873-83fcc4e1-7f97-48bf-be17-0d8c919a83c3.png)
+
+This is so common that people use a bidirectional arrow between each word to draw this architecture. 
+
+![image](https://user-images.githubusercontent.com/3839100/197072180-80a39988-5fad-4634-9a12-d05fc603491a.png)
+
