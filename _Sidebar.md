@@ -5,6 +5,7 @@
     * [Lecture 3][lecture3] - Matrix calculus, backpropagation
     * [Lecture 4][lecture4] - Dependency parsing
     * [Lecture 5][lecture5] - LMs, RNNs
+    * [Lecture 6][lecture6] - Vanishing/exploding gradients, LSTMs
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
@@ -12,3 +13,4 @@
 [lecture3]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-3
 [lecture4]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-4
 [lecture5]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-5
+[lecture6]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-6
