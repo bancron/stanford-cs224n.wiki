@@ -186,3 +186,6 @@ This is so common that people use a bidirectional arrow between each word to dra
 
 ![image](https://user-images.githubusercontent.com/3839100/197072180-80a39988-5fad-4634-9a12-d05fc603491a.png)
 
+Note that bidirectional RNNs are only applicable if we have access to the entire input sequence. They are not applicable to language modeling, which necessarily has only the preceding context. But if we do have the entire input sequence, bidirectionality is powerful, and by default a good thing to use.
+
+For example, BERT (**Bidirectional** Encoder Representations from Transformers) is a powerful pretrained contextual representation system build on bidirectionality. We will learn more about BERT soon.
