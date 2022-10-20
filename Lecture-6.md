@@ -62,7 +62,7 @@ A simpler way to look at this is that the perplexity is simply the cross-entropy
 
 ![image](https://user-images.githubusercontent.com/3839100/196290414-39e9b97b-2070-422f-a3c5-ef905e90496b.png)
 
-Traditional n-gram language models have a perplexity of over 100; very good ones can get as low as 67. Increasingly complex RNNs can get a perplexity in the 60s, LSTMs (**long short term memory**, to be covered soon) can get the perplexity as low as 30. Some words are extremely determined, e.g. "he gave her a napkin and she said thank" -> "you", but some are very underdetermined, e.g. "he looked out the window and saw a" -> ??. No LM in the world could get that right consistently.
+Traditional n-gram language models have a perplexity of over 100; very good ones can get as low as 67. Increasingly complex RNNs can get a perplexity in the 60s, LSTMs (**long short term memory**, to be covered in a moment) can get the perplexity as low as 30. Some words are extremely determined, e.g. "he gave her a napkin and she said thank" -> "you", but some are very underdetermined, e.g. "he looked out the window and saw a" -> ??. No LM in the world could get that right consistently.
 
 #### Why should we care about language modeling?
 
