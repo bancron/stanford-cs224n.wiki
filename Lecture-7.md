@@ -11,7 +11,42 @@ People resumed trying machine translation in the mid 1990s, trying to learn a *p
 
 P(x|y) is a translation model focused on *fidelity* which gives a probability of words or phrase being translated between the two languages, without worrying about the word order in the target language. This is learned from parallel data (both languages). P(y) is a language model focused on *fluency*, which can be learned from monolingual data.
 
+### Translation model
+#### Training data
+First, we need a large amount of **parallel data** - pairs of human-translated sentences in the source and target language. In the modern world there are many places where parallel data is produced in large quantities, e.g. the European Union across European languages, the Canadian parliament in French and English, Hong Kong across English in Chinese, etc. 
 
+### Alignment
+We will introduce an **alignment variable** *a*, which tracks the alignment, i.e. the word-level correspondence between particular words in source sentence *x* and target sentence *y*.
+
+![image](https://user-images.githubusercontent.com/3839100/198694408-67cdc083-3da0-4151-b86f-fbcb27015585.png)
+
+Typological difference (e.g. SVO vs SOV, etc.) lead to complicated alignments. Some words have no counterpart, e.g. in French Japan is called "le Japon"; the "le" just goes away. There are also *many-to-one* alignments, e.g. "aboriginal people" in English translates to "autochtones" in French. And the reverse exists, *one-to-many* alignments such as "implemented" in English being translated to "mis en application". And finally there are *many-to-many* alignments, e.g. "don't have any money" in English is translated as "sont démunis", but there's not a good correspondence between these words directly. We could render the English sentence "The poor don't have any money." as "The poor are moneyless." which is aligned more closely to the French sentence "Les pauvres sont démunis."
+
+#### Learning alignment
+
+We learn P(x,a|y) as a combination of many factors:
+* the probability of particular words aligning (which also depends on the position in the sentence)
+* the probability of particular words having a particular fertility (number of corresponding words)
+* etc.
+
+Alignments *a* are **latent variables**: they aren't explicitly specified in the data. They require the use of special learning algorithms like Expectation-Maximization for learning the parameters of distributions with latent variables.
+
+![image](https://user-images.githubusercontent.com/3839100/198695683-b7306737-36c2-46d7-9c41-4fe1438c085a.png)
+We could enumerate every possible *y* and calculate the probability. This is exponential in the length of the sentence, which is way too expensive. For language models, we generated words one at a time, but we need to deal with the fact that things occur in different orders in the source and target sentence.
+
+The answer is to impose strong **independence assumptions** in the model and use dynamic programming for globally optimal solutions (e.g. the Viterbi algorithm).
+
+If we start with the German sentence "er geht ja nicht nach hause", we start with translations of individual words or multi-word phrases as "lego pieces" so to speak. Then we generate the translation piece by piece, as we did with the neural language models.
+
+We start with an empty translation, then select one of the pieces to use. We can explore different possible pieces - we could translate "er" as "he", or "geht" as "are" as the first word in the target sentence. Starting a sentence with "he" is more likely. We also record which source words have already been used in the translation. Next we could translate "geht" to "goes", or "ja nicht" as "does not". We continue this search and prune algorithm until we have translated the entire sentence. 
+
+![image](https://user-images.githubusercontent.com/3839100/198696670-851a19fd-333d-4da3-9edb-8d15318a1bc6.png)
+
+In the 1990s - 2010s, Statistical Machine Translation was a huge research field. The best systems were extremely complex and had many details we haven't mentioned here. The systems had many separately-designed subcomponents. There was a lot of feature engineering due to the need to design features to capture particular language phenomena. It required compiling and maintaining extra resources such as tables of equivalent phrases. And it took a lot of human effort to maintain, with repeated effort for every pair of languages. Nonetheless they were fairly successful - Google Translate launched in the mid-2000s and worked fairly well.
+
+# Neural Machine Translation 
+
+In 2014 neural machine translation took the world by storm. This specifically means building a single neural network that does translation end-to-end.
 
 # Sequence-to-sequence
 
