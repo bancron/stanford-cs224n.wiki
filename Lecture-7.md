@@ -66,7 +66,16 @@ Neural machine translation directly calculates P(y|x):
 
 ## How to train a Neural Machine Translation system
 
-First we get a large parallel corpus. We take batches of source sentences and target sentences, encode the sentence with the encoder RNN, feed its final hidden state into the target RNN, and compare, word-by-word, the output of the decoder RNN with the truth from the corpus.
+First, we get a large parallel corpus. We take batches of source sentences and target sentences, encode the sentence with the encoder RNN, feed its final hidden state into the target RNN, and compare, word-by-word, the output of the decoder RNN with the truth from the corpus. We use the *teacher forcing* algorithm described earlier where we get a single word, then force the decoder to continue as though it had chosen the correct word.
+
+Seq2seq is optimized as a single system, and backpropagation operates end-to-end, updating all the parameters of both the encoder and decoder model.
+
+![image](https://user-images.githubusercontent.com/3839100/203441562-8d465e13-e9d2-4c88-8c7a-3ffd4631ec9d.png)
+
+# Multi-layer RNNs
+RNNs we've been looking at are already "deep" in one dimension (they unroll over many time steps), but they are shallow in that there has been only a single layer of recurrent structure above our sentences. We can make them "deep" in another dimension by applying multiple RNNs, also known as "stacked RNNs". This allows the network to compute more complex representation. The lower RNNs should compute lower-level features, and the higher RNNs should compute higher-level features.
+
+Lower-level features are basic things about words and phrases such as a word's part of speech, and named entity recognition, while higher-level features are things about the overall structure of a sentence, the sentiment of a phrase, idioms, etc.
 
 # Attention
 
