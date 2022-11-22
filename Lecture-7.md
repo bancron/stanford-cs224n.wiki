@@ -52,7 +52,21 @@ In 2014 neural machine translation took the world by storm. This specifically me
 # Sequence-to-sequence
 The neural architecture for these models is called **sequence-to-sequence** ("**seq2seq**") and involves two neural networks. At runtime, the Encoder RNN produces an *encoding* of the source sentence; the final hidden state of the Encoder RNN represents the source sentence. We feed this hidden state into the Decoder RNN. The Decoder RNN is a Language Model which generates a target sentence, *conditioned on the encoding*.
 
+Sequence-to-sequence is very versatile, used for many tasks besides machine translation, such as
+* Summarization (long text -> short text)
+* Dialogue (previous utterances -> next utterance)
+* Parsing (input text -> output parse as a sequence)
+* Code generation (natural language -> Python code)
 
+The sequence-to-sequence model is an example of a **Conditional Language Model**. It predicts the next word of the target sentence *y* (a Language Modeling task), and is *conditional* because its predictions are *also* conditioned on the source sentence *x*.
+
+Neural machine translation directly calculates P(y|x):
+
+![image](https://user-images.githubusercontent.com/3839100/203440955-a8856a1b-294f-4a60-85e1-e3852fc89e11.png)
+
+## How to train a Neural Machine Translation system
+
+First we get a large parallel corpus. We take batches of source sentences and target sentences, encode the sentence with the encoder RNN, feed its final hidden state into the target RNN, and compare, word-by-word, the output of the decoder RNN with the truth from the corpus.
 
 # Attention
 
