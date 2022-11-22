@@ -32,6 +32,7 @@ We learn P(x,a|y) as a combination of many factors:
 Alignments *a* are **latent variables**: they aren't explicitly specified in the data. They require the use of special learning algorithms like Expectation-Maximization for learning the parameters of distributions with latent variables.
 
 ![image](https://user-images.githubusercontent.com/3839100/198695683-b7306737-36c2-46d7-9c41-4fe1438c085a.png)
+
 We could enumerate every possible *y* and calculate the probability. This is exponential in the length of the sentence, which is way too expensive. For language models, we generated words one at a time, but we need to deal with the fact that things occur in different orders in the source and target sentence.
 
 The answer is to impose strong **independence assumptions** in the model and use dynamic programming for globally optimal solutions (e.g. the Viterbi algorithm).
