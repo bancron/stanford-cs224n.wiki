@@ -77,6 +77,14 @@ RNNs we've been looking at are already "deep" in one dimension (they unroll over
 
 Lower-level features are basic things about words and phrases such as a word's part of speech, and named entity recognition, while higher-level features are things about the overall structure of a sentence, the sentiment of a phrase, idioms, etc.
 
+
+At each point in time, after calculating a hidden representation, we feed that into the next layer of the LSTM, and feed that output into a third LSTM. The output of the encoder is a stack of three encodings (hidden state).
+
+![image](https://user-images.githubusercontent.com/3839100/203442205-38ded5b9-3d09-47ab-aa12-a568e4c75218.png)
+
+Multi-layer stacked LSTMs perform much better than single-layer LSTMs. High-performing RNNs are usually multi-layer (but aren't as deep as convolutional or feed-forward networks). A 2017 paper found that for Neural Machine Translation, 2 to 4 layers is best for the encoder RNN, and 4 layers is best for the decoder RNN. Generally, 2 layers is a lot better than 1, 3 might be a little better than 2, and after that it flattens out or gets worse. For deeper RNNs we need **skip-connections**/**dense-connections**. Transformer-based networks such as BERT (coming up soon) are deeper, like 12 or 24 layers.
+
+
 # Attention
 
 # Tips for building neural network systems
