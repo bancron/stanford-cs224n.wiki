@@ -50,6 +50,9 @@ In the 1990s - 2010s, Statistical Machine Translation was a huge research field.
 In 2014 neural machine translation took the world by storm. This specifically means building a single neural network that does translation end-to-end.
 
 # Sequence-to-sequence
+The neural architecture for these models is called **sequence-to-sequence** ("**seq2seq**") and involves two neural networks. At runtime, the Encoder RNN produces an *encoding* of the source sentence; the final hidden state of the Encoder RNN represents the source sentence. We feed this hidden state into the Decoder RNN. The Decoder RNN is a Language Model which generates a target sentence, *conditioned on the encoding*.
+
+
 
 # Attention
 
