@@ -157,8 +157,14 @@ Machine translation is still not solved, though. Many difficulties remain:
 
 ![image](https://user-images.githubusercontent.com/3839100/203654585-7a520f9f-1b14-4911-9284-ac5aacd96193.png)
 
-
+NMT research continues to thrive, with many, many improvements to the "vanilla" seq2seq NMT system we've just learned about. But one is so integral that it is the new vanilla...
 
 # Attention
 
-# Tips for building neural network systems
+One problem with the seq2seq architecture we've seen is that the final encoder RNN hidden state has to contain *all information* about the source sentence - an information bottleneck. We'd like to get more information from the source sentence while running the decoder RNN - kind of like how a human would look back and forth at the source sentence.
+
+**Attention** provides a solution to the bottleneck problem. Core idea: on each step of the decoder, use a *direct connection to the encoder* to *focus on a particular part* of the source sequence.
+
+We compare the hidden state of the decoder with the hidden state of the encoder at each position, and generation an **attention score** (similarity score, e.g. dot product), then take softmax to turn the scores into a probability distribution over the encoder hidden states. The attention output is a weighted average of the encoder RNN's hidden states (weighted by that distribution), and this is concatenated with the encoder's hidden state to generate the next word.
+
+![image](https://user-images.githubusercontent.com/3839100/203655637-8bc05541-e439-41a7-a1c3-08c66f9fbe5e.png)
