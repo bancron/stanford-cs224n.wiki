@@ -120,12 +120,27 @@ Compared to statistical machine translation, neural machine translations has man
 - Require much less human engineering effort
     - No feature engineering
     - Same method/code for all language pairs
+
 Neural machine translation also has some disadvantages:
 - Less interpretable
     - Hard to debug
 - Difficult to control
     - Can't easily specify rules ore guidelines for translation (e.g. more casual style)
     - Safety concerns (can't predict what will be said)
+
+## Evaluation
+
+**BLEU** (**B**i**l**ingual **E**valuation **U**nderstudy) compares the *machine-written translation* to one or several *human-written translations* and computes a *similarity score* based on
+* n-gram precision (usually for 1, 2, 3, and 4-grams)
+* plus a penalty for too-short system translations
+
+BLEU is useful but imperfect. There are many valid ways to translate a sentence. A good translation may get a poor BLEU score because it has low n-gram overlap with the human translation.
+
+Progress on machine translation over time:
+
+![image](https://user-images.githubusercontent.com/3839100/203653625-26e3e239-cc45-43ab-a372-3f56c2a6c44c.png)
+
+In the early 2010s little progress was being made with phrase- and syntax-based SMT, and most of that came from training models on more and more data. (We haven't learned about syntax-based SMT.) 2014 was the first modern attempt to build a neural MT system. NMT went from a fringe research attempt in 2014 to the leading standard method in 2016. In 2014 the first seq2seq paper was published; by 2016 Google Translate had switched from SMT to NMT; and by 2018 so had everyone else. SMT systems, built by hundreds of engineers, was outperformed by NMT systems trained by a small group of engineers in a few months.
 
 # Attention
 
