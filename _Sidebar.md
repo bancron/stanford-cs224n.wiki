@@ -6,6 +6,7 @@
     * [Lecture 4][lecture4] - Dependency parsing
     * [Lecture 5][lecture5] - LMs, RNNs
     * [Lecture 6][lecture6] - LSTMs, vanishing/exploding gradients
+    * [Lecture 7][lecture7] - Machine Translation, seq2seq
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
@@ -14,3 +15,4 @@
 [lecture4]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-4
 [lecture5]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-5
 [lecture6]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-6
+[lecture7]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-7
