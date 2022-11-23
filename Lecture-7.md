@@ -82,8 +82,27 @@ At each point in time, after calculating a hidden representation, we feed that i
 
 ![image](https://user-images.githubusercontent.com/3839100/203442205-38ded5b9-3d09-47ab-aa12-a568e4c75218.png)
 
-Multi-layer stacked LSTMs perform much better than single-layer LSTMs. High-performing RNNs are usually multi-layer (but aren't as deep as convolutional or feed-forward networks). A 2017 paper found that for Neural Machine Translation, 2 to 4 layers is best for the encoder RNN, and 4 layers is best for the decoder RNN. Generally, 2 layers is a lot better than 1, 3 might be a little better than 2, and after that it flattens out or gets worse. For deeper RNNs we need **skip-connections**/**dense-connections**. Transformer-based networks such as BERT (coming up soon) are deeper, like 12 or 24 layers.
+Multi-layer stacked LSTMs perform much better than single-layer LSTMs. High-performing RNNs are usually multi-layer (but aren't as deep as convolutional or feed-forward networks). A 2017 paper found that for Neural Machine Translation, 2 to 4 layers is best for the encoder RNN, and 4 layers is best for the decoder RNN. Generally, 2 layers is a lot better than 1, 3 might be a little better than 2, and after that it flattens out or gets worse. For deeper RNNs we need **skip-connections**/**dense-connections**. Transformer-based networks such as BERT are deeper, like 12 or 24 layers.
 
+## Decoding
+The simplest way of decoding is to take the argmax over words at each step, then moving to the next word. This is **greedy decoding**. There is no way to undo decisions.
+
+Input: "il a m'entaré" (French) ("he hit me with a pie")
+Greedy decoding:
+-> he ___
+-> he hit ___
+-> he hit a ___ (no going back now!)
+
+Ideally, we want to find a (length T) translation y that maximizes P(y|x):
+
+![image](https://user-images.githubusercontent.com/3839100/203651139-94841c17-0b2d-4260-a456-a472846f8f63.png)
+
+We could compute all possible sequences y, but that will generate an exponential number of translations: far too expensive.
+
+### Beam search decoding
+The code idea is that on each step of the decoder, we keep track of the *k* most probable translations (**hypotheses**). K is the beam size (in practice around 5-10).
+
+A hypothesis (the prefix of a translation) is scored - it score is the log probability using the LM. It's not guaranteed to find the optimal solution, but it's much more efficient than exhaustive search.
 
 # Attention
 
