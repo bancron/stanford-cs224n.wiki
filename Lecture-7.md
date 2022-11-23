@@ -142,6 +142,23 @@ Progress on machine translation over time:
 
 In the early 2010s little progress was being made with phrase- and syntax-based SMT, and most of that came from training models on more and more data. (We haven't learned about syntax-based SMT.) 2014 was the first modern attempt to build a neural MT system. NMT went from a fringe research attempt in 2014 to the leading standard method in 2016. In 2014 the first seq2seq paper was published; by 2016 Google Translate had switched from SMT to NMT; and by 2018 so had everyone else. SMT systems, built by hundreds of engineers, was outperformed by NMT systems trained by a small group of engineers in a few months.
 
+Machine translation is still not solved, though. Many difficulties remain:
+- Out-of-vocabulary words
+- Domain mismatch between train and test data (e.g. news articles vs text messages)
+- Maintaining context over longer text
+- Low-resource language pairs
+- Failures to accurately capture sentence meaning
+- Pronoun (or zero pronoun) resolution errors
+- Morphological agreement errors
+- Biases in training data, e.g. non-gendered sentences translated into English applies stereotypical biases
+- Hallucinating strange outputs, given uninterpretable inputs
+
+![image](https://user-images.githubusercontent.com/3839100/203654465-51c2ae7b-a6de-400f-ae55-1f4e3dbc8524.png)
+
+![image](https://user-images.githubusercontent.com/3839100/203654585-7a520f9f-1b14-4911-9284-ac5aacd96193.png)
+
+
+
 # Attention
 
 # Tips for building neural network systems
