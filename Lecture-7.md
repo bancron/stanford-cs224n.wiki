@@ -102,7 +102,11 @@ We could compute all possible sequences y, but that will generate an exponential
 ### Beam search decoding
 The code idea is that on each step of the decoder, we keep track of the *k* most probable translations (**hypotheses**). K is the beam size (in practice around 5-10).
 
-A hypothesis (the prefix of a translation) is scored - it score is the log probability using the LM. It's not guaranteed to find the optimal solution, but it's much more efficient than exhaustive search.
+A hypothesis (the prefix of a translation) is scored - it score is the log probability using the LM. It's not guaranteed to find the optimal solution, but it's much more efficient than exhaustive search. For each word in the hypothesis, we calculate the score as the sum of the scores of the words before, plus the score for the current word (all of which are negative due to log).
+
+![image](https://user-images.githubusercontent.com/3839100/203652058-ac8ab80e-c743-4ab0-8d53-f6e88664f620.png)
+
+In greedy decoding, we decode until the model produces an <END> token. In beam search decoding, hypotheses may terminate different length. We a hypothesis produces <END>, we put it aside and continue exploring other hypotheses via beam search. We continue until either we reach some time step T (T is a pre-defined cutoff), or we have at least n hypothesis (n is a pre-defined cutoff).
 
 # Attention
 
