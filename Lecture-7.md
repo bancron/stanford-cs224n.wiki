@@ -108,6 +108,25 @@ A hypothesis (the prefix of a translation) is scored - it score is the log proba
 
 In greedy decoding, we decode until the model produces an <END> token. In beam search decoding, hypotheses may terminate different length. We a hypothesis produces <END>, we put it aside and continue exploring other hypotheses via beam search. We continue until either we reach some time step T (T is a pre-defined cutoff), or we have at least n hypothesis (n is a pre-defined cutoff).
 
+We now want to select one hypothesis. Naively we could take the highest scored one, but longer hypotheses will have lower scores. Therefore we normalize by length - i.e. dividing the probability by the length of the sentence.
+
+Compared to statistical machine translation, neural machine translations has many advantages:
+- Better performance
+    - More fluent
+    - Better use of context
+    - Better use of phrase similarities (phrases that mean approximately the same thing(
+- A single neural network to be optimized end-to-end
+    - No subcomponents to be individually optimized (which are not optimal when combined)
+- Require much less human engineering effort
+    - No feature engineering
+    - Same method/code for all language pairs
+Neural machine translation also has some disadvantages:
+- Less interpretable
+    - Hard to debug
+- Difficult to control
+    - Can't easily specify rules ore guidelines for translation (e.g. more casual style)
+    - Safety concerns (can't predict what will be said)
+
 # Attention
 
 # Tips for building neural network systems
