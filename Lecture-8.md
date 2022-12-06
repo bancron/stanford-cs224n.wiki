@@ -10,7 +10,21 @@ Why do we need both the encoder and decoder RNNs trained separately rather than 
 Why not have **self-attention** from the decoder RNN back to previous states of itself? That's actually a good idea, and will be covered later in this series.
 
 ## Attention in equations
-We have the encoder hidden states. On time step *t* we have the decoder hidden state. We want to get attention scores how much the decodec pays attention to each state of the encoder. We then put those through softmax to get a probability distribution. We construct a new vector which is a weighted sum of the encoder hidden states to get the attention output. Finally, we concatenate the attention output with the decoder hidden state and use that in the seq2seq model.
+We have the encoder hidden states. On time step *t* we have the decoder hidden state. We want to get attention scores how much the decoder pays attention to each state of the encoder. We then put those through softmax to get a probability distribution. We construct a new vector which is a weighted sum of the encoder hidden states to get the attention output. Finally, we concatenate the attention output with the decoder hidden state and use that in the seq2seq model.
 
 ![image](https://user-images.githubusercontent.com/3839100/206039794-101fb2d8-9f9e-4a90-8945-3c370673160b.png)
 
+This is the equation version of the algorithm we have been looking at visually so far:
+
+![image](https://user-images.githubusercontent.com/3839100/206039967-bd4df772-9a5f-4b36-a9e8-72010ded9571.png)
+
+## Efficacy of attention
+Attention significantly improves neural machine translation performance. It's very useful to allow the decoder to focus on certain parts of the source.
+
+Attention provides a more "human-like" model of the machine translation process. The RNN can look back at the source sentence while translating, rather than needing to "remember" it all.
+
+Attention solves the bottleneck problem, because we allow the decoder to look directly at the source.
+
+It also mitigates the vanishing gradient problem by providing a shortcut to faraway states.
+
+Attention also provides some interpretability to seq2seq models. By inspecting the attention distribution, we can see what the decoder was focusing on - (soft) alignment. This is neat because we never explicitly trained an alignment system; the network learned alignment between the source and target languages by itself.
