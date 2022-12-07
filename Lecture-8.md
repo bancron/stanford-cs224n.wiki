@@ -28,3 +28,23 @@ Attention solves the bottleneck problem, because we allow the decoder to look di
 It also mitigates the vanishing gradient problem by providing a shortcut to faraway states.
 
 Attention also provides some interpretability to seq2seq models. By inspecting the attention distribution, we can see what the decoder was focusing on - (soft) alignment. This is neat because we never explicitly trained an alignment system; the network learned alignment between the source and target languages by itself.
+
+## Attention variants
+Commonly we have some values used as our memory, and a query vector.
+
+Attention involves:
+- Computing the attention scores
+- Taking the softmax to get an attention distribution
+- Using the attention distribution to take the weighted sum of values, thus obtaining the **attention output** (sometimes called the **contexd vector**).
+
+There is more than one way to compute the attention score. Let h1...hn be the hidden states from the encoder RNN, and s be the current state of the decoder RNN.
+
+The simplest way is to use the dot product. But does the entire hidden state contain information about what to attend to? LSTMs are passing along information from the past to use in the future, information about what output to generate next, and information that serves as a query key for attention. We may only want to use some of that information to calculate the attention score.
+
+Another idea (**multiplicative attention**) puts an extra matrix **W** in the middle of the product, which lets us learn which parts of s and which parts of h to pay attention to. But does the W matrix have too many parameters? We're putting in d^2 new parameters (d being the dimension of the hidden states), which lets us combine any element of s with any element of h. We might like it to have fewer parameters.
+
+**Reduced rank multiplicative attention** lets us choose low rank matrices U and V which are much smaller. This is exactly what happens in transformer models.
+
+**Additive attention**, the original attention formula, does something much more complicated, which works out to using a neural network to calculate attention scores.
+
+![image](https://user-images.githubusercontent.com/3839100/206062611-b5bb4f65-87dc-4bc9-b7df-44edbb6db307.png)
