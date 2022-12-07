@@ -48,3 +48,12 @@ Another idea (**multiplicative attention**) puts an extra matrix **W** in the mi
 **Additive attention**, the original attention formula, does something much more complicated, which works out to using a neural network to calculate attention scores.
 
 ![image](https://user-images.githubusercontent.com/3839100/206062611-b5bb4f65-87dc-4bc9-b7df-44edbb6db307.png)
+
+## Attention is a general Deep Learning technique
+We can use attention in many architectures (not just seq2seq), and many tasks (not just machine translation).
+
+A more general definition of attention: given a set of vector *values*, and a vector *query*, attention is a technique to compute a weighted sum of the values, dependent on the query. We sometimes say that the query *attends to* the values.
+
+The weighted sum gives is a *selective summary* of the information contained in the values, where the query determines which values to focus on. Attention is a way to obtain a *fixed-size representation of an arbitrary set of representations* (the values), dependent on some other representation (the query). Attention has become the powerful, flexible, general way that pointer and memory manipulation works in deep learning models, like RAM.
+
+Much of the progress in deep learning in recent years is ideas from the 80s and 90s which were given new life in the 2010s. Attention is a new idea from after 2010.
