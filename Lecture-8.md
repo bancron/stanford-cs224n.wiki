@@ -56,4 +56,4 @@ A more general definition of attention: given a set of vector *values*, and a ve
 
 The weighted sum gives is a *selective summary* of the information contained in the values, where the query determines which values to focus on. Attention is a way to obtain a *fixed-size representation of an arbitrary set of representations* (the values), dependent on some other representation (the query). Attention has become the powerful, flexible, general way that pointer and memory manipulation works in deep learning models, like RAM.
 
-Much of the progress in deep learning in recent years is ideas from the 80s and 90s which were given new life in the 2010s. Attention is a new idea from after 2010.
+Much of the progress in deep learning in recent years is ideas from the 80s and 90s which were given new life in the 2010s. Attention is a new idea from after 2010!
