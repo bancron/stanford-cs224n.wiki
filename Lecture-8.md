@@ -35,7 +35,7 @@ Commonly we have some values used as our memory, and a query vector.
 Attention involves:
 - Computing the attention scores
 - Taking the softmax to get an attention distribution
-- Using the attention distribution to take the weighted sum of values, thus obtaining the **attention output** (sometimes called the **contexd vector**).
+- Using the attention distribution to take the weighted sum of values, thus obtaining the **attention output** (sometimes called the **context vector**).
 
 There is more than one way to compute the attention score. Let h1...hn be the hidden states from the encoder RNN, and s be the current state of the decoder RNN.
 
