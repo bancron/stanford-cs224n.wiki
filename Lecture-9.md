@@ -86,4 +86,14 @@ Cons: Definitely can't extrapolate to indices beyond 1, ..., T.
 
 Most systems use this! Sometimes people try more flexible representations of position: relative linear position attention; dependency syntax-based position.
 
+### No nonlinearities
+There are no elementwise nonlinearities in self-attention; stacking more self-attention layers just averages the *value* vectors.
+
+Solution: add a feed-forward network to post-process each output vector - each token. The intuition is that the feed-forward network processes the result of attention. We apply the same feed-forward network to each output.
+
+### "Looking at the future" when predicting a sequence
+In language modeling or machine translation, we're trying to predict words in the future. With a recurrent model, we can just not unroll the LSTM further than the current word. To use self-attention in *decoders*, we need to ensure we can't peek at the future.
+
+One idea: at each timestamp, change the set of keys and values to only include past words. This is inefficient and can't be parallelized. Instead, we mask out the attention to future words by setting their attention scores to negative infinity.
+
 t=29m23s
