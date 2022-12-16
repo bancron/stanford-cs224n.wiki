@@ -67,7 +67,7 @@ First, self-attention is an operation on *sets*. It has no inherent notion of or
 We need to encode the order of the sentence in our keys, queries, and values. We could represent each **sequence index** as a vector *p* of dimensionality *d*. (Don't worry about what the *p[i]* are made of yet.) It will be easy to incorporate this information into our self-attention block: just add the *p[i]* to our inputs. (You could concatenate them instead, but people mostly just add.)
 
 #### Sinusoidal position representations
-**Sinusoidal position representations**: concatenate sinusoidal functions of varying periods.
+Concatenate sinusoidal functions of varying periods.
 
 ![image](https://user-images.githubusercontent.com/3839100/207998950-8d823f6e-b4df-4cad-8114-795a15587b3f.png)
 
