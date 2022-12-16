@@ -20,4 +20,12 @@ The problem is that RNNs take O(sequence length) steps for distant word pairs to
 This makes it hard to learn long-distance dependencies (due to gradient problems). The linear order of words is "baked in" to the model; we already know linear order isn't the right way to think about sentences.
 
 ### Lack of parallelizability
-An RNN's forward and backward passes have O(sequence length) unparallelizable operations.
+An RNN's forward and backward passes have O(sequence length) unparallelizable operations. GPUs can perform a bunch of independent computations at once. But future RNN hidden states can't be computed in full before past RNN hidden states have been computed. This inhibits training on very large datasets. This lack of parallelizability is an inherent part of the recurrent architecture.
+
+If not recurrence, what can we use?
+
+A **word window** model aggregates local contexts. This is also known as **1D convolution**, which we will cover later. The number of unparallelizable operations does not increase in proportion to the sequence length.
+
+What about long-distance dependencies? Stacking multiple word window layers allows interaction between farther words. The maximum interaction distance = **sequence length / window size**. If your sequences are too long, you'll just ignore long-distance context.
+
+![image](https://user-images.githubusercontent.com/3839100/207996652-46a7605c-3258-430e-9c82-a1f637913b72.png)
