@@ -52,3 +52,36 @@ Finally, the output is the weighted sum of the values. There is one of these per
 
 ![image](https://user-images.githubusercontent.com/3839100/207998133-2b68e884-85cb-4453-9cb5-18f5a924793a.png)
 
+Q: If we're connecting everything to everything else, how is this different from a fully connected layer? A: The interaction weights are dynamic as a function of the values. In a fully connected layer, we slowly learn the weights during training. In attention, the interactions between the key and the query vectors, which depend on the actual content, vary by time. The attention weights are allowed to change as a function of the input.
+
+### Self-attention as an NLP building block
+
+Let's stack self-attention layers as we have stacked LSTM layers in the past. Can this be a drop-in replacement for recurrence?
+
+No. There are a few issues.
+
+### No inherent notion of order
+
+First, self-attention is an operation on *sets*. It has no inherent notion of order.
+
+We need to encode the order of the sentence in our keys, queries, and values. We could represent each **sequence index** as a vector *p* of dimensionality *d*. (Don't worry about what the *p[i]* are made of yet.) It will be easy to incorporate this information into our self-attention block: just add the *p[i]* to our inputs. (You could concatenate them instead, but people mostly just add.)
+
+#### Sinusoidal position representations
+**Sinusoidal position representations**: concatenate sinusoidal functions of varying periods.
+
+![image](https://user-images.githubusercontent.com/3839100/207998950-8d823f6e-b4df-4cad-8114-795a15587b3f.png)
+
+Pros: the periodicity indicates that maybe "absolute position" isn't as important. Maybe it can extrapolate to longer sequences as periods restart.
+
+Cons: It's not learnable. And the extrapolation doesn't really work.
+
+#### Position representation vectors learned from scratch
+**Learned absolute position representations**: Let all *p[i]* be learnable parameters.
+
+We will learn a matrix *p* of dimensionality *d* times *T* (sequence length).
+
+Pros: Flexibility: each position gets to be learned to fit the data.
+
+Cons: Definitely can't extrapolate to indices beyond 1, ..., T.
+
+Most systems use this! Sometimes people try more flexible representations of position: relative linear position attention; dependency syntax-based position.
