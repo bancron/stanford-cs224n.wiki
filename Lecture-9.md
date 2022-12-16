@@ -94,6 +94,16 @@ Solution: add a feed-forward network to post-process each output vector - each t
 ### "Looking at the future" when predicting a sequence
 In language modeling or machine translation, we're trying to predict words in the future. With a recurrent model, we can just not unroll the LSTM further than the current word. To use self-attention in *decoders*, we need to ensure we can't peek at the future.
 
-One idea: at each timestamp, change the set of keys and values to only include past words. This is inefficient and can't be parallelized. Instead, we mask out the attention to future words by setting their attention scores to negative infinity.
+One idea: at each timestamp, change the set of keys and values to only include past words. This is inefficient and can't be parallelized. 
 
-t=29m23s
+Instead, we mask out the attention to future words by artificially setting their attention scores to negative infinity.
+
+# The Transformer model
+Let's look at the Transformer Encoder and Decoder Blocks at a high level.
+
+We start with our (input) word embeddings and add in the position representations. We have a sequence of Transformer Encoder blocks. For the output sequence, we again have the word embeddings and position representations, and a Transformer Decoder. The last layer of encoders is used in each layer of the decoder: the decoder attends to encoder states. Then the Decoder outputs predictions.
+
+What's left in a Transformer Encoder Block that we haven't covered?
+1. Key-query-value attention. How do we get the *k, q, v* vectors from a single word embedding?
+
+38m3s
