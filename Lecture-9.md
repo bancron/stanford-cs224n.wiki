@@ -24,8 +24,15 @@ An RNN's forward and backward passes have O(sequence length) unparallelizable op
 
 If not recurrence, what can we use?
 
+### Word windows
+
 A **word window** model aggregates local contexts. This is also known as **1D convolution**, which we will cover later. The number of unparallelizable operations does not increase in proportion to the sequence length.
 
 What about long-distance dependencies? Stacking multiple word window layers allows interaction between farther words. The maximum interaction distance = **sequence length / window size**. If your sequences are too long, you'll just ignore long-distance context.
 
 ![image](https://user-images.githubusercontent.com/3839100/207996652-46a7605c-3258-430e-9c82-a1f637913b72.png)
+
+### Attention
+Recall that **attention** treats each word's representation as a **query** to access and incorporate information from a **set of values**. We saw attention from the decoder to the encoder; today we'll think about attention within a single sentence.
+
+In this model, all words in the second layer attend to all words in the previous layer. We can't parallelize in depth, but we can in time (sequence length). The maximum interaction distance is O(1), since all words interact at every layer.
