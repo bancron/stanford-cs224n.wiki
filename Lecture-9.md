@@ -85,3 +85,5 @@ Pros: Flexibility: each position gets to be learned to fit the data.
 Cons: Definitely can't extrapolate to indices beyond 1, ..., T.
 
 Most systems use this! Sometimes people try more flexible representations of position: relative linear position attention; dependency syntax-based position.
+
+t=29m23s
