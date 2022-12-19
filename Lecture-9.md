@@ -101,9 +101,22 @@ Instead, we mask out the attention to future words by artificially setting their
 # The Transformer model
 Let's look at the Transformer Encoder and Decoder Blocks at a high level.
 
-We start with our (input) word embeddings and add in the position representations. We have a sequence of Transformer Encoder blocks. For the output sequence, we again have the word embeddings and position representations, and a Transformer Decoder. The last layer of encoders is used in each layer of the decoder: the decoder attends to encoder states. Then the Decoder outputs predictions.
+We start with our (input) word embeddings and add in the position representations. We have a sequence of Transformer Encoder blocks. For the output sequence, we again have the word embeddings and position representations, and a Transformer Decoder. The last layer of encoders is used in each layer of the decoder: the decoder attends to encoder states. Then the decoder outputs predictions.
 
 What's left in a Transformer Encoder Block that we haven't covered?
 1. Key-query-value attention. How do we get the *k, q, v* vectors from a single word embedding?
+2. Multi-headed attention: Attend to multiple places in a single layer.
+3. Tricks to help with training
+    - Residual connections
+    - Layer normalization
+    - Scaling the dot product
+    - These tricks don't improve what the model is able to do; they help improve the training process, which is equally important.
+
+We saw that self-attention is when keys, queries, and values come from the same source. The Transformer encoder does this in a particular way.
+
+Let x1 ... xT be input vectors to the Transformer encoder - vectors of dimension d.
+
+The keys, queries, and values are
+* ki = K*xi, where K is the *d x d* **key matrix**.
 
 38m3s
