@@ -188,4 +188,4 @@ Solution: Divide all scores by sqrt(d/h).
 
 
 
-38m3s
+56m37s
