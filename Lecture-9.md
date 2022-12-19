@@ -160,9 +160,32 @@ So we only have to learn "the residual" from the previous layer. Intuition: we s
  vs. 
 ![image](https://user-images.githubusercontent.com/3839100/208493035-49746d3c-3ff2-4972-a6d2-dbb7e5280c58.png)
 
-The gradient of the second one is much better. Residual connections are thought to make the loss landscape considerably smoother.
+The gradient of the second one is much better. Residual connections are thought to make the "loss landscape" considerably smoother.
 
 ![image](https://user-images.githubusercontent.com/3839100/208493306-5e67888e-0aee-452d-88e2-7032966176dd.png)
+
+### Layer normalization
+**Layer normalization** is a trick to help models train faster. At different times during the forward pass of training, there is a lot of uninformative variation which can harm training. The idea is to cut down on uninformative variation in hidden layer vector values by normalizing to unit mean and standard deviation *within each layer*. LayerNorm's success may be due to its normalizing gradients.
+
+![image](https://user-images.githubusercontent.com/3839100/208494187-4237b4c0-8e95-41a1-b3e1-fbb2df250544.png)
+
+![image](https://user-images.githubusercontent.com/3839100/208494085-597d6b0c-def7-4070-aa1c-f5d60e9dc68a.png)
+
+epsilon is a small value in case the standard deviation goes to 0. * is the Hadamard product. The gain and bias may not be necessary, but they're frequently used.
+
+This is very important to transformers - unless we do this, they don't train well.
+
+### Scaled dot product
+When the dimensionality *d* becomes large, the dot products between vectors become large. Because of this, inputs to the softmax function can be large, making the gradients small - the softmax is very peak-y, putting most of the probability on a few things, and zeroing out the attention to everything else, and thus their gradients.
+
+Solution: Divide all scores by sqrt(d/h).
+
+![image](https://user-images.githubusercontent.com/3839100/208494927-6b3d7935-3643-4ef6-b827-7b485e9e0fe4.png)
+
+
+
+
+
 
 
 38m3s
