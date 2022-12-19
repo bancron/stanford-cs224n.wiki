@@ -114,9 +114,34 @@ What's left in a Transformer Encoder Block that we haven't covered?
 
 We saw that self-attention is when keys, queries, and values come from the same source. The Transformer encoder does this in a particular way.
 
+### Key-Query-Value Attention
+
 Let x1 ... xT be input vectors to the Transformer encoder - vectors of dimension d.
 
 The keys, queries, and values are
 * ki = K*xi, where K is the *d x d* **key matrix**.
+* qi = Q*xi, where Q is the *d x d* **query matrix**.
+* vi = V*xi, where V is the *d x d* **value matrix matrix**.
+
+These matrices allow *different aspects* of the x vectors to be used/emphasized in each of the three roles.
+
+Let X = [x,;...;xT] of dimension *T x d* be the concatenation of input vectors.
+
+First, note that XK, XQ, and XV are also of dimension *T x d*.
+
+The output tensor is defined as output = softmax(XQ(XK)^T) x XV. 
+
+N.B. X^T means X transposed.
+
+![image](https://user-images.githubusercontent.com/3839100/208489912-59ffa177-8cbb-49d9-9b26-22d3abac0fdd.png)
+
+### Multi-headed attention
+What if we want to look at multiple places in the sentence at once? For word *i*, self-attention "looks" where *x[i]^T Q^T K x[j]* is high, but maybe we want to focus on different *j* for different reasons. Those are the *i, j* pairs that end up interacting with each other.
+
+We will define multiple attention "heads" through multiple Q, K, V matrices. Let Q[l], K[l], V[l] be matrices of dimension *d x d/h*, where *h* is the number of attention heads, and *l* ranges from 1 to *h*. They will still apply to the X matrix, but transform it to a smaller dimensionality *d x d/h*.
+
+Each attention head performs attention independently. output = softmax(X Q[l] K[l]^T X^T) * X V[l], where output[l] is of dimensionality d/h.
+
+The outputs of all the heads are combined. output = Y[output[1];...;output[h]] where Y is of dimensionality *d x d*.
 
 38m3s
