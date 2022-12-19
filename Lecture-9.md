@@ -144,11 +144,25 @@ Each attention head performs attention independently. output = softmax(X Q[l] K[
 
 The outputs of all the heads are combined. output = Y[output[1];...;output[h]] (concatenate all the heads together) where Y is of dimensionality *d x d*.
 
-Each head gets to "look" at different things and construct value vectors differently.
+Each head gets to "look" at different things and construct value vectors differently. We're still doing the same amount of computation as before.
 
 Pictorially:
 
 ![image](https://user-images.githubusercontent.com/3839100/208492089-7081a6e0-dad6-42e4-b401-6efeeed17123.png)
+
+## Training tricks
+### Residual connections
+**Residual connections** are a trick to help models train better. Instead of X[i] = Layer(X[i-1]) where *i* represents the layer, we let X[i] = X[i-1] + Layer(X[i-1]). The layer is equal to the previous layer plus the function over the previous layer.
+
+So we only have to learn "the residual" from the previous layer. Intuition: we should be learning only how layer i should be different from layer i-1.
+
+![image](https://user-images.githubusercontent.com/3839100/208492974-2e408f35-3031-4532-bf89-b454e891d96a.png)
+ vs. 
+![image](https://user-images.githubusercontent.com/3839100/208493035-49746d3c-3ff2-4972-a6d2-dbb7e5280c58.png)
+
+The gradient of the second one is much better. Residual connections are thought to make the loss landscape considerably smoother.
+
+![image](https://user-images.githubusercontent.com/3839100/208493306-5e67888e-0aee-452d-88e2-7032966176dd.png)
 
 
 38m3s
