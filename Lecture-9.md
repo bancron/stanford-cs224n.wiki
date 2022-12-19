@@ -131,17 +131,24 @@ First, note that XK, XQ, and XV are also of dimension *T x d*.
 
 The output tensor is defined as output = softmax(XQ(XK)^T) x XV. 
 
-N.B. X^T means X transposed.
+N.B. X^T means X transposed. x[i] is x with subscript i.
 
 ![image](https://user-images.githubusercontent.com/3839100/208489912-59ffa177-8cbb-49d9-9b26-22d3abac0fdd.png)
 
-### Multi-headed attention
+### Multi-headed self-attention
 What if we want to look at multiple places in the sentence at once? For word *i*, self-attention "looks" where *x[i]^T Q^T K x[j]* is high, but maybe we want to focus on different *j* for different reasons. Those are the *i, j* pairs that end up interacting with each other.
 
 We will define multiple attention "heads" through multiple Q, K, V matrices. Let Q[l], K[l], V[l] be matrices of dimension *d x d/h*, where *h* is the number of attention heads, and *l* ranges from 1 to *h*. They will still apply to the X matrix, but transform it to a smaller dimensionality *d x d/h*.
 
 Each attention head performs attention independently. output = softmax(X Q[l] K[l]^T X^T) * X V[l], where output[l] is of dimensionality d/h.
 
-The outputs of all the heads are combined. output = Y[output[1];...;output[h]] where Y is of dimensionality *d x d*.
+The outputs of all the heads are combined. output = Y[output[1];...;output[h]] (concatenate all the heads together) where Y is of dimensionality *d x d*.
+
+Each head gets to "look" at different things and construct value vectors differently.
+
+Pictorially:
+
+![image](https://user-images.githubusercontent.com/3839100/208492089-7081a6e0-dad6-42e4-b401-6efeeed17123.png)
+
 
 38m3s
