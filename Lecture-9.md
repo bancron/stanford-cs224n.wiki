@@ -203,7 +203,18 @@ We've seen cross-attention from the decoder to the encoder. (We don't attend to 
     * k[i] = K h[i], and v[i] = V h[i]
 * The queries are drawn from the **decoder**, q[i] = Q z[i].
 
-Very similarly to the attention section above, 
+Very similarly to the key-query-value attention section above, 
+* Let H = [h1;...;hT] of dimension *T x d* be the concatenation of encoder vectors.
+* Let Z = [z1;...;zT] of dimension *T x d* be the concatenation of decoder vectors.
+* output = softmax(ZQ(HK)^T) x HV
 
-Let H = [h1;...;hT] of dimension *T x d* be the concatenation of encoder vectors.
-Let Z = [z1;...;zT] of dimension *T x d* be the concatenation of decoder vectors.
+![image](https://user-images.githubusercontent.com/3839100/208559389-4e6a1b12-b81a-40d6-833d-0366b4afa24d.png)
+
+# Results with transformers
+Machine Translation from the original Transformers paper: they got higher BLEU scores, and also more efficient training!
+
+Summarization: seq2seq attention got perplexity of 5.04, and a series of transformers architectures improved and improved upon that down to 1.90, leading to RNNs falling out of practice.
+
+Transformers allow **pretraining**, which we'll go over next time. Transformers' parallelizability allows for efficient pretraining, and have made them the de-facto standard.
+
+There's a popular aggregate benchmark, GLUE, which has transformers winning at every slot eventually.
