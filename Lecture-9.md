@@ -240,6 +240,12 @@ In practice we may set a bound to T = 512 or so. But what if we want to work on 
 
 Can we build models like transformers without paying all the O(T^2) all-pairs self-attention cost?
 
-Example: Linformer [Wang et al., 2020]. We map the sequence length dimension to a lower-dimensional space for values and keys.
+Example: **Linformer**. We map the sequence length dimension to a lower-dimensional space for values and keys.
 
 ![image](https://user-images.githubusercontent.com/3839100/208560788-b0a5c7a6-d48c-47b6-b877-0fc44866b937.png)
+
+Another example: **BigBird**. Replace all-pairs interactions with a family of other interactions, like **local windows**, **looking at everyting**, and **random interactions**.
+
+![image](https://user-images.githubusercontent.com/3839100/208561090-b548e3bd-aff9-4d17-8044-cc6ea19ce4c8.png)
+
+The normal transformer is still the most popular variant currently.
