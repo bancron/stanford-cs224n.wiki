@@ -96,7 +96,7 @@ In language modeling or machine translation, we're trying to predict words in th
 
 One idea: at each timestamp, change the set of keys and values to only include past words. This is inefficient and can't be parallelized. 
 
-Instead, we mask out the attention to future words by artificially setting their attention scores to negative infinity.
+Instead, we mask out the attention to future words by artificially setting their attention scores to negative infinity. We do this at each layer of the decoder.
 
 # The Transformer model
 Let's look at the Transformer Encoder and Decoder Blocks at a high level.
@@ -125,7 +125,7 @@ The keys, queries, and values are
 
 These matrices allow *different aspects* of the x vectors to be used/emphasized in each of the three roles.
 
-Let X = [x,;...;xT] of dimension *T x d* be the concatenation of input vectors.
+Let X = [x1;...;xT] of dimension *T x d* be the concatenation of input vectors.
 
 First, note that XK, XQ, and XV are also of dimension *T x d*.
 
@@ -182,10 +182,28 @@ Solution: Divide all scores by sqrt(d/h).
 
 ![image](https://user-images.githubusercontent.com/3839100/208494927-6b3d7935-3643-4ef6-b827-7b485e9e0fe4.png)
 
+## Updated encoder-decoder
 
+To sum up, here is the new Encoder block using these tips:
 
+![image](https://user-images.githubusercontent.com/3839100/208558407-3a054a9c-c25d-4fca-9659-44a754a2f46d.png)
 
+And the Decoder block:
 
+![image](https://user-images.githubusercontent.com/3839100/208558333-5935e6e3-4d52-457a-af81-e5892691542f.png)
 
+Multi-head **cross**-attention, the connection to the transformer encoder block, has multiple attention functions occurring. The residual + LayerNorm comes after each step to help the gradients pass along.
 
-56m37s
+## Cross-attention (details)
+We've seen cross-attention from the decoder to the encoder. (We don't attend to encoder blocks other than the last one.)
+
+* Let h[1] ... h[T] be output vectors from the Transformer **encoder**, each of dimensionality *d*.
+* Let z[1] ... z[T] be output vectors from the Transformer **decoder**, each of dimensionality *d*.
+* Keys and values are drawn from the **encoder** (like a memory):
+    * k[i] = K h[i], and v[i] = V h[i]
+* The queries are drawn from the **decoder**, q[i] = Q z[i].
+
+Very similarly to the attention section above, 
+
+Let H = [h1;...;hT] of dimension *T x d* be the concatenation of encoder vectors.
+Let Z = [z1;...;zT] of dimension *T x d* be the concatenation of decoder vectors.
