@@ -180,6 +180,10 @@ When the dimensionality *d* becomes large, the dot products between vectors beco
 
 Solution: Divide all scores by sqrt(d/h).
 
+Why do this even if we are going to use layer norm? Nothing will get too large or too small in these vectors. However, this comes along a bit too late in the pipeline.
+
+Why sqrt(d/h) instead of some other function of d/h? The dot product grows with O(sqrt(d)) - check out the original paper to answer this question.
+
 ![image](https://user-images.githubusercontent.com/3839100/208494927-6b3d7935-3643-4ef6-b827-7b485e9e0fe4.png)
 
 ## Updated encoder-decoder
@@ -218,3 +222,24 @@ Summarization: seq2seq attention got perplexity of 5.04, and a series of transfo
 Transformers allow **pretraining**, which we'll go over next time. Transformers' parallelizability allows for efficient pretraining, and have made them the de-facto standard.
 
 There's a popular aggregate benchmark, GLUE, which has transformers winning at every slot eventually.
+
+## What we would like to fix about the Transformer
+* Quadratic compute in self-attention (today)
+    * Computing all pairs of interactions means our computation grows quadratically with the sequences length.
+    * For recurrent models, it only grew linearly!
+* Position representations
+    * Are simple absolute indices the best we can do to represent position?
+    * Relative linear position attention
+    * Dependency syntax-based position
+### Quadratic compute
+The total number of operations grows as O(T^2 d), where *T* is the sequence length and *d* is the dimensionality.
+
+![image](https://user-images.githubusercontent.com/3839100/208560419-5aa85ce8-31f5-41e3-a002-e099e881107c.png)
+
+In practice we may set a bound to T = 512 or so. But what if we want to work on a long document with T = 10,000 words?
+
+Can we build models like transformers without paying all the O(T^2) all-pairs self-attention cost?
+
+Example: Linformer [Wang et al., 2020]. We map the sequence length dimension to a lower-dimensional space for values and keys.
+
+![image](https://user-images.githubusercontent.com/3839100/208560788-b0a5c7a6-d48c-47b6-b877-0fc44866b937.png)
