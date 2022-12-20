@@ -248,4 +248,4 @@ Another example: **BigBird**. Replace all-pairs interactions with a family of ot
 
 ![image](https://user-images.githubusercontent.com/3839100/208561090-b548e3bd-aff9-4d17-8044-cc6ea19ce4c8.png)
 
-The normal transformer is still the most popular variant currently.
+The normal transformer is still the most popular variant currently. It was thought that it might still be better to use RNNs on smaller data problems, but with pretraining that may not be the case anymore. There are some RNN use cases that depend on recurrence, but they are rare.
