@@ -16,7 +16,7 @@ Subword modeling in NLP encompasses a wide range of methods for reasoning about 
 2. Using a corpus of text, find the most common adjacent characters "a,b"; add "ab" as a subword.
 3. Replace instances of the character pair with the new subword; repeat until the desired vocab size is reached.
 
-Example: starting characters {a, b, ..., z}. Ending vocab: {a, ..., z, ..., apple, app##, ##ly, ...}.
+Example: starting characters {a, b, ..., z}. Ending vocab: {a, ..., z, ..., apple, app##, ..., ##ly, ...}.
 
 Common words end up being a part of the subword vocabulary, while rarer words are split into (sometimes intuitive, sometimes not) components. We will never see an UNK, since in the worst case the word will be split into as many subwords as they have characters. This could result in a much longer sequence.
 
