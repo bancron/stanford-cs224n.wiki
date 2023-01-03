@@ -16,7 +16,7 @@ Subword modeling in NLP encompasses a wide range of methods for reasoning about 
 2. Using a corpus of text, find the most common adjacent characters "a,b"; add "ab" as a subword.
 3. Replace instances of the character pair with the new subword; repeat until the desired vocab size is reached.
 
-Example: starting characters {a, b, ..., z}. Ending vocab: {a, ..., z, ..., apple, app#, #ly, ...}.
+Example: starting characters {a, b, ..., z}. Ending vocab: {a, ..., z, ..., apple, app##, ##ly, ...}.
 
 Common words end up being a part of the subword vocabulary, while rarer words are split into (sometimes intuitive, sometimes not) components. We will never see an UNK, since in the worst case the word will be split into as many subwords as they have characters. This could result in a much longer sequence.
 
@@ -26,7 +26,32 @@ To go back to our previous examples, "taaaaasty" -> "taa## aaa## sty"; "laern" -
 
 The pretrained transformer does not distinguish between words and subwords when doing its self-attention operations.
 
+The "##" in "sub##" indicates that it is the first part of a larger word, as distinguished from the complete word "sub".
+
 ## Motivating model pretraining from word embeddings
+
+"You shall know a word by the company it keeps" (J. R. Firth 1957). This quote as a summary of **distributional semantics**, and motivated word2vec.
+
+But: "... the complete meaning of a word is always contextual, and no study of meaning apart from a complete context can be taken seriously." (J.R. Firth 1935).
+
+Consider "I *record* the *record*": the two instances of *record* mean different things. They would be given the same word embedding, though.
+
+Circa 2017, we would start with pretrained word embeddings (no context!). Then we would learn how to incorporate context in an LSTM on Transformer while training on the task (supervised training for a task such as translation, sentiment, or question answering).
+
+The word embeddings would take up some of the parameters of the model, and then the later (learned) LSTM states would constitute the other parameters, along with the learned output function. 
+
+![image](https://user-images.githubusercontent.com/3839100/210439799-4c12c1ac-9041-4c4c-8589-b663102f59b5.png)
+
+This puts the onus on our downstream data to be sufficient to teach the contextual aspects of language. If we have only a little labeled data for fine-tuning our downstream task, we are expecting a lot from a model with randomly initialized parameters.
+
+### Pretraining whole models
+
+In modern NLP (circa this class in 2021), all (or almost all) parameters are initialized via **pretraining**. Pretraining methods hide parts of the input from the model, and train the model to reconstruct these parts.
+
+This has been exceptionally effective at building strong:
+* **representations of language**
+* **parameter initializations** for strong NLP models
+* **probability distributions** over language that we can sample from
 
 ## Model pretraining three ways
 ### Decoders
