@@ -113,7 +113,7 @@ Again h[1], ..., h[T] = Decoder(w[1], ..., w[T]). w[t] = AH[t] + b.
 
 The last (linear) layer of the network, unlike before, has been pretrained.
 
-### Generative Pretrained Transformer (GPT)
+## Generative Pretrained Transformer (GPT)
 
 2018's GPT was a huge success in pretraining a decoder.
 * Tranformer Decoder with 12 layers. 
@@ -137,14 +137,14 @@ Here's roughly how the input was formatted, as a sequence of tokens for the deco
 
 The linear classifier is applied to the representation of the final [EXTRACT] token to produce one of the labels "entailing/contradictory/neutral". The task specification is changed to match the pretrained architecture.
 
-### Encoders
+## Encoders
 These get bidirectional context - all pairs of interactions; can condition on the future. But how do we pretrain them? We can't pretrain them as language models because we can condition on the future - the loss is 0 because we can just look at the future.
 
 Idea: **Masked LM**. We replace some fraction of the words in the input with a special [MASK] token, and predict these words.
 
 "I [MASK] to the [MASK]". We predict "I went to the store", and calculate loss only for the indices which were masked.
 
-# BERT: Bidirectional Encoder Representations from Transformers
+## BERT: Bidirectional Encoder Representations from Transformers
 
 In 2018, Devlin et al. proposed the "Masked LM" objective and released the weights of a pretrained Transformer, a model they labeled BERT. How this worked:
 * Predict a random 15% of (sub)word tokens.
@@ -164,13 +164,28 @@ Those two short sentences would really be much longer contiguous chunks of text,
 
 BERT-large had large models at the time. 24 layers, 1024-dim hidden states, 16 attention heads, 340 million params. It was trained on English Wikipedia (2,500 million words).
 
-Pretraining is expensive and impractical on a single GPU. BERT was pretrained with 64 [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit) chips for a total of 4 days. Finetuning is practical and common on a single GPU.
+Pretraining is expensive and impractical on a single GPU. BERT was pretrained with 64 [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit) chips for a total of 4 days. Finetuning is practical and common on a single GPU. "Pretrain once, finetune many times."
 
-### Encoder-Decoders
+The [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) library makes this very easy.
+
+We evaluate these models on things like paraphrase questions (QQP), natural language inference over question answering data (QNLI), determining whether sentences are grammatical (CoLA), semantic textual similarity (STS-B), etc.
+
+#### Limitations of pretrained encoders
+
+If our task involves generating sequences, consider using a pretrained decoder. Pretrained encoders don't naturally lead to a nice autoregressive (1-word-at-a-time) generation methods.
+
+#### Extensions of BERT
+You'll see a lot of BERT variants like RoBERTa, SpanBERT, etc.
+
+* RoBERTa: mainly just train BERT for longer and remove the next sentence prediction.
+* SpanBERT: masking contiguous spans of (sub)words makes a harder, more useful pretraining task.
+
+## Encoder-Decoders
 These have the good parts of decoders and encoders. What's the best way to pretrain them?
+
+For **encoder-decoders**, we could do something like language modeling, but where a prefix of every input is provided to the encoder and is not predicted.
 
 ## What do we think pretraining is teaching?
 
 ## Very large models and in-context learning
-
-44m45s
+1h12m9s
