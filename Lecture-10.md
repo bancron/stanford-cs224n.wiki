@@ -138,7 +138,33 @@ Here's roughly how the input was formatted, as a sequence of tokens for the deco
 The linear classifier is applied to the representation of the final [EXTRACT] token to produce one of the labels "entailing/contradictory/neutral". The task specification is changed to match the pretrained architecture.
 
 ### Encoders
-These get birectional context - all pairs of interactions; can condition on the future. But how do we pretrain them? We can't pretrain them as language models because we can condition on the future - the loss is 0 because we can just look at the future.
+These get bidirectional context - all pairs of interactions; can condition on the future. But how do we pretrain them? We can't pretrain them as language models because we can condition on the future - the loss is 0 because we can just look at the future.
+
+Idea: **Masked LM**. We replace some fraction of the words in the input with a special [MASK] token, and predict these words.
+
+"I [MASK] to the [MASK]". We predict "I went to the store", and calculate loss only for the indices which were masked.
+
+# BERT: Bidirectional Encoder Representations from Transformers
+
+In 2018, Devlin et al. proposed the "Masked LM" objective and released the weights of a pretrained Transformer, a model they labeled BERT. How this worked:
+* Predict a random 15% of (sub)word tokens.
+    * Replace the input work with [MASK] 80% of the time.
+    * Replace the input word with a random token 10% of the time.
+    * Leave the input word unchanged 10% of the time (but still predict it).
+
+Why? It doesn't let the model get complacent and not build strong representations of non-masked words. (No masks are seen at fine-tuning time.)
+
+The model sees "I pizza to the [MASK]". "pizza" has been replaced; "to" is unchanged; "[MASK]" is masked. The model has to predict those three tokens as "went", "to" and "store" respectively. In the end, we won't care about the representations of MASK, only the other tokens.
+
+The pretraining input to BERT was two separate contiguous chunks of texts.
+
+"[CLS] my dog is cute [SEP] he likes play ##ing [SEP]".
+
+Those two short sentences would really be much longer contiguous chunks of text, so the entire input would be 512 words. The second chunk of text will sometimes be the text that directly follows the first in the dataset, and sometimes have it be randomly sampled from somewhere else. The model should predict whether it's the first case or the second - next sentence prediction. Later work argued that this "next sentence prediction" is not necessary - we would rather have an input sentence that's twice as long to learn long-distance dependencies.
+
+BERT-large had large models at the time. 24 layers, 1024-dim hidden states, 16 attention heads, 340 million params. It was trained on English Wikipedia (2,500 million words).
+
+Pretraining is expensive and impractical on a single GPU. BERT was pretrained with 64 [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit) chips for a total of 4 days. Finetuning is practical and common on a single GPU.
 
 ### Encoder-Decoders
 These have the good parts of decoders and encoders. What's the best way to pretrain them?
