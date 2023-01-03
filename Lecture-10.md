@@ -90,10 +90,12 @@ Step 1: Pretrain (on language modeling). Lets of text; learns general things.
 
 Step 2: Finetune (on our task). Not many labels; adapts to the task.
 
-Why should pretraining and finetuning help, from a "training neural nets" perspective? We are trying to minimize the loss function in two steps. First we get parameters of the neural network (word embeddings, position embeddings, etc.) by finding parameters min to minimize the pretraining loss. Then, finetuning approximates the 
+Why should pretraining and finetuning help, from a "training neural nets" perspective? We are trying to minimize the loss function in two steps. First we get parameters θ-hat of the neural network (word embeddings, position embeddings, etc.) by finding parameters min-θ to minimize the pretraining loss. Then, finetuning approximates min-θ, starting at the previous parameters θ-hat.
+
+The training may matter because, in practice, stochastic gradient descent sticks (relatively) close to θ-hat during finetuning. So, maybe the finetuning local minima which are near θ-hat tend to generalize well! And/or, maybe the gradients of finetuning loss near θ-hat propagate nicely!
 
 ## What do we think pretraining is teaching?
 
 ## Very large models and in-context learning
 
-27m29s
+39m45s
