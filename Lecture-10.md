@@ -105,6 +105,37 @@ The hidden state h[1], ..., h[T] = Decoder(w[1], ..., w[T]). (w[1] ... w[T] are 
 
 The very last layer y = AH[t] + b, where A and b are randomly initialized and specified by the downstream task (e.g. sentiment), has not been pretrained. We backpropagate the gradients through the entire pretrained network to finetune all of these parameters.
 
+The contract with the pretrained model was to model probability distributions. But we can keep the parameters without treating it as a probability distribution, and use it as a generic decoder that was trained in some useful way on we-don't-care-what.
+
+Another natural way to interact with decoders is to use one as a generator, finetuning their pθ(w[t]|w[1...t-1]). This is helpful for tasks like dialogue (using the dialogue history as the context), or summarization (where the context is the document).
+
+Again h[1], ..., h[T] = Decoder(w[1], ..., w[T]). w[t] = AH[t] + b.
+
+The last (linear) layer of the network, unlike before, has been pretrained.
+
+### Generative Pretrained Transformer (GPT)
+
+2018's GPT was a huge success in pretraining a decoder.
+* Tranformer Decoder with 12 layers. 
+* 768-dimensional hidden states, 3072-dimensional feed-forward hidden layers.
+* Subword vocabulary with 40,000 merges.
+* Trained on BooksCorpus: over 7000 unique books.
+    * Contains long spans of contiguous text, for learning long-distance dependencies.
+* The acronym "GPT" never showed up in the original paper; it could stand for "Generative PreTraining" or "Generative Pretrained Transformer".
+
+How do we format inputs to our decoder for finetuning tasks?
+
+The **Natural Language Inference** task is to label pairs of sentences as *entailing*/*contradictory*/*neutral*.
+
+* Premise: The man is in the doorway.
+* Hypothesis: The person is near the door.
+* Answer: entailment
+
+Here's roughly how the input was formatted, as a sequence of tokens for the decoder.
+
+[START] The man is in the doorway [DELIM] The person is near the door [EXTRACT]
+
+The linear classifier is applied to the representation of the final [EXTRACT] token to produce one of the labels "entailing/contradictory/neutral". The task specification is changed to match the pretrained architecture.
 
 ### Encoders
 These get birectional context - all pairs of interactions; can condition on the future. But how do we pretrain them? We can't pretrain them as language models because we can condition on the future - the loss is 0 because we can just look at the future.
