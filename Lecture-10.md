@@ -18,11 +18,13 @@ Subword modeling in NLP encompasses a wide range of methods for reasoning about 
 
 Example: starting characters {a, b, ..., z}. Ending vocab: {a, ..., z, ..., apple, app#, #ly, ...}.
 
-Common words end up being a part of the subword vocabulary, while rarer words are split into (sometimes intuitive, sometimes not) components. We will never see an UNK, since in the worst case the word will be split into as many subwords as they have characters.
+Common words end up being a part of the subword vocabulary, while rarer words are split into (sometimes intuitive, sometimes not) components. We will never see an UNK, since in the worst case the word will be split into as many subwords as they have characters. This could result in a much longer sequence.
 
 This encoding scheme was originally used in NLP for machine translation. Now a similar method (WordPiece, not covered here) is used in pretrained models.
 
 To go back to our previous examples, "taaaaasty" -> "taa## aaa## sty"; "laern" -> "la## ern##"; "Transformerify" -> "Transformer## ify".
+
+The pretrained transformer does not distinguish between words and subwords when doing its self-attention operations.
 
 ## Motivating model pretraining from word embeddings
 
