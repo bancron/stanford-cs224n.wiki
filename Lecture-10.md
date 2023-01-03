@@ -75,7 +75,7 @@ What can we learn from reconstructing the input - hiding part of the input, trai
 
 We need really a lot of data to train these extremely large models well. Interestingly, in fact models like BERT (upcoming) are underfitting rather than overfitting.
 
-## Model pretraining three ways
+## Transformer Encoder-Decoders
 
 Let's review our Transformer Encoder-Decoder from last time. Our Encoder takes a sequence of subwords. Each subword gets a word embedding and each index gets a position embedding. (Our sequence can only be at most a finite length such as 512.) The Encoder is comprised of submodules - Multi-Head Attention, Residual + LayerNorm, Feed-Forward, and another Residual + LayerNorm. This is then stacked onto another identical Transformer Encoder block - e.g. 16 deep.
 
@@ -94,8 +94,26 @@ Why should pretraining and finetuning help, from a "training neural nets" perspe
 
 The training may matter because, in practice, stochastic gradient descent sticks (relatively) close to θ-hat during finetuning. So, maybe the finetuning local minima which are near θ-hat tend to generalize well! And/or, maybe the gradients of finetuning loss near θ-hat propagate nicely!
 
+## Model pretraining three ways
+
+### Decoders
+These are language models - what we've seen so far. They are nice to generate from , but can't condition on future words.
+
+When using language model pretrained decoders, we can ignore that they were pretrained to model p(w[t]|w[1...t-1]). We can finetune them by training a classifier on the last word's hidden state.
+
+The hidden state h[1], ..., h[T] = Decoder(w[1], ..., w[T]). (w[1] ... w[T] are "words" in the input, really subwords.)
+
+The very last layer y = AH[t] + b, where A and b are randomly initialized and specified by the downstream task (e.g. sentiment), has not been pretrained. We backpropagate the gradients through the entire pretrained network to finetune all of these parameters.
+
+
+### Encoders
+These get birectional context - all pairs of interactions; can condition on the future. But how do we pretrain them? We can't pretrain them as language models because we can condition on the future - the loss is 0 because we can just look at the future.
+
+### Encoder-Decoders
+These have the good parts of decoders and encoders. What's the best way to pretrain them?
+
 ## What do we think pretraining is teaching?
 
 ## Very large models and in-context learning
 
-39m45s
+44m45s
