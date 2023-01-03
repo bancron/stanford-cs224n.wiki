@@ -73,10 +73,24 @@ What can we learn from reconstructing the input - hiding part of the input, trai
 
 "I was thinking about the sequence that goes 1, 1, 2, 3, 5, 8, 13, 21, ___." In theory we would need to learn the formula for the Fibonacci sequence (although in practice long examples of the Fibonacci sequence may appear in the training data).
 
+We need really a lot of data to train these extremely large models well. Interestingly, in fact models like BERT (upcoming) are underfitting rather than overfitting.
+
 ## Model pretraining three ways
-### Decoders
-### Encoders
-### Encoder-Decoders
+
+Let's review our Transformer Encoder-Decoder from last time. Our Encoder takes a sequence of subwords. Each subword gets a word embedding and each index gets a position embedding. (Our sequence can only be at most a finite length such as 512.) The Encoder is comprised of submodules - Multi-Head Attention, Residual + LayerNorm, Feed-Forward, and another Residual + LayerNorm. This is then stacked onto another identical Transformer Encoder block - e.g. 16 deep.
+
+The Transformer Decoder is comprised of Masked Multi-Head Self-Attention (where we can't look at the future), Residual + LayerNorm, Multi-Head Cross-Attention (which looks back to the last layer of the Transformer Encoder), another Residual + LayerNorm, Feed-Forward, and a third Residual + LayerNorm. If we don't have an Encoder, we take out the Cross-Attention and its Residual + LayerNorm.
+
+### Pretraining through language modeling
+Recall the language modeling task. Model p(word t | words 1 ... t-1). The input is a large amount of (unlabeled) text. There is a lot of data for this in English.
+
+Pretraining through language modeling: we train a neural network to perform language modeling, and save the network parameters.
+
+Step 1: Pretrain (on language modeling). Lets of text; learns general things.
+
+Step 2: Finetune (on our task). Not many labels; adapts to the task.
+
+Why should pretraining and finetuning help, from a "training neural nets" perspective? We are trying to minimize the loss function in two steps. First we get parameters of the neural network (word embeddings, position embeddings, etc.) by finding parameters min to minimize the pretraining loss. Then, finetuning approximates the 
 
 ## What do we think pretraining is teaching?
 
