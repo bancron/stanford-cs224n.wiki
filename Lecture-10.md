@@ -21,3 +21,5 @@ Subword modeling in NLP encompasses a wide range of methods for reasoning about 
 ## What do we think pretraining is teaching?
 
 ## Very large models and in-context learning
+
+7m32s
