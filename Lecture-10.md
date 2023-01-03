@@ -97,7 +97,7 @@ The training may matter because, in practice, stochastic gradient descent sticks
 ## Model pretraining three ways
 
 ### Decoders
-These are language models - what we've seen so far. They are nice to generate from , but can't condition on future words.
+These are language models - what we've seen so far. They are nice to generate from, but can't condition on future words.
 
 When using language model pretrained decoders, we can ignore that they were pretrained to model p(w[t]|w[1...t-1]). We can finetune them by training a classifier on the last word's hidden state.
 
