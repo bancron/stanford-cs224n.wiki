@@ -48,6 +48,10 @@ This puts the onus on our downstream data to be sufficient to teach the contextu
 
 In modern NLP (circa this class in 2021), all (or almost all) parameters are initialized via **pretraining**. Pretraining methods hide parts of the input from the model, and train the model to reconstruct these parts.
 
+In word2vec we have an individual word that knows itself, the embedding for the center word, with all of its neighbors hidden from it. We ask the center word to predict its neighbors.
+
+With full model pretraining, we don't learn the embedding for a single word, but instead the embeddings for longer word sequences, pretrained jointly.
+
 This has been exceptionally effective at building strong:
 * **representations of language**
 * **parameter initializations** for strong NLP models
