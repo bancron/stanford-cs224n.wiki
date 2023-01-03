@@ -69,6 +69,10 @@ What can we learn from reconstructing the input - hiding part of the input, trai
 
 "Overall, the value I got from the two hours watching it was the sum total of the popcorn of the drink. The movie was ___." We might predict "bad" - learning about sentiment.
 
+"Iroh went into the kitchen to make some tea. Standing next to Iroh, Zuko pondered his destiny. Zuko left the ___." We are learning about locality, and the relationships between actors and locations.
+
+"I was thinking about the sequence that goes 1, 1, 2, 3, 5, 8, 13, 21, ___." In theory we would need to learn the formula for the Fibonacci sequence (although in practice long examples of the Fibonacci sequence may appear in the training data).
+
 ## Model pretraining three ways
 ### Decoders
 ### Encoders
@@ -78,4 +82,4 @@ What can we learn from reconstructing the input - hiding part of the input, trai
 
 ## Very large models and in-context learning
 
-21m14s
+27m29s
