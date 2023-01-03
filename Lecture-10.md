@@ -50,12 +50,24 @@ In modern NLP (circa this class in 2021), all (or almost all) parameters are ini
 
 In word2vec we have an individual word that knows itself, the embedding for the center word, with all of its neighbors hidden from it. We ask the center word to predict its neighbors.
 
-With full model pretraining, we don't learn the embedding for a single word, but instead the embeddings for longer word sequences, pretrained jointly.
+With full model pretraining, we don't learn the embedding for a single word, but instead the embeddings for longer word sequences. These are all pretrained jointly.
 
 This has been exceptionally effective at building strong:
-* **representations of language**
-* **parameter initializations** for strong NLP models
-* **probability distributions** over language that we can sample from
+* **representations of language** that map similar word sequences to similar encodings
+* **parameter initializations** for strong NLP models, starting with these pretrained models
+* **probability distributions** over language that we can sample from (e.g. in language modeling)
+
+What can we learn from reconstructing the input - hiding part of the input, training a model, then reconstructing the parts that we hid?
+
+"Stanford University is located in _____, California." We expect the loss function to train the model to predict Palo Alto.
+
+"I put ___ fork down on the table." This one is underspecified - it could be "the", "my", "his", etc. We are learning syntactic categories of words that could appear in this context.
+
+"The woman walked across the street, checking for traffic over ___ shoulder." "Her", a coreference to "the woman", is quite likely.
+
+"I went to the ocean to see the fish, turtles, seals, and ___." The model could learn a lexical semantic category of things in the set of fish, turtles, and seals in the context of the ocean.
+
+"Overall, the value I got from the two hours watching it was the sum total of the popcorn of the drink. The movie was ___." We might predict "bad" - learning about sentiment.
 
 ## Model pretraining three ways
 ### Decoders
