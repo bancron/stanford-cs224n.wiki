@@ -44,3 +44,6 @@ Example:
 * Prediction: {left Graz and severed}
 * Exact match: max{0, 0, 0} = 0
 * F1: max{0.67, 0.67, 0.61} = 0.67
+
+# Neural models for reading comprehension
+How can we build a model to solve SQuAD? N.B. we are going to use *passage, paragraph and context*, as well as *question* and *query* interchangeably. 
