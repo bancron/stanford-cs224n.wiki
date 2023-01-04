@@ -57,6 +57,7 @@ This has been exceptionally effective at building strong:
 * **parameter initializations** for strong NLP models, starting with these pretrained models
 * **probability distributions** over language that we can sample from (e.g. in language modeling)
 
+### What pretraining can learn
 What can we learn from reconstructing the input - hiding part of the input, training a model, then reconstructing the parts that we hid?
 
 "Stanford University is located in _____, California." We expect the loss function to train the model to predict Palo Alto.
@@ -74,6 +75,8 @@ What can we learn from reconstructing the input - hiding part of the input, trai
 "I was thinking about the sequence that goes 1, 1, 2, 3, 5, 8, 13, 21, ___." In theory we would need to learn the formula for the Fibonacci sequence (although in practice long examples of the Fibonacci sequence may appear in the training data).
 
 We need really a lot of data to train these extremely large models well. Interestingly, in fact models like BERT (upcoming) are underfitting rather than overfitting.
+
+Models also learn, and can exacerbate racism, sexism, and all manner of bad biases.
 
 ## Transformer Encoder-Decoders
 
@@ -185,7 +188,33 @@ These have the good parts of decoders and encoders. What's the best way to pretr
 
 For **encoder-decoders**, we could do something like language modeling, but where a prefix of every input is provided to the encoder and is not predicted.
 
-## What do we think pretraining is teaching?
+* h[1],...,h[T] = Encoder(w[1],...,w[T]). Predict on none of these.
+* h[T+1],...,h[2T] = Decoder(w[1],...w[T],h[1],...,h[T]).
+* y[i] = Aw[i] + b where i > T.
 
-## Very large models and in-context learning
-1h12m9s
+Here we're performing language modeling on the second half of the sequence only. The encoder portion benefits from the bidirectional context; the decoder portion is used to train the whole model through language modeling.
+
+What Raffel et al., 2018 found to work best was **span corruption**. Their model: **T5**.
+
+Original text: "Thank you for inviting me to your party last week".
+
+* Input to encoder: "Thank you <X> me to your party <Y> week." Note: the token says something is missing, but not how many subwords it spans. * The decoder predicts "<X> for inviting <Y> last <Z>".
+
+We don't need to change the LM/decoder task, just change the form of the output of the decoder. This is an improvement over previous models.
+
+A fascinating property of T5: it can be finetuned to answer a wide range of questions, retrieving the knowledge from its parameters relatively well. At 11 billion parameters, it performed as well as some systems that were allowed to look at more than just the parameters.
+
+## GPT3, very large models, and in-context learning
+So far we've interacted with pretrained models in two ways:
+* Sample from the distributions they define (maybe providing a prompt).
+* Fine-turn them on a task we care about, and take their predictions.
+
+Very large language models seem to perform some kind of learning **without gradient steps** simply from examples you provide within their contexts/history.
+
+The largest T5 model had 11 billion parameters; GPT-3 has 175 billion parameters. (N.B. this class was in 2021.)
+
+Given an untuned model,
+* Input (within a single Transformer decoder context): "thanks -> merci; hello -> bounjour; mint -> menthe; otter ->" 
+* Output: "loutre"
+
+This same idea works with addition problems, or spelling errors.
