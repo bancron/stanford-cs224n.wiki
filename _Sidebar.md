@@ -9,6 +9,7 @@
     * [Lecture 7][lecture7] - Machine Translation, seq2seq
     * [Lecture 8][lecture8] - Attention
     * [Lecture 9][lecture9] - Transformers
+    * [Lecture 10][lecture10] - Pretraining Transformers
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
@@ -20,3 +21,4 @@
 [lecture7]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-7
 [lecture8]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-8
 [lecture9]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-9
+[lecture10]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-10
