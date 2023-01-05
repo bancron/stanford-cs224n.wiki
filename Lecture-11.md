@@ -215,7 +215,7 @@ Open-domain QA without an explicit retriever stage. Take a pre-trained LLM T5, a
 #### Maybe the reader model is not necessary either
 It is possible to encode all the phrases (60 billion phrases in Wikipedia) using **dense** vectors and only do **nearest neighbor search** without a BERT model at inference time.
 
-![image](https://user-images.githubusercontent.com/3839100/210885873-c5039cb9-5465-4df7-aadd-26db19442d6e.png)
+![image](https://user-images.githubusercontent.com/3839100/210886774-65f91c97-5df0-4ef5-9a53-d5cd8e497823.png)
 
 #### Dense retrieval and generative models
 Recent work shows that it is beneficial to generate answers instead of extracting answers.
