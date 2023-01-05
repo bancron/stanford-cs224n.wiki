@@ -202,3 +202,5 @@ In DrQA:
 * Retriever = A standard TF-IDF information-retrieval sparse model (a fixed module)
 * Reader = A neural reading comprehension model that we just learned
     * Trained on SQuAD and other distantly-supervised QA datasets. Distantly-supervised examples: (Q, A) -> (P, Q, A)
+
+1h12m7s
