@@ -65,7 +65,7 @@ Recall the seq2seq model with attention that we've been learning about. Some imp
 
 ![image](https://user-images.githubusercontent.com/3839100/210675457-4bfb65bb-6026-41ef-9fde-b436c6e39c2a.png)
 
-#### Embed layer
+### Embed layer
 
 First look at the bottom three Embed (encoding) layers, Character Embed Layer, Word Embed Layer, and Phrase Embed layer. We will use a concatenation of the word embedding (GloVe) and character embedding (convolutional neural network over character embeddings) for each word in the context and query.
 
@@ -77,7 +77,7 @@ Then use two bidirectional LSTMs separately to produce contextual embeddings for
 
 We need this to be bidirectional to capture both the left and right context.
 
-#### Attention layer
+### Attention layer
 
 The next layer is the Attention layer. It captures the interaction between the context and the query.
 
@@ -113,7 +113,7 @@ Q: How did we come up with this complicated expression for g[i]? A: We tried a l
 
 Q: In the query-to-context attention, why do we do a max inside the softmax? A: We are trying to measure importance of context word w.r.t. some question word. If the number is very low after taking the max, this number isn't very relevant.
 
-#### Modeling layer and output layer
+### Modeling layer and output layer
 
 Modeling layer: pass g[i] to another two layers of bi-directional LSTMs. The attention layer is modeling interactions between the query and the context. The modeling layer is modeling interactions *within* context words.
 
