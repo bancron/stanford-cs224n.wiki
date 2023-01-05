@@ -10,6 +10,7 @@
     * [Lecture 8][lecture8] - Attention
     * [Lecture 9][lecture9] - Transformers
     * [Lecture 10][lecture10] - Pretraining Transformers
+    * [Lecture 11][lecture11] - Question answering
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
@@ -22,3 +23,4 @@
 [lecture8]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-8
 [lecture9]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-9
 [lecture10]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-10
+[lecture11]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-11
