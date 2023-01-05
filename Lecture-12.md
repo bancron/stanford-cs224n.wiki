@@ -4,9 +4,9 @@ This lecture covers Natural Language Generation. Lecturer: Antoine Bosselut.
 
 # Natural language generation
 
-Natural Language Generation (NLG) is a sub-field of NLP. It is focused on building systems that automatically produce *coherent* and *useful* written or spoken text for human consumption.
+Natural Language Generation (NLG) is a sub-field of NLP focused on building systems that automatically produce *coherent* and *useful* written or spoken text for human consumption.
 
-NLG systems are already changing the world we live in. Machine translation is the classical example of an NLG task. Dialog systems, like Siri and Alexa, are another example that contain neural NLG systems. Document summarization, which gathers data from multiple sources and generates a meaningful summary, is another example, e.g. summarizing emails, meetings, or scientific papers.
+Machine translation is the classical example of an NLG task. Dialog systems, like Siri and Alexa, are another example that contain neural NLG systems. Another example is document summarization, which gathers data from multiple sources and generates a meaningful summary, e.g. summarizing emails, meetings, or scientific papers.
 
 These modalities aren't limited to text-in, text-out. The original formulation was data-to-text generation, starting from a table, knowledge graph, or data stream. There has also been a lot of recent work in visual description, e.g. a paragraph-level description of a photo, or a stream of descriptions of a video.
 
