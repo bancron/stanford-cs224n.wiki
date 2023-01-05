@@ -1,6 +1,6 @@
 Lecture video: [link](https://www.youtube.com/watch?v=NcqfHa0_YmU&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=11)
 
-This lecture covers question answering.
+This lecture covers question answering. The guest lecturer is Danqi Chen.
 
 # Question answering
 The goal of question answering (QA) is to build systems that automatically answer questions posed by humans in natural language. The earliest QA systems dated back to the 1960s.
@@ -135,3 +135,4 @@ Here's a visualization of attention:
 ## BERT for reading comprehension
 BERT is a deep bidirectional Transformer encoder pre-trained on large amounts of text (Wikipedia + BooksCorpus). It is pre-trained on two training objectives: Masked Language Model (MLM) and Next Sentence Prediction (NSP).
 
+52m29s
