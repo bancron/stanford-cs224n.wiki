@@ -133,6 +133,23 @@ Here's a visualization of attention:
 ![image](https://user-images.githubusercontent.com/3839100/210846558-c7d46750-2482-4fb4-b21f-9c04bed7da29.png)
 
 ## BERT for reading comprehension
-BERT is a deep bidirectional Transformer encoder pre-trained on large amounts of text (Wikipedia + BooksCorpus). It is pre-trained on two training objectives: Masked Language Model (MLM) and Next Sentence Prediction (NSP).
+Recall that BERT is a deep bidirectional Transformer encoder pretrained on large amounts of text (Wikipedia + BooksCorpus). It is pretrained on two training objectives: Masked Language Model (MLM) and Next Sentence Prediction (NSP).
+
+We can formulate the problem where the Question is Segment A, the Passage is Segment B, and the Answer is two points in Segment B.
+
+> [CLS] How many ... have ? [SEP] BERT ... large
+
+![image](https://user-images.githubusercontent.com/3839100/210849346-ac7aa0e8-692d-4622-9bbe-ee073fe791de.png)
+
+h[i] is the output from the BERT encoder.
+
+All the BERT parameters (e.g. 110M) as well as the newly introduced parameters h[start] and h[end] (e.g. 768*2 = 1536 params) are optimized together for the loss. It works amazingly well. Stronger pretrained language models can lead to even better performance, and SQuAD has become a standard dataset for testing pretrained models.
+
+![image](https://user-images.githubusercontent.com/3839100/210849690-ab9b10b5-ab4f-4279-be07-ad43b328d6a6.png)
+
+![image](https://user-images.githubusercontent.com/3839100/210849929-386a8743-0f21-4ac2-9074-129dadc7a0d6.png)
+
+
+
 
 52m29s
