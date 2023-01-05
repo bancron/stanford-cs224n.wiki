@@ -165,6 +165,40 @@ BERT uses self-attention between the concatenation of question and passage = att
 Q: can we do well with a transformer that isn't pretrained? A: it does work, but we probably can't build a model as big as 110M parameters. There is a model QANet from Google which isn't pretrained - it outperforms BiDAF but is not as good as BERT.
 
 ### Can we design better pretraining objectives?
+Yes. The speaker worked on SpanBERT. This proposed two ideas:
+1. Masking contiguous spans of words instead of 15% of words randomly.
+1. Using the two end points of the span to predict all the masked words in between = compressing information of a span into its two endpoints.
 
+![image](https://user-images.githubusercontent.com/3839100/210856079-31ca7619-2618-4ed6-91f1-314bea541920.png)
 
-52m29s
+We want to use x[4] and x[9] from the figure above to predict all the words in the span.
+
+### Is reading comprehension solved?
+We have already surpassed human performance on SQuAD. Does that mean that reading comprehension is already solved? Of course not! The current systems still perform poorly on adversarial examples and examples from out-of-domain distributions.
+
+Adversarial examples:
+
+![image](https://user-images.githubusercontent.com/3839100/210856804-74cef2ce-892f-4440-93cc-b0d655fd45b6.png)
+
+Systems trained one dataset failing to generate to other datasets:
+
+![image](https://user-images.githubusercontent.com/3839100/210856923-4c6c8595-dfcc-4132-91e9-6a45b880a4d0.png)
+
+# Open-domain question answering
+This is a different problem from reading comprehension. We don't assume a given passage.
+
+Instead, we only have access to a large collection of documents (e.g. Wikipedia). We don't know where the answer is located, and the goal is to return the answer for any **open-domain** questions. This is a much more challenging but more practical problem. (Open-domain is contrasted with **closed-domain** systems that deal with questions under a specific domain such as medicine or technical support.)
+
+Chen et al., 2017 Reading Wikipedia to Answer Open-domain Questions (this lecturer).
+
+There is a Document Retriever and Document Reader component. The retriever retrieves a set of documents that may be relevant, and the reader reads through all the documents to find the answer.
+
+* Input: a large collection of documents D = D[1], ..., D[N]; and Q.
+* Output: an answer string A
+* Retriever f(D, Q) -> P[1], ..., P[k]. K is predefined (e.g. 100)
+* Reader: g(Q, {P[1],...,P[k]) -> A. This is a reading comprehension problem.
+
+In DrQA:
+* Retriever = A standard TF-IDF information-retrieval sparse model (a fixed module)
+* Reader = A neural reading comprehension model that we just learned
+    * Trained on SQuAD and other distantly-supervised QA datasets. Distantly-supervised examples: (Q, A) -> (P, Q, A)
