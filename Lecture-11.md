@@ -46,4 +46,47 @@ Example:
 * F1: max{0.67, 0.67, 0.61} = 0.67
 
 # Neural models for reading comprehension
-How can we build a model to solve SQuAD? N.B. we are going to use *passage, paragraph and context*, as well as *question* and *query* interchangeably. 
+How can we build a model to solve SQuAD? N.B. we are going to use *passage, paragraph and context*, as well as *question* and *query* interchangeably.
+* Input: C = (c[1],...,c[N]), Q = (q[1],...,q[M])
+* Output: 1 <= start <= end <= N. (A span in the passage.)
+* N ~= 100, M ~= 15
+
+There are two kinds of neural models that have solved this problem well. The first is a family of LSTM-based models with attention (2016-2018). The second is finetuned BERT-like models for reading comprehension (2019+).
+
+![image](https://user-images.githubusercontent.com/3839100/210675128-a52cf515-d088-4749-9951-fa1a6c0e2c5d.png)
+
+Recall the seq2seq model with attention that we've been learning about. Some important changes:
+* Instead of source and target sentences, we have two sequences: a passage and a question. The lengths are imbalanced.
+* We need to model which words in the passage are most relevant to the question (and which question words).
+* Attention is the key ingredient here, similar to which words in the source sentence are most relevant to the current target word.
+* We don't need an autoregressive decoder to generate the target sentence word-by-word. Instead, we just need to train two classifiers to predict the start and end positions of the answer.
+
+## BiDAF: the Bidirectional Attention Flow model
+
+![image](https://user-images.githubusercontent.com/3839100/210675457-4bfb65bb-6026-41ef-9fde-b436c6e39c2a.png)
+
+#### Embed layer
+
+First look at the bottom three Embed (encoding) layers, Character Embed Layer, Word Embed Layer, and Phrase Embed layer. We will use a concatenation of the word embedding (GloVe) and character embedding (convolutional neural network over character embeddings) for each word in the context and query.
+
+Then use two bidirectional LSTMs separately to produce contextual embeddings for both tho context and query.
+
+![image](https://user-images.githubusercontent.com/3839100/210675743-4beed497-b7a6-4d03-971d-adff0b9d207e.png)
+
+![image](https://user-images.githubusercontent.com/3839100/210675714-f295febc-fc0c-4015-b95a-a5a8557fab31.png)
+
+We need this to be bidirectional to capture both the left and right context.
+
+#### Attention layer
+
+The next layer is the Attention layer. It captures the interaction between the context and the query.
+
+There are two types. The first is the context-to-query attention: for each context word, choose the most relevant words from the query words.
+
+![image](https://user-images.githubusercontent.com/3839100/210675966-8828b38e-0528-40ef-bd92-b071f060d731.png)
+
+The second is query-to-context attention: choose the context words that are most relevant to one of the query words.
+
+![image](https://user-images.githubusercontent.com/3839100/210676134-dc3d5dcb-0530-4d00-bc3f-3bdb4c2bcc7f.png)
+
+35m29s
