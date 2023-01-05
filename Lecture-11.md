@@ -103,7 +103,7 @@ Finally calculate the query-to-context attention (which context words are releva
 
 ![image](https://user-images.githubusercontent.com/3839100/210843578-d402541f-6485-4ae5-b529-669d90a0ef28.png)
 
-Q&A. (The answers are not very good.)
+Q&A. (The answers are not very good, as Manning seems to agree.)
 
 Q: Why is context-to-query and query-to-context not symmetric? A: The final goal is to find a span in the passage - we want to find the question attention, not the context attention. For the context words, we want to find which context words are relevant or irrelevant.
 
