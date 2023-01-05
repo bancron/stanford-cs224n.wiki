@@ -1,6 +1,6 @@
 Lecture video: [link](https://www.youtube.com/watch?v=NcqfHa0_YmU&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&index=11)
 
-This lecture covers question answering. The guest lecturer is Danqi Chen.
+This lecture covers question answering. The guest lecturer is Danqi Chen (danqic@cs.princeton.edu).
 
 # Question answering
 The goal of question answering (QA) is to build systems that automatically answer questions posed by humans in natural language. The earliest QA systems dated back to the 1960s.
@@ -201,6 +201,16 @@ There is a Document Retriever and Document Reader component. The retriever retri
 In DrQA:
 * Retriever = A standard TF-IDF information-retrieval sparse model (a fixed module)
 * Reader = A neural reading comprehension model that we just learned
-    * Trained on SQuAD and other distantly-supervised QA datasets. Distantly-supervised examples: (Q, A) -> (P, Q, A)
+    * Trained on SQuAD and other distantly-supervised QA datasets.
+* Distantly-supervised examples: (Q, A) -> (P, Q, A)
 
-1h12m7s
+#### We can train the retriever too
+Joint training of the retriever and reader. Each text passage can be encoded as a vector using BERT and the retriever score can be measured as the dot product between the question representation and passage representation. (Leet et al., 2019. Latent Retrieval for Weekly Supervised Open Domain Question Answering.) However, it is not easy to model as there are a huge number of passages (e.g. 21M in English Wikipedia).
+
+Dense passage retrieval (DPR) - We can also just train the retriever using question-answer pairs. Trainable retriever (using BERT) largely outperforms traditional IR retrieval models. (Karpukhin et al. 2020. Dense Passage Retrieval for Open-Domain Question Answering.)
+
+#### Large language models can do open-domain QA as well
+Open-domain QA without an explicit retriever stage. Take a pre-trained LLM T5, and fine-tune.
+
+#### Maybe the reader model is not necessary either
+It is possible to encode all the phrases (60 billion phrases in Wikipedia) using **dense** vectors and only do **nearest neighbor search** without a BERT model at inference time.
