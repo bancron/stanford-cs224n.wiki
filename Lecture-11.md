@@ -97,8 +97,16 @@ Calculate the context-to-query attention (which words are more relevant to c[i])
 
 ![image](https://user-images.githubusercontent.com/3839100/210686663-89dc75b5-dc9b-4759-a8bb-b5a2c40bbe3b.png)
 
-Finally
+Finally calculate the query-to-context attention (which context words are relevant to some question words). For each row S[i,j], compute the softmax over all context words to get β[i], how important this context word is to the question. Then take the weighted combination of β[i]c[i].
 
+![image](https://user-images.githubusercontent.com/3839100/210843235-53d6ec94-fcbd-432b-beba-03109912c25b.png)
 
+![image](https://user-images.githubusercontent.com/3839100/210843578-d402541f-6485-4ae5-b529-669d90a0ef28.png)
+
+Q: Why is context-to-query and query-to-context not symmetric? A: The final goal is to find a span in the passage - we want to find the question attention, not the context attention. For the context words, we want to find which context words are relevant or irrelevant.
+
+Q: Is there a reason why we use both query-to-context and context-to-query attention - could we use just one? A: It works better using both.
+
+Q: How did we come up with this complicated expression for g[i]? A: We tried a lot of things and this worked well.
 
 35m29s
