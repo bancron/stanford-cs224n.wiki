@@ -103,10 +103,35 @@ Finally calculate the query-to-context attention (which context words are releva
 
 ![image](https://user-images.githubusercontent.com/3839100/210843578-d402541f-6485-4ae5-b529-669d90a0ef28.png)
 
+Q&A. (The answers are not very good.)
+
 Q: Why is context-to-query and query-to-context not symmetric? A: The final goal is to find a span in the passage - we want to find the question attention, not the context attention. For the context words, we want to find which context words are relevant or irrelevant.
 
 Q: Is there a reason why we use both query-to-context and context-to-query attention - could we use just one? A: It works better using both.
 
 Q: How did we come up with this complicated expression for g[i]? A: We tried a lot of things and this worked well.
 
-35m29s
+Q: In the query-to-context attention, why do we do a max inside the softmax? A: We are trying to measure importance of context word w.r.t. some question word. If the number is very low after taking the max, this number isn't very relevant.
+
+#### Modeling layer and output layer
+
+Modeling layer: pass g[i] to another two layers of bi-directional LSTMs. The attention layer is modeling interactions between the query and the context. The modeling layer is modeling interactions *within* context words.
+
+![image](https://user-images.githubusercontent.com/3839100/210845416-77ab71c4-2a1f-4a5f-a498-a4d675909a2b.png)
+
+The output layer is two classifiers prediction the start and end position. First we concatenate g[i] and m[i], and take the dot product with w[start] with each vector in the context and apply the softmax, to get the probability that position i is the start position of the final span. For the end position, we do something similar but first pass m[i] to another bidirectional LSTM to get m'[i].
+
+![image](https://user-images.githubusercontent.com/3839100/210845820-bf67546d-56f4-4c3d-93ae-fd48a75a4d09.png)
+
+![image](https://user-images.githubusercontent.com/3839100/210846024-879addf1-20c6-4b6a-aa7d-99a49a4e8f70.png)
+
+#### Performance on SQuAD
+This model achieved 77.3 F1 on SQuAD v1.1. Without context-to-query attention this drops to 67.7 F1; without query-to-context attention it drops to 73.7 F1; without character embeddings, it drops to 75.4 F1.
+
+Here's a visualization of attention:
+
+![image](https://user-images.githubusercontent.com/3839100/210846558-c7d46750-2482-4fb4-b21f-9c04bed7da29.png)
+
+## BERT for reading comprehension
+BERT is a deep bidirectional Transformer encoder pre-trained on large amounts of text (Wikipedia + BooksCorpus). It is pre-trained on two training objectives: Masked Language Model (MLM) and Next Sentence Prediction (NSP).
+
