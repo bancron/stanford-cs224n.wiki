@@ -89,4 +89,16 @@ The second is the reverse, query-to-context attention: choose the context words 
 
 ![image](https://user-images.githubusercontent.com/3839100/210676134-dc3d5dcb-0530-4d00-bc3f-3bdb4c2bcc7f.png)
 
+First, we compute a similarity score for every pair (c[i], q[j]) from the embed layer by concatenating c[i], q[j], and their elementwise product.
+
+![image](https://user-images.githubusercontent.com/3839100/210686320-4ce53222-be6e-4063-bb3d-cf7db42a07fd.png)
+
+Calculate the context-to-query attention (which words are more relevant to c[i]). Take the softmax of the similarity matrix S[i,j] over all the question words. Then take the weighted combination of the attention score α[i,j] and the question score q[j].
+
+![image](https://user-images.githubusercontent.com/3839100/210686663-89dc75b5-dc9b-4759-a8bb-b5a2c40bbe3b.png)
+
+Finally
+
+
+
 35m29s
