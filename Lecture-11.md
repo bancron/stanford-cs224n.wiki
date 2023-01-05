@@ -149,7 +149,22 @@ All the BERT parameters (e.g. 110M) as well as the newly introduced parameters h
 
 ![image](https://user-images.githubusercontent.com/3839100/210849929-386a8743-0f21-4ac2-9074-129dadc7a0d6.png)
 
+#### Comparison between BiDAF and BERT models
+The BERT model has many more parameters (110M or 330M) vs BiDAF's 2.5M parameters. BiDAF is build on top of several bidirectional LSTMs while BERT is built on top of Transformers (no recurrence architecture and easier to parallelize). BERT is **pretrained** while BiDAF is only built on top of GloVe (and all the remaining parameters need to be learned from the supervision datasets).
 
+Pretraining is clearly a game changer but it is expensive.
+
+Are they really fundamentally different? Probably not.
+
+BiDAF and other models aim to model the interactions between question and passage.
+
+BERT uses self-attention between the concatenation of question and passage = attention(P, P) + attention(P, Q) + attention(Q, P) + attention(Q, Q).
+
+(Clark and Gardner, 2018) shows that adding a self-attention layer for the passage attention(P, P) to BiDAF also improves performance.
+
+Q: can we do well with a transformer that isn't pretrained? A: it does work, but we probably can't build a model as big as 110M parameters. There is a model QANet from Google which isn't pretrained - it outperforms BiDAF but is not as good as BERT.
+
+### Can we design better pretraining objectives?
 
 
 52m29s
