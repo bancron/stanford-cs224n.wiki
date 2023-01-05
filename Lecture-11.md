@@ -85,7 +85,7 @@ There are two types. The first is the context-to-query attention: for each conte
 
 ![image](https://user-images.githubusercontent.com/3839100/210675966-8828b38e-0528-40ef-bd92-b071f060d731.png)
 
-The second is query-to-context attention: choose the context words that are most relevant to one of the query words.
+The second is the reverse, query-to-context attention: choose the context words that are most relevant to one of the query words.
 
 ![image](https://user-images.githubusercontent.com/3839100/210676134-dc3d5dcb-0530-4d00-bc3f-3bdb4c2bcc7f.png)
 
