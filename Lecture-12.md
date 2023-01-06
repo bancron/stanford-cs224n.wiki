@@ -104,6 +104,16 @@ Solution: top-*p* sampling: sample from all tokens in the top *p* cumulative pro
 
 ![image](https://user-images.githubusercontent.com/3839100/210905573-17a2be26-f646-4608-84d3-cde8fe1b580c.png)
 
-Temperature scaling applies a linear coefficient to each token before the softmax.
+Temperature scaling applies a linear coefficient to each token before the softmax. Softmax temperature scaling can apply to any softmax decoding scheme.
 
-26m6s
+We may want to change the model's distribution if it's not well-calibrated to the task.
+
+Solution #1: Re-balance P[t] using retrieval from n-gram phrase statistics. K-nearest-neighbors LMs.
+* Cache a database of phrases from your training corpus (or some other corpus)
+* At decoding time, search for the most similar phrases in the database. Compute a distribution over the most similar phrases and add statistics about these phrases to the model: re-balance P[t] using the induced distribution P[phrase] over words that follow these phrases.
+
+![image](https://user-images.githubusercontent.com/3839100/210908476-9b53482c-401f-4feb-b793-e9ccb13562bc.png)
+
+How do we know what to cache? In this work they actually cached everything, but pruned the number of phrases used to make the phrase distribution (rather than using the entire corpus).
+
+Can we re-balance the LM's distribution to encourage other behaviors?
