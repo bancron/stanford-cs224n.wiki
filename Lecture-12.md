@@ -51,7 +51,7 @@ Then we can compute gradients w.r.t. the summed loss term for each parameter in 
 
 ![image](https://user-images.githubusercontent.com/3839100/210903422-defd6e73-ba19-436b-95fa-41b28a344080.png)
 
-### Greedy methods
+## Greedy methods
 Recall argmax decoding from machine translation: select the highest probability token.
 
 ![image](https://user-images.githubusercontent.com/3839100/210903540-1133c43f-d368-4cca-9f9a-0f2a4e2deee9.png)
@@ -62,9 +62,48 @@ These greedy methods work well, but they often get into a repetitive loop.
 
 Why does repetition happen? If we repeat the same phrase, the negative log likelihood for those tokens goes down and down.
 
-![image](https://user-images.githubusercontent.com/3839100/210903759-11ed5e5f-eacb-4422-8c52-4c5aeb06e0eb.png)
+![image](https://user-images.githubusercontent.com/3839100/210904288-63051c70-1b72-4014-86e5-2caf0ff09da1.png)
 
 This kind of makes sense: if you say "I'm tired" 15 times in a row, very likely you will say "I'm tired" the 16th time, but it's not a useful output for this task.
 
+Note that this is less of a problem for RNN architectures than Transformer LMs - the LSTM (pink) flattens out after a while. The removal of the RNN temporal bottleneck of looking at a past state means that the Transformer is more prone to repetitive behavior when using greedy algorithms to decode.
 
-10m48s
+How can we reduced repetition?
+
+Hacky but surprisingly effective: 
+* Don't repeat n-grams at decoding time.
+
+More complex:
+* Minimize embedding distance between consecutive sentences. This doesn't help with intra-sentence repetition.
+* Coverage loss that penalizes attending to the same tokens over time: prevents attention mechanism from attending to the same words.
+* Unlikelihood objective: penalize generation of already-seen tokens.
+
+Are greedy methods reasonable? Beam-search decoded text of course tends to be very high probability all the time, which contrasts strongly with human text.
+
+![image](https://user-images.githubusercontent.com/3839100/210904741-4baafb3a-1626-4dad-81da-8157b2e89539.png)
+
+#### Stochasticity
+
+To match the uncertainty of human language, we will sample randomly.
+
+![image](https://user-images.githubusercontent.com/3839100/210904873-9c9a800a-0381-46fa-ae7a-f2416e694b8d.png)
+
+One problem is that vanilla sampling makes every token in the vocabulary an option. Even if most of the **probability mass** in the distribution is over a limited set of options, the tail of the distribution could be very long. Many tokens are probably irrelevant in the current context.
+
+We are giving these irrelevant tokens *individually* a tiny chance to be selected, meaning that *as a group* they have a high chance to be selected.
+
+Solution: top-*k* sampling. Only sample from the top *k* tokens in the probability distribution. Common values of k are 5, 10, 20, 100: this is a hyperparameter we can tune. Increasing *k* has more diverse/risky outputs; decreasing it has more generic/safe outputs.
+
+Top-*k* sampling can cut off too quickly. If the distribution is very flat, we might not want to truncate a bunch of reasonable tokens. Conversely we might want to cut the distribution off with fewer than *k* suitable tokens.
+
+![image](https://user-images.githubusercontent.com/3839100/210905348-2f13f5fb-85ae-4756-9b07-f4961a4d2129.png)
+
+Solution: top-*p* sampling: sample from all tokens in the top *p* cumulative probability mass (i.e. where mass is concentrated). This varies *k* depending on the uniformity of *P[t]*.
+
+![image](https://user-images.githubusercontent.com/3839100/210905486-91d99d32-9278-4784-a9cf-42a829560ffc.png)
+
+![image](https://user-images.githubusercontent.com/3839100/210905573-17a2be26-f646-4608-84d3-cde8fe1b580c.png)
+
+Temperature scaling applies a linear coefficient to each token before the softmax.
+
+26m6s
