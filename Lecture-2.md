@@ -10,21 +10,21 @@ Doing no more than this simple algorithm, this allows us to learn word vectors t
 
 We want a model that gives a reasonably high probability estimate to *all* words that occur in the context (at all often). Word2vec does this by placing words that are similar close to one another in the high-dimensional space. In a high-dimensional space, vectors can be close to many other vectors but close to them along different dimensions.
 
-We calculate this via **gradient descent**. The idea is that from the current value of theta, we calculate the gradient J(theta), then take a small step in the direction of the negative gradient, updating theta. Then repeat. If you use a tiny step size, it make take a very long time to calculate the function. If the step size is much too big, you can **diverge** and start going to worse places. Our objectives are often not convex, but it generally turns out okay anyway.
+We calculate this via **gradient descent**. The idea is that from the current value of θ, we calculate the gradient J(θ), then take a small step in the direction of the negative gradient, updating θ. Then repeat. If you use a tiny step size, it make take a very long time to calculate the function. If the step size is much too big, you can **diverge** and start going to worse places. Our objectives are often not convex, but it generally turns out okay anyway.
 
 ![image](https://user-images.githubusercontent.com/3839100/191338342-36375848-dae5-47c5-acfc-cd94360bc15a.png)
 
 This is the very simple gradient descent algorithm. Nobody uses it, and you should not use it either.
 
-The problem is that J(theta) is a function of *all* windows in the corpus (often billions of words), so calculating the gradient of J(theta) is very expensive to compute. This is a bad idea for pretty much all neural nets.
+The problem is that J(θ) is a function of *all* windows in the corpus (often billions of words), so calculating the gradient of J(θ) is very expensive to compute. This is a bad idea for pretty much all neural nets.
 
 ## Stochastic gradient descent
 
-Instead we will use **stochastic gradient descent**. We take a small batch (e.g. 32) center words, calculate an estimate of the gradient based on them, and use it to update your theta parameters. Now we can make a billion updates to the parameters as we pass through the corpus once, rather than only a single (but more accurate) update per pass through the corpus. We will use this algorithm everywhere.
+Instead we will use **stochastic gradient descent**. We take a small batch (e.g. 32) center words, calculate an estimate of the gradient based on them, and use it to update your θ parameters. Now we can make a billion updates to the parameters as we pass through the corpus once, rather than only a single (but more accurate) update per pass through the corpus. We will use this algorithm everywhere.
 
 It turns out this is not only a performance hack. The fact that stochastic gradient descent bounces around makes us learn better solutions that running the non-stochastic algorithm.
 
-In each window, we have only at most 2m + 1 words (e.g. m = 5), so the gradient of J(theta) is very sparse.
+In each window, we have only at most 2m + 1 words (e.g. m = 5), so the gradient of J(θ) is very sparse.
 
 "I like learning" -> `[0 0 0 ... 0 0 0 like 0 0 0 ... 0 0 0 I 0 0 0 ... 0 0 0 learning 0 0 0 ...]`
 
