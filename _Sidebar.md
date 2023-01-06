@@ -11,6 +11,7 @@
     * [Lecture 9][lecture9] - Transformers
     * [Lecture 10][lecture10] - Pretraining Transformers
     * [Lecture 11][lecture11] - Question answering
+    * [Lecture 12][lecture12] - Natural language generation
 
 [lectures]: https://github.com/bancron/stanford-cs224n/wiki/Lectures
 [lecture1]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-1
@@ -24,3 +25,4 @@
 [lecture9]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-9
 [lecture10]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-10
 [lecture11]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-11
+[lecture12]: https://github.com/bancron/stanford-cs224n/wiki/Lecture-12
