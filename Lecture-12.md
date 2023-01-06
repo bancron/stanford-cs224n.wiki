@@ -16,17 +16,55 @@ We have also seen NLG systems being developed in creative generation, e.g. helpi
 Any task involving text production for human consumption requires natural language generation. Deep Learning is powering next-gen (as of 2021) NLG systems.
 
 # Formalizing NLG: a simple model and training algorithm
-## Basics of NLG
+
+## Recap
+
 In autoregressive text generation models, at each time step *t*, our model takes a sequence of tokes of text {y}<t and outputs a new token y-hat[t] conditioned on the input. The next token is fed back into the input to continue generation.
 
 At each time step *t*, our model computes a vector of scores for each token in our vocabulary S (of dimensionality V).
 
 ![image](https://user-images.githubusercontent.com/3839100/210891239-f0108b90-a946-4bf1-aa18-d89ab4b622b5.png)
 
-Then, we compute a probability distribution P over w (member of V) using these scores.
+Then, we compute a probability distribution vector P over w using these scores.
 
 ![image](https://user-images.githubusercontent.com/3839100/210891354-6d935ea1-74db-46d3-9278-07058335a2df.png)
 
-(Sometimes the w is omitted from this equation, but it is still predicting that y[t] = w.)
+(Sometimes the w is omitted from this equation, but it is still the probability that y[t] = w.)
+
+At inference time, our decoding algorithm defines a function to select a token from this distribution.
+
+![image](https://user-images.githubusercontent.com/3839100/210903030-7ba92690-99a2-4f8b-acee-54c3c684f4b2.png)
+
+We train the model to minimize the negative log likelihood of predicting the next token in the sequence.
+
+![image](https://user-images.githubusercontent.com/3839100/210903052-70f9ba35-3312-4ac1-a442-056a2aa06abb.png)
+
+This is just a multi-class classification task where each word w in V is a class. This algorithm is often called **teacher forcing**.
+
+The * token, e.g. y*, refers to the **gold** (**ground truth**) token.
+
+![image](https://user-images.githubusercontent.com/3839100/210903257-dcef81da-1355-4693-9445-ae98da731e5c.png)
+
+Then we can compute gradients w.r.t. the summed loss term for each parameter in the model to update the parameters.
+
+## Decoding
+
+![image](https://user-images.githubusercontent.com/3839100/210903422-defd6e73-ba19-436b-95fa-41b28a344080.png)
+
+### Greedy methods
+Recall argmax decoding from machine translation: select the highest probability token.
+
+![image](https://user-images.githubusercontent.com/3839100/210903540-1133c43f-d368-4cca-9f9a-0f2a4e2deee9.png)
+
+Recall beam search, also, a greedy algorithm, but with a wider search over candidates.
+
+These greedy methods work well, but they often get into a repetitive loop.
+
+Why does repetition happen? If we repeat the same phrase, the negative log likelihood for those tokens goes down and down.
+
+![image](https://user-images.githubusercontent.com/3839100/210903759-11ed5e5f-eacb-4422-8c52-4c5aeb06e0eb.png)
+
+This kind of makes sense: if you say "I'm tired" 15 times in a row, very likely you will say "I'm tired" the 16th time, but it's not a useful output for this task.
+
 
 10m48s
