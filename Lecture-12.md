@@ -126,4 +126,15 @@ In practice, we often decode multiple sequences using sampling or a wider greedy
 
 Re-rankers can score a variety of properties such as style, discourse, entailment/factuality, logical consistence, and many more. Beware poorly-calibrated re-rankers. We can use multiple re-rankers in parallel.
 
-Decoding is still a challenging problem in NLG. Human language distribution is noisy and doesn't reflect the simple properties that our decoder uses (i.e. *probability maximization*). Different decoding algorithms can allow us to inject biases that encourage different properties of coherent NLG.
+Decoding is still a challenging problem in NLG. Human language distribution is noisy and doesn't reflect the simple properties that our decoder uses (i.e. *probability maximization*). Different decoding algorithms can allow us to inject biases that encourage different properties of coherent NLG. Some of the most impactful advances in NLG of the last few years (circa 2021) have come from simple but effective modifications to decoding algorithms.
+
+Q: How do we evaluate if a rebalanced distribution is better? We can't just look at the probability:
+
+A: If we don't trust that the ranker is giving us a good estimation of how good the test is, reconsider using that ranker. More on this later, although there is a lot of room for interpretation.
+
+Q: We don't know how to make a model choose words like a human. How do we model humans from different backgrounds, etc.?
+
+A: We could try to fine-tune the language distribution of a particular human from a pretrained LM, or we could try to do these gradient-based rebalancing methods with the corpus from a particular speaker.
+
+# Training
+Recall that we are using **teacher forcing** to minimize the negative log likelihood of the next token given the preceding tokens. This works well for training autoregressive models of human language, but this causes some issues.
