@@ -114,4 +114,16 @@ Solution #1: Re-balance P[t] using retrieval from n-gram phrase statistics. K-ne
 
 How do we know what to cache? In this work they actually cached everything, but pruned the number of phrases used to make the phrase distribution (rather than using the entire corpus).
 
-Can we re-balance the LM's distribution to encourage other behaviors?
+Can we re-balance the LM's distribution to encourage other behaviors? For example, when changing a trained model to a different domain, we may not have a good database of phrases to draw from. We can define an external objective using a classifier called a **discriminator** (called **attribute model** in the original paper). This approximates some property that we'd like to encourage the text to exhibit as we decode. E.g. a sentiment classifier that encourages positive-sounding comments, or perplexity.
+
+![image](https://user-images.githubusercontent.com/3839100/211077917-6efb42b1-c63b-4104-8acf-ceff07c5dd2c.png)
+
+We update the intermediate activations at each layer of the model. This allows real-time distribution updating based on an outside discriminator.
+
+These are both fairly expensive, and neither stops us from decoding bad sequences.
+
+In practice, we often decode multiple sequences using sampling or a wider greedy search (e.g. 10 candidates). We define a score to approximate the quality of sequences and re-rank by this score rather than having to backpropagate gradients to the main model. The simplest is to use **perplexity**, but keep in mind that repetitive methods can generally get low perplexity.
+
+Re-rankers can score a variety of properties such as style, discourse, entailment/factuality, logical consistence, and many more. Beware poorly-calibrated re-rankers. We can use multiple re-rankers in parallel.
+
+Decoding is still a challenging problem in NLG. Human language distribution is noisy and doesn't reflect the simple properties that our decoder uses (i.e. *probability maximization*). Different decoding algorithms can allow us to inject biases that encourage different properties of coherent NLG.
