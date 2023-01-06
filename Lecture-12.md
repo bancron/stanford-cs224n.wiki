@@ -226,4 +226,20 @@ Compute a score that indicates the similarity between *generated* and *gold-stan
 * N-gram overlap metrics: BLEU, ROUGE, METEOR, CIDEr, etc.
 * Semantic overlap metrics: PYRAMID, SPICE, SPIDEr, etc.
 
-55m12s
+### N-gram overlap metrics
+Most n-gram overlap metrics are not ideal for machine translation, and they get progressively much worse for tasks that are more open-ended than machine translation. They are worse for *summarization*, as longer output texts are harder to measure. They are much worse for *dialogue*, which is more open-ended than summarization, since it can have multiple responses that mean the same thing but don't share any words.
+
+N-gram overlap metrics have no concept of semantic relatedness, and these metrics often don't correlate with human judgments at all.
+
+![image](https://user-images.githubusercontent.com/3839100/211098060-36d41c31-2282-4312-96d9-d2d8438827ee.png)
+
+Much, much worse is *story generation*, which is also open-ended, but whose sequence length can make it seem like we're getting decent scores.
+
+### Semantic overlap metrics
+
+![image](https://user-images.githubusercontent.com/3839100/211098377-cd8ab0da-c977-4289-8a8c-1bd09b6c797f.png)
+
+### Model-based metrics
+We use learned representations of words and sentences to compute semantic similarity between generated and reference texts. There is no more n-gram bottleneck because text units are represented as **embeddings**. Even though the embeddings are pretrained, the distance betrics used to measure the similarity can be fixed.
+
+1h1m42s
