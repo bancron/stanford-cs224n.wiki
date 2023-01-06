@@ -62,13 +62,11 @@ These greedy methods work well, but they often get into a repetitive loop.
 
 Why does repetition happen? If we repeat the same phrase, the negative log likelihood for those tokens goes down and down.
 
-![image](https://user-images.githubusercontent.com/3839100/210904288-63051c70-1b72-4014-86e5-2caf0ff09da1.png)
-
 This kind of makes sense: if you say "I'm tired" 15 times in a row, very likely you will say "I'm tired" the 16th time, but it's not a useful output for this task.
 
-Note that this is less of a problem for RNN architectures than Transformer LMs - the LSTM (pink) flattens out after a while. The removal of the RNN temporal bottleneck of looking at a past state means that the Transformer is more prone to repetitive behavior when using greedy algorithms to decode.
+Note that this is less of a problem for RNN architectures than Transformer LMs - the LSTM flattens out after a while. The removal of the RNN temporal bottleneck of looking at a past state means that the Transformer is more prone to repetitive behavior when using greedy algorithms to decode.
 
-How can we reduced repetition?
+How can we reduce repetition?
 
 Hacky but surprisingly effective: 
 * Don't repeat n-grams at decoding time.
