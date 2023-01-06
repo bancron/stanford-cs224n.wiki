@@ -138,3 +138,5 @@ A: We could try to fine-tune the language distribution of a particular human fro
 
 # Training
 Recall that we are using **teacher forcing** to minimize the negative log likelihood of the next token given the preceding tokens. This works well for training autoregressive models of human language, but this causes some issues.
+
+42m17s
