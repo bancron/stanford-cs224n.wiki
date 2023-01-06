@@ -126,8 +126,8 @@ Compare this to the grammars used in e.g. compilers: they are made to be unambig
 
 
 * Mutilated body washed up on Rio beach [to be used for Olympics beach volleyball]
-    * beach -> big verb phrase *(normal interpretation)*
-    * body -> big verb phrase *(gruesome interpretation)*
+    * beach -> [big verb phrase] *(normal interpretation)*
+    * body -> [big verb phrase] *(gruesome interpretation)*
 
 #### Practical uses
 
