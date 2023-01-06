@@ -137,6 +137,34 @@ Q: We don't know how to make a model choose words like a human. How do we model 
 A: We could try to fine-tune the language distribution of a particular human from a pretrained LM, or we could try to do these gradient-based rebalancing methods with the corpus from a particular speaker.
 
 # Training
-Recall that we are using **teacher forcing** to minimize the negative log likelihood of the next token given the preceding tokens. This works well for training autoregressive models of human language, but this causes some issues.
+Recall that we are using **teacher forcing** to minimize the negative log likelihood of the next token given the preceding tokens. This works well for training autoregressive models of human language, but it *discourages* diverse text generation.
+
+#### Unlikelihood training
+
+One approach is **unlikelihood training**: given a set of undesired tokens C, lower their likelihood in context.
+
+![image](https://user-images.githubusercontent.com/3839100/211093249-876cbd2f-3dcc-41a5-bbc1-9a41b55ebb03.png)
+
+Keep the teacher forcing objective and combine them for the final loss function.
+
+![image](https://user-images.githubusercontent.com/3839100/211093293-0eba814a-e725-4b5e-b9b3-0d0d2a121ff7.png)
+
+![image](https://user-images.githubusercontent.com/3839100/211093333-7bbfc04f-0697-4c52-924d-93fe4c64c3a2.png)
+
+#### Exposure bias
+
+Training with teacher forcing leads to **exposure bias** at generation time. During training, our model's inputs are gold context tokens from real, human-generated text. At generation time, our model's inputs are previously-decoded tokens, which are often not a very close approximation of human language patterns in the training set.
+
+Some solutions:
+
+[These first two are skipped over.]
+
+**Scheduled sampling**: with some probability *p*, decode a token and feed that as the next input, rather than the gold token. Increase *p* over the course of training.
+
+This leads to improvement in practice, but can lead to strange training objectives.
+
+**Dataset Aggregation**: At various intervals during training, generate sequences from our current model. Add those sentences to our training set as additional examples.
+
+**Sequence re-writing**: Learn to retrieve a sequence from an existing corpus of human-written prototypes (e.g., dialogue responses). Learn to edit the retrieved sequence by adding, removing, and modifying tokens in the prototype.
 
 42m17s
