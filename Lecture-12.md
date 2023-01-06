@@ -163,7 +163,7 @@ Some solutions:
 
 This leads to improvement in practice, but can lead to strange training objectives.
 
-**Dataset Aggregation**: At various intervals during training, generate sequences from our current model. Add those sentences to our training set as additional examples.
+**Dataset Aggregation** (**DAgger**): At various intervals during training, generate sequences from our current model. Add those sentences to our training set as additional examples.
 
 **Sequence re-writing**: The model learns to retrieve a sequence from an existing cached corpus of human-written prototypes (e.g., dialogue responses). It learns to to edit the retrieved sequence by adding, removing, and modifying tokens in the prototype to more accurately reflect the current context.
 
@@ -204,10 +204,26 @@ Examples:
 
 The model will learn the easiest way to exploit the reward function. We can try to mitigate these shortcuts, or hope it's aligned with the behavior we want.
 
+### Takeaways
+
 Teacher forcing is still the premier algorithm for training text generation models. 
 
 **Diversity** is an issue with sequences generated from teacher forced models. New approaches focus on mitigating the effects of common words.
 
 **Exposure bias** causes text generation to *lose coherence* easily. Models must learn to recover from their own bad samples (e.g., scheduled sampling, DAgger), or not be allowed to generate bad text to begin with (e.g., retrieval + generation).
+
+Training with RL can allow models to learn behaviors that are challenging to formalize, but learning can be very unstable.
+
+Q: Are there online language simulators that can be used to train with RL online, or is this only offline training? A: No, only offline training.
+
+# Evaluation
+We should think about how to do this before we even start training a model.
+
+![image](https://user-images.githubusercontent.com/3839100/211097226-3a72018e-0f49-4527-bc15-81f83774fb84.png)
+
+** Content overlap metrics
+Compute a score that indicates the similarity between *generated* and *gold-standard (human-written)* text. This is fast, efficient, and widely used. There are two broad categories:
+* N-gram overlap metrics: BLEU, ROUGE, METEOR, CIDEr, etc.
+* Semantic overlap metrics: PYRAMID, SPICE, SPIDEr, etc.
 
 55m12s
