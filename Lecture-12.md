@@ -221,12 +221,14 @@ We should think about how to do this before we even start training a model.
 
 ![image](https://user-images.githubusercontent.com/3839100/211097226-3a72018e-0f49-4527-bc15-81f83774fb84.png)
 
-** Content overlap metrics
+## Content overlap metrics
 Compute a score that indicates the similarity between *generated* and *gold-standard (human-written)* text. This is fast, efficient, and widely used. There are two broad categories:
 * N-gram overlap metrics: BLEU, ROUGE, METEOR, CIDEr, etc.
 * Semantic overlap metrics: PYRAMID, SPICE, SPIDEr, etc.
 
-### N-gram overlap metrics
+These provide a good starting point for evaluating the quality of generated text, but are not good enough on their own.
+
+## N-gram overlap metrics
 Most n-gram overlap metrics are not ideal for machine translation, and they get progressively much worse for tasks that are more open-ended than machine translation. They are worse for *summarization*, as longer output texts are harder to measure. They are much worse for *dialogue*, which is more open-ended than summarization, since it can have multiple responses that mean the same thing but don't share any words.
 
 N-gram overlap metrics have no concept of semantic relatedness, and these metrics often don't correlate with human judgments at all.
@@ -235,11 +237,37 @@ N-gram overlap metrics have no concept of semantic relatedness, and these metric
 
 Much, much worse is *story generation*, which is also open-ended, but whose sequence length can make it seem like we're getting decent scores.
 
-### Semantic overlap metrics
+## Semantic overlap metrics
 
 ![image](https://user-images.githubusercontent.com/3839100/211098377-cd8ab0da-c977-4289-8a8c-1bd09b6c797f.png)
 
-### Model-based metrics
-We use learned representations of words and sentences to compute semantic similarity between generated and reference texts. There is no more n-gram bottleneck because text units are represented as **embeddings**. Even though the embeddings are pretrained, the distance betrics used to measure the similarity can be fixed.
+## Model-based metrics
+We use learned representations of words and sentences to compute semantic similarity between generated and reference texts. There is no more n-gram bottleneck because text units are represented as embeddings. Even though the embeddings are pretrained, the distance metrics used to measure the similarity can be fixed.
+
+Word Mover's Distance measures measures the distance between two sequences (sentences, paragraphs, etc.) using word embedding similarity matching, where each word vector is paired with some other word vector in the opposite sequence, allowing the evaluation metric to calculating the matching. BERTSCORE is similar but uses pretrained BERT contextual embeddings. Two more are Sentence Movers Similarity and BLEURT.
+
+Model-based metrics are more correlated with human judgment, but their behavior is not interpretable.
+
+## Human evaluations
+Automatic metrics fall short of matching human opinions of the quality of generated text. >75% of generation papers at ACL 2019 include human evaluations. It is the gold standard it developing new automatic metrics: these metrics must correlate well with human evaluations.
+
+TL;DR Ask humans to evaluate the quality of generated text, overall or along some specific dimension:
+* fluency
+* coherence/consistency
+* factuality and correctness
+* common sense
+* style/formality
+* grammaticality
+* typicality
+* redundancy
+
+N.B. Don't compare human evaluation scores across differently-conducted studies, even if they claim to evaluate the same dimensions. They are unstandardized for many reasons, e.g., the task was explained differently to the evaluators.
+
+We know that human evaluations are slow, expensive, and unstandardized. But there more issues to conducting human evaluation effectively. Humans are inconsistent, can be illogical, lose concentration, misinterpret the question, can't always explain why they feel the way they do, etc. Human evaluators are also incentivized to complete the task as quickly as they can.
+
+Human judgments are critical: they are the only ones that can directly evaluate factuality, i.e. whether the model is saying correct things. In many cases, the best judge of output quality is you. You should look at your model generations rather than relying solely on any numerical score.
+
+# Ethical considerations
+
 
 1h1m42s
