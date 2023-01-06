@@ -268,6 +268,15 @@ We know that human evaluations are slow, expensive, and unstandardized. But ther
 Human judgments are critical: they are the only ones that can directly evaluate factuality, i.e. whether the model is saying correct things. In many cases, the best judge of output quality is you. You should look at your model generations rather than relying solely on any numerical score.
 
 # Ethical considerations
+Tay was a chatbot released by Microsoft in 2016. Within 24 hours, it started making toxic racist, sexist, white supremacist, etc. comments. What went wrong?
 
+Text generation models are often constructed from pretrained LMs, which learn harmful patterns of bias from large language corpora. When prompted for this information, they repeat negative stereotypes.
 
-1h1m42s
+![image](https://user-images.githubusercontent.com/3839100/211107827-f2ea0d96-362d-4fe9-926c-c3113e5715a6.png)
+
+The learned behaviors of text generation models are opaque. Adversarial prompts can trigger *very* toxic content. These models can be exploited in open-world contexts by ill-intentioned users. Pre-trained LMs can degenerate into toxic text even from seemingly innocuous prompts. Models should not be deployed without proper safeguards to control for toxic content. They should not be deployed without careful consideration of how users will interact with it.
+
+Large-scale pretrained LMs allow us to build NLG systems for many new applications. But does the content we're building the system to automatically generate really need to be generated automatically? Any tool you create could be used in a negative way, e.g. "fake news" generation.
+
+## Final thoughts
+Interacting with NLG systems quickly shows their limitations (N.B. in 2021). Even in tasks with more progress, there are still many improvements ahead. Evaluation remains a huge challenge, and we rely on human evaluation. Finding better automatic evals would bootstrap improvements in other areas of NLG. With the advent of LLMs, deep NLG research has been reset, and it's never been easier to jump in the space.
