@@ -165,6 +165,49 @@ This leads to improvement in practice, but can lead to strange training objectiv
 
 **Dataset Aggregation**: At various intervals during training, generate sequences from our current model. Add those sentences to our training set as additional examples.
 
-**Sequence re-writing**: Learn to retrieve a sequence from an existing corpus of human-written prototypes (e.g., dialogue responses). Learn to edit the retrieved sequence by adding, removing, and modifying tokens in the prototype.
+**Sequence re-writing**: The model learns to retrieve a sequence from an existing cached corpus of human-written prototypes (e.g., dialogue responses). It learns to to edit the retrieved sequence by adding, removing, and modifying tokens in the prototype to more accurately reflect the current context.
 
-42m17s
+**Reinforcement learning**: cast our text generation model as a Markov decision process.
+* **State** *s* is the model's representation of the preceding context
+* **Actions* *a* are the words that can be generated
+* **Policy** *π* is the decoder
+* **Rewards** *r* are provided by an external score
+* We can learn behaviors by rewarding the model when it exhibits them.
+
+We are rewarding each token that we generate. We scale the sample loss by this reward.
+
+![image](https://user-images.githubusercontent.com/3839100/211095361-3a64933b-2d3f-4351-99df-92ae61005a0b.png)
+
+What can we use as a reward function? We can just use our final evaluation metric.
+* BLEU (machine translation)
+* ROUGE (summarization)
+* CIDEr, SPIDEr (image captioning)
+
+This doesn't work as well as we might hope: evaluation metrics are merely proxies for generation quality. "even though RL refinement can achieve better BLEU scores, it barely improves the human impression of the translation quality" --Wu et al., 2016.
+
+So what behaviors can we tie to rewards?
+* Cross-modality consistency in image captioning
+* Sentence simplicity
+* Temporal Consistency
+* Utterance Politeness
+* Paraphrasing
+* Sentiment
+* Formality
+
+Unfortunately, we need to pretrain a model with teacher forcing before doing RL training. The reward function probably expects coherent language inputs, so we need to set an appropriate **baseline**.
+
+![image](https://user-images.githubusercontent.com/3839100/211096127-36b1001b-8b7b-4914-8b39-b0c130626768.png)
+
+Examples:
+* Use linear regression to predict the baseline from the state *s*
+* Decode a second sequence and use its reward from the baseline.
+
+The model will learn the easiest way to exploit the reward function. We can try to mitigate these shortcuts, or hope it's aligned with the behavior we want.
+
+Teacher forcing is still the premier algorithm for training text generation models. 
+
+**Diversity** is an issue with sequences generated from teacher forced models. New approaches focus on mitigating the effects of common words.
+
+**Exposure bias** causes text generation to *lose coherence* easily. Models must learn to recover from their own bad samples (e.g., scheduled sampling, DAgger), or not be allowed to generate bad text to begin with (e.g., retrieval + generation).
+
+55m12s
