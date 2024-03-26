@@ -169,7 +169,7 @@ This leads to improvement in practice, but can lead to strange training objectiv
 
 **Reinforcement learning**: cast our text generation model as a Markov decision process.
 * **State** *s* is the model's representation of the preceding context
-* **Actions* *a* are the words that can be generated
+* **Actions** *a* are the words that can be generated
 * **Policy** *π* is the decoder
 * **Rewards** *r* are provided by an external score
 * We can learn behaviors by rewarding the model when it exhibits them.
